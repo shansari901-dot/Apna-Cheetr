@@ -83,6 +83,12 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
 .toast{background:#0F1729;color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transform:translateY(-16px);opacity:0;transition:all .25s ease;box-shadow:var(--shadow-lg)}
 .toast.show{transform:translateY(0);opacity:1}.toast.error{background:#7F1D1D;border-left:4px solid var(--danger)}.toast.success{background:#064E3B;border-left:4px solid var(--accent)}.toast.info{background:#1E3A8A;border-left:4px solid var(--info)}
 
+/* ADMIN DASHBOARD STYLES */
+.admin-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.admin-tabs::-webkit-scrollbar{display:none}
+.admin-tab{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:50px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.admin-tab.active{background:#fff;color:#991B1B}
+
 /* MODERN GOOGLE-ONLY LOGIN UI */
 .auth-modern-card{max-width:420px;margin:24px auto;padding:34px 22px 26px!important;border-radius:28px!important;text-align:center!important;box-shadow:0 14px 40px rgba(15,23,41,.10);border:1px solid var(--border)!important;position:relative;overflow:hidden}
 .auth-brand-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 20px rgba(24,168,120,.18);border:1px solid rgba(24,168,120,.2);user-select:none}
@@ -207,7 +213,7 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
                 <span class="en">🔐 Every time you log in, Google will ask you to choose an account and grant permission. Only verified Google accounts are allowed.</span>
             </p>
 
-            <!-- Hidden Admin Phone OTP (सिर्फ Logo पर 5 बार टैप करने पर दिखेगा) -->
+            <!-- Hidden Admin Phone OTP -->
             <div id="phoneAuthFields" class="hidden" style="display:none!important;text-align:left;margin-top:16px;">
                 <div class="field">
                     <label><span class="hi">मोबाइल नंबर (Admin Only)</span><span class="en">Mobile number (Admin Only)</span></label>
@@ -258,7 +264,37 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
             <div style="width:74px;height:74px;background:var(--accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px;border:3px solid var(--accent);">👤</div>
             <h2 style="font-size:20px;margin-bottom:4px;" id="profileName">My Profile</h2>
             <p style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px;" id="profilePhone"></p>
-            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;">✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span></p>
+            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;" id="profileBadge">✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span></p>
+
+            <!-- ADMIN PANEL (सिर्फ Admin Email से लॉगिन पर दिखेगा) -->
+            <div id="adminPanel" style="display:none;background:linear-gradient(135deg,#B91C1C,#991B1B);color:#fff;padding:16px;border-radius:16px;margin-bottom:20px;text-align:left;">
+                <div style="font-size:16px;font-weight:800;margin-bottom:10px;">👑 Admin Dashboard</div>
+                <div style="display:flex;gap:10px;margin-bottom:14px;">
+                    <div style="flex:1;background:rgba(0,0,0,.2);padding:10px;border-radius:10px;">
+                        <div style="font-size:18px;font-weight:800;" id="adminTotalShops">3</div>
+                        <div style="font-size:9px;font-weight:600;">Shops</div>
+                    </div>
+                    <div style="flex:1;background:rgba(0,0,0,.2);padding:10px;border-radius:10px;">
+                        <div style="font-size:18px;font-weight:800;" id="adminTotalStories">0</div>
+                        <div style="font-size:9px;font-weight:600;">Stories</div>
+                    </div>
+                    <div style="flex:1;background:rgba(0,0,0,.2);padding:10px;border-radius:10px;">
+                        <div style="font-size:18px;font-weight:800;" id="adminPendingCount">0</div>
+                        <div style="font-size:9px;font-weight:600;">Pending</div>
+                    </div>
+                </div>
+                <div class="admin-tabs" id="adminTabs">
+                    <button class="admin-tab active" data-tab="pending" onclick="setAdminTab('pending')">⏳ Pending</button>
+                    <button class="admin-tab" data-tab="reported" onclick="setAdminTab('reported')">⚠️ Reported</button>
+                    <button class="admin-tab" data-tab="premium" onclick="setAdminTab('premium')">⭐ Premium</button>
+                    <button class="admin-tab" data-tab="shops" onclick="setAdminTab('shops')">🏬 Shops</button>
+                    <button class="admin-tab" data-tab="stories" onclick="setAdminTab('stories')">📸 Stories</button>
+                    <button class="admin-tab" data-tab="banned" onclick="setAdminTab('banned')">🚫 Banned</button>
+                    <button class="admin-tab" data-tab="settings" onclick="setAdminTab('settings')">⚙️ Settings</button>
+                </div>
+                <div id="adminContent" style="max-height:300px;overflow-y:auto;font-size:12px;background:rgba(0,0,0,.15);padding:10px;border-radius:10px;"></div>
+            </div>
+
             <button class="btn" onclick="logout()" style="background:var(--danger-soft);color:var(--danger);border:1px solid rgba(239,68,68,.3);">🚪 <span class="hi">लॉगआउट</span><span class="en">Logout</span></button>
             <button class="btn btn-secondary" onclick="openPrefsModal()" style="margin-top:10px;">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></button>
         </div>
@@ -311,7 +347,7 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* =========================================================
-   आपकी असली FIREBASE CONFIG
+   FIREBASE CONFIG (आपकी असली Keys)
    ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyAdg2ZLjrpIWryYjRnsus3MvtRDR2SqztI",
@@ -322,13 +358,23 @@ const firebaseConfig = {
   appId: "1:755973559107:web:29cc37faba90f65d3d15f6"
 };
 
+/* =========================================================
+   ADMIN EMAIL LIST (यहाँ अपनी Admin Gmail ID रखें)
+   ========================================================= */
+const ADMIN_EMAILS = [
+  "ashifmd400@gmail.com"
+];
+
+function isAdminEmail(email){
+  if(!email) return false;
+  return ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(email.trim().toLowerCase());
+}
+
 let auth = null, db = null;
 try {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
   if (firebase.firestore) db = firebase.firestore();
-
-  // हर बार पेज रिफ्रेश/खोलने पर ऑटो-लॉगिन न हो, बार-बार Google Permission मांगे
   auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
 } catch (e) {
   console.error("Firebase init error:", e);
@@ -359,6 +405,8 @@ function switchTab(tabId){
   const backBtn = document.getElementById('backBtn');
   if(backBtn) backBtn.style.display = tabId === 'home' ? 'none' : 'flex';
   window.scrollTo({top:0, behavior:'smooth'});
+
+  if(tabId === 'profile') updateAdminPanelUI();
 }
 function goHome(){ switchTab('home'); }
 
@@ -465,6 +513,8 @@ function renderShops(){
   if(online) online.innerHTML = SHOPS.map(shopCardHtml).join('');
   const nh = document.getElementById('nearbyHeader');
   if(nh) nh.style.display = 'flex';
+  const ats = document.getElementById('adminTotalShops');
+  if(ats) ats.textContent = SHOPS.length;
 }
 function onSearchInput(){ renderShops(); }
 function openShopModal(id){
@@ -492,6 +542,58 @@ function openPrefsModal(){ document.getElementById('prefsModal')?.classList.remo
 function closePrefs(){ document.getElementById('prefsModal')?.classList.add('hidden'); }
 
 /* =========================================================
+   ADMIN DASHBOARD LOGIC
+   ========================================================= */
+function updateAdminPanelUI(){
+  const user = auth && auth.currentUser;
+  const adminPanel = document.getElementById('adminPanel');
+  const profileBadge = document.getElementById('profileBadge');
+  const isAdmin = user && isAdminEmail(user.email);
+
+  if(adminPanel) adminPanel.style.display = isAdmin ? 'block' : 'none';
+  if(profileBadge && isAdmin){
+    profileBadge.innerHTML = '👑 <span class="hi">ADMIN (मास्टर एक्सेस)</span><span class="en">ADMIN (Master Access)</span>';
+    profileBadge.style.color = '#B91C1C';
+  } else if(profileBadge){
+    profileBadge.innerHTML = '✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span>';
+    profileBadge.style.color = 'var(--accent-dark)';
+  }
+  if(isAdmin) setAdminTab('shops');
+}
+
+let currentAdminTab = 'shops';
+function setAdminTab(tab){
+  currentAdminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  const content = document.getElementById('adminContent');
+  if(!content) return;
+
+  if(tab === 'shops'){
+    content.innerHTML = SHOPS.map(s=>`
+      <div style="background:rgba(0,0,0,.2);padding:10px;border-radius:8px;margin-bottom:8px;">
+        <div style="font-weight:800;font-size:13px;">🏬 ${s.name}</div>
+        <div style="font-size:11px;opacity:.85;margin:3px 0;">📍 ${s.loc} • 📞 ${s.phone}</div>
+        <span style="font-size:10px;background:rgba(255,255,255,.2);padding:2px 6px;border-radius:4px;">Active</span>
+      </div>
+    `).join('');
+  } else if(tab === 'pending'){
+    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">✅ कोई Pending Request नहीं है</div>`;
+  } else if(tab === 'reported'){
+    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">⚠️ कोई Report नहीं है</div>`;
+  } else if(tab === 'premium'){
+    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">⭐ Premium Users: 0</div>`;
+  } else if(tab === 'stories'){
+    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">📸 कोई Active Story नहीं है</div>`;
+  } else if(tab === 'banned'){
+    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">🚫 कोई Banned User नहीं है</div>`;
+  } else if(tab === 'settings'){
+    content.innerHTML = `<div style="opacity:.9;line-height:1.6;">⚙️ App Settings Active<br>Project: apna-chhetr<br>Admin: ashifmd400@gmail.com</div>`;
+  }
+}
+
+/* =========================================================
    STRICT GOOGLE-ONLY LOGIN + ADMIN SECRET OTP
    ========================================================= */
 let secretTapCount = 0;
@@ -514,7 +616,6 @@ function revealAdminPhoneOption(){
   showToast('🔓 Admin Phone OTP Unlocked', 'info');
 }
 
-/* सिर्फ Google Login — हर बार Account Picker / Permission मांगेगा */
 function loginWithGoogle(){
   if(isLoggingIn) return;
   if(!auth){
@@ -526,19 +627,12 @@ function loginWithGoogle(){
   if(btn) btn.disabled = true;
 
   const provider = new firebase.auth.GoogleAuthProvider();
-  // हर बार अकाउंट चुनने और अनुमति (consent) मांगने के लिए
-  provider.setCustomParameters({
-    prompt: 'select_account consent'
-  });
+  provider.setCustomParameters({ prompt: 'select_account consent' });
 
-  // Persistence NONE ताकि बार-बार गलत अकाउंट से ऑटो-लॉगिन न हो
   auth.setPersistence(firebase.auth.Auth.Persistence.NONE)
     .then(() => {
       const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-      if (isMobile) {
-        // मोबाइल पर Redirect ज़्यादा भरोसेमंद है
-        return auth.signInWithRedirect(provider);
-      }
+      if (isMobile) return auth.signInWithRedirect(provider);
       return auth.signInWithPopup(provider);
     })
     .then((result) => {
@@ -560,7 +654,6 @@ function loginWithGoogle(){
     });
 }
 
-/* सुनिश्चित करें कि यूजर असली Google अकाउंट से ही लॉगिन करे */
 function verifyAndLoginGoogleUser(user){
   const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
   if(!isGoogleUser){
@@ -579,13 +672,23 @@ function onAuthSuccess(user){
   const pp = document.getElementById('profilePhone');
   if(pn) pn.textContent = name;
   if(pp) pp.textContent = email;
-  switchTab('home');
-  showToast('✅ स्वागत है, ' + name + '!', 'success');
+
+  updateAdminPanelUI();
+
+  if(isAdminEmail(email)){
+    showToast('👑 Admin Login Successful (' + email + ')', 'success');
+    switchTab('profile'); // Admin ko seedha Profile/Admin Dashboard dikhaye
+  } else {
+    switchTab('home');
+    showToast('✅ स्वागत है, ' + name + '!', 'success');
+  }
 }
 
 function logout(){
   if(auth) auth.signOut().catch(()=>{});
   try { sessionStorage.clear(); } catch(e){}
+  const adminPanel = document.getElementById('adminPanel');
+  if(adminPanel) adminPanel.style.display = 'none';
   switchTab('auth');
   showToast('👋 लॉगआउट हो गया', 'info');
 }
@@ -630,7 +733,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   renderShops();
 
   if(auth){
-    // मोबाइल Redirect लॉगिन का रिज़ल्ट चेक करें
     auth.getRedirectResult().then(res=>{
       if(res && res.user){
         verifyAndLoginGoogleUser(res.user);
@@ -641,9 +743,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
       switchTab('auth');
     });
 
-    // अगर पेज रिफ्रेश के बाद कोई सेशन बचा हो तो उसे साफ करके फिर से Google Permission दिलाएँ
     auth.onAuthStateChanged(user=>{
-      if(!user){
+      if(user){
+        onAuthSuccess(user);
+      } else {
         switchTab('auth');
       }
     });
