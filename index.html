@@ -5,337 +5,392 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
 <title>अपना क्षेत्र | My Local Area</title>
 <meta name="description" content="अपना क्षेत्र — 10 KM के अंदर की दुकानें, सेवाएँ, रोज़गार, सब एक जगह।">
-<meta name="theme-color" content="#0F1729">
+<meta name="theme-color" content="#0D7D5A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Local Area">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
-:root{--accent:#18A878;--accent-dark:#087A59;--accent-soft:#EAF8F2;--accent-glow:rgba(24,168,120,.22);--bg-color:#F5F7FA;--card-bg:#FFFFFF;--primary:#FFFFFF;--primary-light:#F1F5F9;--surface-soft:#F8FAFC;--text-dark:#0F1729;--text-muted:#64748B;--text-soft:#94A3B8;--border:#EAEFF5;--border-strong:#D9E2EC;--danger:#EF4444;--danger-soft:#FEF2F2;--warn:#F59E0B;--warn-soft:#FFFBEB;--info:#3B82F6;--info-soft:#EFF6FF;--radius:14px;--radius-lg:18px;--shadow-xs:0 1px 2px rgba(15,23,41,.04);--shadow-sm:0 2px 8px rgba(15,23,41,.05);--shadow-lg:0 8px 24px rgba(15,23,41,.10);--header-bg:#FFFFFF;--hdr-text:#0F1729;--hdr-sub:#64748B;--hdr-icon-bg:#F1F5F9;--hdr-icon-color:#0F1729;--pill-bg:#FFFFFF;--pill-border:#EAEFF5;--pill-text:#0F1729;--hdr-search-bg:#F5F7FA;--hdr-search-text:#0F1729;--hdr-search-placeholder:#94A3B8;--hero-bg:linear-gradient(135deg,#0F1729 0%,#0B2239 55%,#0A3D2E 100%);--hero-text:#ffffff;--hero-text-sub:rgba(255,255,255,.72);--hero-btn-bg:#ffffff;--hero-btn-text:#087A59}
-body.theme-dark{--bg-color:#0B1120;--card-bg:#1A2332;--primary:#1A2332;--primary-light:#243044;--surface-soft:#1F2A3D;--text-dark:#F8FAFC;--text-muted:#A8B4C4;--text-soft:#7A879B;--border:#2A3447;--border-strong:#475569;--danger-soft:rgba(239,68,68,.14);--warn-soft:rgba(245,158,11,.14);--info-soft:rgba(59,130,246,.14);--header-bg:#0F1729;--hdr-text:#F8FAFC;--hdr-sub:#A8B4C4;--hdr-icon-bg:rgba(255,255,255,.07);--hdr-icon-color:#F8FAFC;--pill-bg:#1A2332;--pill-border:#2A3447;--pill-text:#F8FAFC;--hdr-search-bg:#1F2A3D;--hdr-search-text:#F8FAFC;--hdr-search-placeholder:#7A879B;--accent-soft:rgba(24,168,120,.16)}
+:root{--primary:#0D7D5A;--primary-dark:#095C42;--primary-light:#E7F5EF;--bg:#F4F5F7;--card:#FFFFFF;--text:#1F2937;--text-muted:#6B7280;--text-soft:#9CA3AF;--border:#E5E7EB;--border-strong:#D1D5DB;--danger:#DC2626;--danger-bg:#FEE2E2;--warn:#D97706;--warn-bg:#FEF3C7;--success:#059669;--radius:12px;--radius-lg:16px;--shadow:0 1px 3px rgba(0,0,0,.08)}
+body.theme-dark{--bg:#0F1117;--card:#1A1D24;--text:#F3F4F6;--text-muted:#9CA3AF;--text-soft:#6B7280;--border:#2A2F3A;--border-strong:#3F4756;--primary-light:#0F3B2A;--danger-bg:rgba(220,38,38,.15);--warn-bg:rgba(217,119,6,.15)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:80px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+input,textarea,select{color:var(--text);font-family:inherit;background:var(--card)}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.hidden{display:none!important}
 body.lang-hi .en{display:none!important}body.lang-en .hi{display:none!important}
-body{background:var(--bg-color);color:var(--text-dark);min-height:100vh;padding-bottom:96px;overflow-x:hidden;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-input,textarea,select{color:var(--text-dark)!important;font-family:inherit}img{max-width:100%;display:block}button{font-family:inherit}
-.app-header{background:var(--header-bg);padding:14px 16px;position:sticky;top:0;z-index:50;color:var(--hdr-text);border-bottom:1px solid var(--border)}
-.header-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.header-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.back-arrow{font-size:18px;color:var(--hdr-text);cursor:pointer;width:34px;height:34px;border-radius:50%;background:transparent;border:none;display:none;align-items:center;justify-content:center;padding:0;flex-shrink:0}
-.brand-area{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
-.brand-title{font-size:16px;font-weight:800;color:var(--hdr-text);letter-spacing:-.2px;line-height:1.15}.brand-sub{font-size:10.5px;font-weight:500;color:var(--hdr-sub);margin-top:1px}
-.header-actions{display:flex;gap:4px;flex-shrink:0}.hdr-icon{width:32px;height:32px;border-radius:50%;background:transparent;border:none;color:var(--hdr-icon-color);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
-.lang-icon{font-size:11px;font-weight:800;color:var(--accent-dark)}
-.loc-pill{display:inline-flex;align-items:center;gap:8px;background:var(--pill-bg);padding:8px 14px;border-radius:50px;font-size:12px;font-weight:600;color:var(--pill-text);cursor:pointer;border:1px solid var(--pill-border);margin-top:12px}
-.loc-pill .arr{font-size:9px;opacity:.55}.loc-dot{width:7px;height:7px;border-radius:50%;background:#94A3B8;display:inline-block}
-.loc-dot.active{background:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-.header-search{display:flex;align-items:center;gap:10px;background:var(--hdr-search-bg);border-radius:14px;padding:12px 16px;cursor:pointer;border:1px solid var(--border);margin-top:10px}
-.header-search .s-icon{font-size:16px;color:var(--hdr-search-placeholder)}
-.header-search input{border:none;outline:none;width:100%;font-size:13.5px;font-weight:500;background:transparent;color:var(--hdr-search-text)!important}
-.header-search input::placeholder{color:var(--hdr-search-placeholder);font-weight:500}.header-search .s-btn{background:var(--accent);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
-main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
-.section-header:first-child{margin-top:0}.section-title{font-size:15px;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:6px}
-.section-link{font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;background:none;border:none}
-.hero-banner{background:var(--hero-bg);border-radius:var(--radius-lg);padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
-.hero-banner h3{font-size:16px;font-weight:800;color:var(--hero-text);margin-bottom:6px;line-height:1.3}
-.hero-banner p{font-size:11.5px;color:var(--hero-text-sub);font-weight:500;margin-bottom:14px;line-height:1.4}
-.hero-btn{display:inline-flex;align-items:center;gap:6px;background:var(--hero-btn-bg);color:var(--hero-btn-text);padding:9px 18px;border-radius:50px;font-size:12px;font-weight:800;border:none;cursor:pointer}
-.my-area-card{background:var(--card-bg);border-radius:var(--radius);padding:14px;margin-bottom:16px;border:1px solid var(--border)}
-.my-area-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.my-area-title{font-size:13.5px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:6px}
-.my-area-refresh{background:var(--accent-soft);color:var(--accent-dark);border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-#myAreaMap{width:100%;height:200px;border-radius:12px;border:1px solid var(--border);z-index:1}.area-status{font-size:11px;font-weight:600;color:var(--text-muted);margin-top:10px;text-align:center}
-.my-area-card.collapsed #myAreaMap{display:none!important}.my-area-card.collapsed .area-status{margin-top:4px;font-size:10px}
-.my-area-card.collapsed{padding:12px 14px;margin-bottom:12px}.my-area-card.collapsed .my-area-head{margin-bottom:0}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
-.cat-card-v{background:var(--card-bg);border-radius:var(--radius);padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid var(--border);cursor:pointer;text-align:center}
-.cat-card-v .cat-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.cat-card-v .cat-lbl{font-size:11.5px;font-weight:700;color:var(--text-dark);line-height:1.25}
-.bg-green{background:rgba(24,168,120,.09);color:#087A59}.bg-purple{background:rgba(139,92,246,.09);color:#6D28D9}.bg-red{background:rgba(239,68,68,.09);color:#B91C1C}
-.bg-orange{background:rgba(245,158,11,.09);color:#B45309}.bg-blue{background:rgba(59,130,246,.09);color:#1D4ED8}.bg-cyan{background:rgba(14,165,233,.09);color:#0369A1}
-.shop-card{background:var(--card-bg);border-radius:var(--radius);padding:14px;display:flex;gap:12px;margin-bottom:10px;border:1px solid var(--border);cursor:pointer;align-items:center}
-.shop-img-box{width:50px;height:50px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--border)}
-.shop-info{flex:1;min-width:0}.shop-info h3{font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-info .cat-lbl{font-size:11.5px;color:var(--text-muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shop-info .dist-lbl{font-size:11.5px;color:var(--text-muted);font-weight:500;white-space:nowrap}
-.rating-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:3px 6px;border-radius:6px;background:var(--warn-soft);color:#B45309}
-.live-pulse{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulseLive 2s infinite}
-@keyframes pulseLive{0%{box-shadow:0 0 0 0 rgba(24,168,120,.55)}70%{box-shadow:0 0 0 8px rgba(24,168,120,0)}100%{box-shadow:0 0 0 0 rgba(24,168,120,0)}}
-.search-box{background:var(--card-bg);padding:12px 16px;border-radius:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;border:1px solid var(--border)}
-.search-box span{font-size:15px;color:var(--text-muted)}.search-box input{border:none;outline:none;width:100%;font-size:13.5px;font-weight:500;background:transparent}
-.filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;scrollbar-width:none}.filter-scroll::-webkit-scrollbar{display:none}
-.filter-chip{background:var(--card-bg);border:1px solid var(--border);padding:9px 16px;border-radius:50px;font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px}
-.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.sort-bar{display:flex;gap:8px;margin-bottom:12px;align-items:center;font-size:12px;font-weight:600;color:var(--text-muted)}
-.sort-bar select{background:var(--card-bg);border:1px solid var(--border);color:var(--text-dark);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:600;outline:none}
-.empty-state{text-align:center;padding:40px 24px}.empty-state .icon{font-size:48px;margin-bottom:12px;opacity:.9}.empty-state .title{font-size:16px;font-weight:800;color:var(--text-dark);margin-bottom:8px}
-.card{background:var(--card-bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;border:1px solid var(--border);width:100%}
-.field{margin-bottom:12px;width:100%}.field label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px}
-.input-wrap{display:flex;align-items:center;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:0 12px}
-.input-wrap span{font-size:15px;opacity:.55;margin-right:8px}
-.input-wrap input,.input-wrap select,.input-wrap textarea{width:100%;padding:10px 0;border:none;background:transparent;font-size:13px;font-weight:500;outline:none}
-.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;color:#fff;background:var(--accent);margin-top:10px}
-.btn-secondary{background:var(--primary-light);color:var(--text-dark);border:1px solid var(--border)}
-.bottom-nav{position:fixed!important;bottom:0!important;left:0;right:0;background:var(--card-bg);display:flex;justify-content:space-around;padding:8px 0 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:999999!important;border-top:1px solid var(--border)}
-.bottom-nav button{flex:1;background:none;border:none;font-size:10.5px;font-weight:600;color:var(--text-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding:4px 0}
-.bottom-nav button .ico{font-size:20px;filter:grayscale(1);opacity:.55}.bottom-nav button.active{color:var(--accent-dark);font-weight:800}
-.bottom-nav button.active .ico{filter:grayscale(0);opacity:1}.bottom-nav button.active::after{content:'';position:absolute;bottom:-6px;width:26px;height:3px;background:var(--accent);border-radius:10px}
-.hidden{display:none!important}.modal-overlay{position:fixed;inset:0;background:rgba(15,23,41,.55);z-index:9999999;display:flex;align-items:flex-end;justify-content:center}
-.bottom-sheet{background:var(--card-bg);width:100%;max-width:480px;border-top-left-radius:22px;border-top-right-radius:22px;padding:22px 20px 24px;max-height:88vh;overflow-y:auto;border-top:1px solid var(--border)}
-.sheet-close{width:40px;height:5px;background:var(--border-strong);border-radius:10px;margin:0 auto 22px;cursor:pointer;border:none;padding:0;display:block}
-.toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:99999999;display:flex;flex-direction:column;gap:10px;pointer-events:none;width:90%;max-width:400px}
-.toast{background:#0F1729;color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transform:translateY(-16px);opacity:0;transition:all .25s ease;box-shadow:var(--shadow-lg)}
-.toast.show{transform:translateY(0);opacity:1}.toast.error{background:#7F1D1D;border-left:4px solid var(--danger)}.toast.success{background:#064E3B;border-left:4px solid var(--accent)}.toast.info{background:#1E3A8A;border-left:4px solid var(--info)}
 
-/* ADMIN DASHBOARD STYLES */
-.admin-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+/* Header */
+.app-header{background:var(--card);padding:10px 14px;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border)}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hdr-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.back-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:none;color:var(--text);display:none;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.back-btn.show{display:flex}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-ico{width:36px;height:36px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.brand-title{font-size:15px;font-weight:800;color:var(--text);line-height:1.15;letter-spacing:-.2px}
+.brand-sub{font-size:10.5px;color:var(--text-muted);font-weight:500;margin-top:1px}
+.hdr-actions{display:flex;gap:2px;flex-shrink:0}
+.hdr-ico{width:36px;height:36px;border-radius:50%;background:transparent;border:none;color:var(--text);display:flex;align-items:center;justify-content:center;font-size:16px}
+.hdr-ico:active{background:var(--border)}
+.lang-ico{font-size:11px;font-weight:800;color:var(--primary)}
+
+/* Search bar in header */
+.hdr-search{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:10px;border:1px solid var(--border);cursor:pointer}
+.hdr-search input{border:none;outline:none;width:100%;font-size:13px;background:transparent;color:var(--text)}
+.hdr-search input::placeholder{color:var(--text-soft)}
+
+/* Main */
+main{max-width:480px;margin:0 auto;padding:14px 14px 24px}
+section{display:none}
+section.active{display:block}
+
+/* Section header */
+.section-hdr{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.section-hdr:first-child{margin-top:0}
+.section-title{font-size:15px;font-weight:800;color:var(--text)}
+.section-link{background:none;border:none;color:var(--primary);font-size:12px;font-weight:700}
+
+/* Hero - simple, no gradient */
+.hero{background:var(--primary);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:14px;color:#fff}
+.hero h3{font-size:16px;font-weight:800;margin-bottom:5px;line-height:1.3}
+.hero p{font-size:12px;opacity:.92;margin-bottom:12px;line-height:1.4}
+.hero-btn{background:#fff;color:var(--primary-dark);border:none;padding:9px 18px;border-radius:50px;font-size:12.5px;font-weight:800}
+
+/* Category grid */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.cat-card{background:var(--card);border-radius:var(--radius);padding:14px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--border);text-align:center;cursor:pointer}
+.cat-card:active{background:var(--bg)}
+.cat-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cat-lbl{font-size:11px;font-weight:700;color:var(--text);line-height:1.25}
+.cat-bg-green{background:rgba(13,125,90,.1);color:#0D7D5A}
+.cat-bg-red{background:rgba(220,38,38,.1);color:#DC2626}
+.cat-bg-orange{background:rgba(217,119,6,.1);color:#D97706}
+.cat-bg-blue{background:rgba(37,99,235,.1);color:#2563EB}
+.cat-bg-purple{background:rgba(124,58,237,.1);color:#7C3AED}
+.cat-bg-cyan{background:rgba(8,145,178,.1);color:#0891B2}
+
+/* Shop card */
+.shop-card{background:var(--card);border-radius:var(--radius);padding:12px;display:flex;gap:12px;margin-bottom:10px;border:1px solid var(--border);align-items:center;cursor:pointer}
+.shop-card:active{background:var(--bg)}
+.shop-card.premium{border-color:#F59E0B;background:linear-gradient(135deg,#FFFEF7,var(--card))}
+.shop-img{width:48px;height:48px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.shop-info{flex:1;min-width:0}
+.shop-name{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.shop-meta{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-badges{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px}
+.b-premium{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff}
+.b-pending{background:var(--warn-bg);color:var(--warn)}
+.b-approved{background:var(--primary-light);color:var(--primary-dark)}
+.b-rejected{background:var(--danger-bg);color:var(--danger)}
+
+/* Search */
+.search-box{background:var(--card);padding:11px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;margin-bottom:12px;border:1px solid var(--border)}
+.search-box input{border:none;outline:none;width:100%;font-size:13.5px;background:transparent}
+.filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.filter-scroll::-webkit-scrollbar{display:none}
+.filter-chip{background:var(--card);border:1px solid var(--border);padding:8px 14px;border-radius:50px;font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap;cursor:pointer}
+.filter-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Empty */
+.empty{text-align:center;padding:40px 20px}
+.empty-ico{font-size:44px;margin-bottom:10px;opacity:.7}
+.empty-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:6px}
+.empty-desc{font-size:12.5px;color:var(--text-muted);max-width:260px;margin:0 auto;line-height:1.5}
+
+/* Fields */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:13.5px;outline:none;font-weight:500;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
+.field textarea{resize:vertical;min-height:70px}
+
+/* Buttons */
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;background:var(--primary);color:#fff;margin-top:8px;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:7px 12px;font-size:11.5px;width:auto;margin:0}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--border);z-index:900}
+.bottom-nav button{flex:1;background:none;border:none;font-size:10.5px;font-weight:600;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;position:relative}
+.bottom-nav button .ico{font-size:20px;opacity:.55}
+.bottom-nav button.active{color:var(--primary)}
+.bottom-nav button.active .ico{opacity:1}
+.bottom-nav button.active::after{content:'';position:absolute;top:0;width:24px;height:2.5px;background:var(--primary);border-radius:10px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--card);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 18px 24px;max-height:88vh;overflow-y:auto;animation:slideUp .2s ease}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:40px;height:4px;background:var(--border-strong);border-radius:10px;margin:0 auto 16px;cursor:pointer}
+.modal-title{font-size:17px;font-weight:800;color:var(--text);margin-bottom:12px}
+.modal-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.modal-row:last-child{border-bottom:none}
+.modal-row .lbl{color:var(--text-muted);font-weight:600}
+.modal-row .val{color:var(--text);font-weight:700;text-align:right}
+
+/* Toast */
+.toast-box{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:90%;max-width:400px}
+.toast{background:#1F2937;color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:600;transform:translateY(-12px);opacity:0;transition:all .25s;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.error{background:#991B1B}
+.toast.success{background:#065F46}
+
+/* Auth */
+.auth-wrap{max-width:380px;margin:36px auto}
+.auth-card{background:var(--card);border-radius:20px;padding:30px 22px 24px;text-align:center;border:1px solid var(--border)}
+.auth-logo{width:68px;height:68px;margin:0 auto 18px;border-radius:18px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:32px;user-select:none;border:1px solid rgba(13,125,90,.2);overflow:hidden}
+.auth-logo img{width:100%;height:100%;object-fit:cover}
+.auth-title{font-size:20px;font-weight:800;margin-bottom:20px;color:var(--text)}
+.google-btn{width:100%;min-height:50px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.google-btn:active{background:var(--bg);border-color:var(--primary)}
+.google-btn:disabled{opacity:.5}
+.google-g{width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #E5E7EB;font-family:Arial;font-size:18px;font-weight:900;color:#4285F4;display:inline-flex;align-items:center;justify-content:center}
+.auth-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--text-muted)}
+
+/* Profile */
+.profile-head{text-align:center;padding:8px 0 18px}
+.profile-avatar{width:70px;height:70px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px;border:3px solid var(--primary)}
+.profile-name{font-size:18px;font-weight:800;color:var(--text);margin-bottom:3px}
+.profile-email{font-size:12px;color:var(--text-muted);font-weight:600}
+
+/* Admin panel */
+.admin-panel{background:#991B1B;color:#fff;padding:14px;border-radius:14px;margin-bottom:14px}
+.admin-title{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.admin-stats{display:flex;gap:6px;margin-bottom:10px}
+.admin-stat{flex:1;background:rgba(0,0,0,.2);padding:8px 4px;border-radius:8px;text-align:center}
+.admin-stat-num{font-size:16px;font-weight:800}
+.admin-stat-lbl{font-size:9px;opacity:.85;font-weight:600}
+.admin-tabs{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
 .admin-tabs::-webkit-scrollbar{display:none}
-.admin-tab{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:50px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.admin-tab{background:rgba(255,255,255,.15);color:#fff;border:none;padding:6px 11px;border-radius:50px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
 .admin-tab.active{background:#fff;color:#991B1B}
+.admin-content{background:rgba(0,0,0,.22);padding:10px;border-radius:10px;max-height:320px;overflow-y:auto;font-size:12px}
+.admin-item{background:rgba(0,0,0,.18);padding:10px;border-radius:8px;margin-bottom:8px}
+.admin-item-name{font-weight:800;font-size:13px;margin-bottom:3px}
+.admin-item-meta{font-size:11px;opacity:.85;margin-bottom:8px;line-height:1.45}
+.admin-actions{display:flex;gap:5px;flex-wrap:wrap}
+.admin-btn{padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;border:none;color:#fff;cursor:pointer}
+.admin-btn.approve{background:#059669}
+.admin-btn.reject{background:#DC2626}
+.admin-btn.premium{background:#F59E0B;color:#000}
+.admin-btn.delete{background:#7C2D12}
+.admin-btn.ban{background:#7C3AED}
+.admin-btn.cancel{background:rgba(255,255,255,.22)}
+.admin-empty{text-align:center;padding:16px 8px;opacity:.8;font-size:12px}
 
-/* CLEAN GOOGLE LOGIN UI */
-.auth-modern-card{max-width:380px;margin:36px auto;padding:36px 24px 28px!important;border-radius:28px!important;text-align:center!important;box-shadow:0 14px 40px rgba(15,23,41,.10);border:1px solid var(--border)!important;position:relative;overflow:hidden}
-.auth-brand-mark{width:68px;height:68px;margin:0 auto 18px;border-radius:20px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px rgba(24,168,120,.18);border:1px solid rgba(24,168,120,.2);user-select:none}
-.auth-brand-mark img{width:100%;height:100%;object-fit:cover}
-.auth-title{font-size:22px;font-weight:800;letter-spacing:-.3px;margin:0 0 22px;color:var(--text-dark)}
-.auth-google-btn{width:100%;min-height:52px;border:1.5px solid var(--border);border-radius:15px;background:var(--card-bg);color:var(--text-dark);font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,41,.06)}
-.auth-google-btn:active{transform:scale(.98);border-color:var(--accent)}
-.auth-google-btn:disabled{opacity:.6;cursor:not-allowed}
-.google-g{font-family:Arial,sans-serif;font-size:20px;font-weight:900;color:#4285F4;background:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid #EAEAEA}
-.auth-footer{border-top:1px solid var(--border);padding-top:16px;margin:24px 0 0;font-size:11px;color:var(--text-muted);font-weight:500}
-@media(max-width:360px){.brand-title{font-size:14.5px}main{padding:14px 12px 28px}.auth-modern-card{padding:28px 16px 22px!important}}
+.flag-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+.flag-row:last-child{border-bottom:none}
+.flag-label{font-size:12px;font-weight:600;flex:1;padding-right:10px}
+.flag-label small{display:block;opacity:.75;font-size:10px;font-weight:500;margin-top:2px}
+.switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.3);transition:.3s;border-radius:24px}
+.slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;transition:.3s;border-radius:50%}
+input:checked+.slider{background:#059669}
+input:checked+.slider:before{transform:translateX(20px)}
+
+@media(max-width:360px){.brand-title{font-size:14px}main{padding:12px 12px 24px}}
 </style>
 </head>
-<body class="lang-hi theme-light">
-<div class="toast-container" id="toastBox" role="status"></div>
+<body class="lang-hi">
+<div class="toast-box" id="toastBox"></div>
 
 <header class="app-header">
-   <div class="header-top">
-       <div class="header-left">
-           <button class="back-arrow" id="backBtn" onclick="goHome()">←</button>
-           <div class="brand-area">
-               <div class="brand-icon">🏘️</div>
-               <div>
-                   <div class="brand-title"><span class="hi">अपना क्षेत्र</span><span class="en">My Local Area</span></div>
-                   <div class="brand-sub"><span class="hi">लोकल जानकारी • अपनी सेवा</span><span class="en">Local Info • Your Service</span></div>
-               </div>
-           </div>
-       </div>
-       <div class="header-actions">
-           <button class="hdr-icon" onclick="toggleTheme()" id="themeBtn">🌙</button>
-           <button class="hdr-icon" onclick="shareApp()">📤</button>
-           <button class="hdr-icon" onclick="openAiModal()">🤖</button>
-           <button class="hdr-icon lang-icon" onclick="toggleLang()" id="langBtn">EN</button>
-       </div>
-   </div>
-   <div class="loc-pill" onclick="detectUserLocation()">
-       <span class="loc-dot" id="locDot"></span>
-       <span>📍</span>
-       <span id="locText" style="font-size:12px;">लोकेशन सेट करें (10 KM)</span>
-       <span class="arr">▼</span>
-   </div>
-   <div class="header-search" id="headerSearchBar" onclick="switchTab('bazaar')">
-       <span class="s-icon">🔍</span>
-       <input type="text" id="headerSearchInput" placeholder="सेवा, दुकान, व्यक्ति खोजें..." readonly>
-       <span class="s-btn">🔍</span>
-   </div>
+  <div class="hdr-top">
+    <div class="hdr-left" id="hdrLeft">
+      <button class="back-btn" id="backBtn" onclick="goHome()">←</button>
+      <div class="brand">
+        <div class="brand-ico">🏘️</div>
+        <div>
+          <div class="brand-title"><span class="hi">अपना क्षेत्र</span><span class="en">My Local Area</span></div>
+          <div class="brand-sub"><span class="hi">लोकल जानकारी • अपनी सेवा</span><span class="en">Local Info • Your Service</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-ico" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <button class="hdr-ico" onclick="shareApp()">📤</button>
+      <button class="hdr-ico lang-ico" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </div>
+  <div class="hdr-search" onclick="switchTab('search')">
+    <span>🔍</span>
+    <input type="text" placeholder="दुकान, सेवा खोजें..." readonly>
+  </div>
 </header>
 
 <main>
-    <section id="home">
-        <div class="hero-banner">
-            <h3><span class="hi">अपना क्षेत्र, अपनी ज़रूरत</span><span class="en">Your Area, Your Needs</span></h3>
-            <p><span class="hi">10 KM के अंदर की दुकानें और सेवाएँ — एक ही जगह।</span><span class="en">All shops & services within 10 KM — in one place.</span></p>
-            <button class="hero-btn" onclick="switchTab('bazaar')">🔍 <span class="hi">अभी खोजें</span><span class="en">Search Now</span></button>
-        </div>
-        <div class="my-area-card collapsed" id="myAreaCard" style="display:none;">
-            <div class="my-area-head" onclick="toggleAreaMap()" style="cursor:pointer;">
-                <div class="my-area-title">📍 <span class="hi">आपका क्षेत्र</span><span class="en">Your Area</span></div>
-                <div style="display:flex;gap:6px;align-items:center;">
-                    <button class="my-area-refresh" onclick="event.stopPropagation();recenterArea()">🔄 <span class="hi">री-सेंटर</span><span class="en">Recenter</span></button>
-                </div>
-            </div>
-            <div id="myAreaMap"></div>
-            <div class="area-status" id="areaStatus">GPS ट्रैक हो रहा है...</div>
-        </div>
-        <div class="section-header">
-            <div class="section-title"><span class="hi">मुख्य श्रेणियाँ</span><span class="en">Main Categories</span></div>
-            <button class="section-link" onclick="switchTab('bazaar')"><span class="hi">सभी →</span><span class="en">All →</span></button>
-        </div>
-        <div class="cat-grid" id="catGrid"></div>
-        <div class="section-header" id="nearbyHeader" style="display:none;">
-            <div class="section-title">📍 <span class="hi">आपके पास की दुकानें</span><span class="en">Nearby Shops</span></div>
-        </div>
-        <div id="nearbyShopsContainer"></div>
-    </section>
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <h3><span class="hi">अपना क्षेत्र, अपनी ज़रूरत</span><span class="en">Your Area, Your Needs</span></h3>
+      <p><span class="hi">10 KM के अंदर की दुकानें और सेवाएँ — एक ही जगह।</span><span class="en">All shops & services within 10 KM — one place.</span></p>
+      <button class="hero-btn" onclick="switchTab('search')">🔍 <span class="hi">अभी खोजें</span><span class="en">Search Now</span></button>
+    </div>
 
-    <section id="bazaar" class="hidden">
-        <div class="search-box">
-            <span>🔍</span>
-            <input type="text" id="bazaarSearch" placeholder="दुकान, सेवा या काम खोजें..." oninput="onSearchInput()" autocomplete="off">
+    <div class="section-hdr">
+      <div class="section-title"><span class="hi">मुख्य श्रेणियाँ</span><span class="en">Categories</span></div>
+      <button class="section-link" onclick="switchTab('search')"><span class="hi">सभी →</span><span class="en">All →</span></button>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div class="section-hdr" id="premiumHdr" style="display:none;">
+      <div class="section-title">⭐ <span class="hi">प्रीमियम दुकानें</span><span class="en">Premium Shops</span></div>
+    </div>
+    <div id="premiumList"></div>
+
+    <div class="section-hdr" id="nearbyHdr" style="display:none;">
+      <div class="section-title">📍 <span class="hi">आपके पास</span><span class="en">Nearby</span></div>
+      <button class="section-link" onclick="switchTab('search')"><span class="hi">सभी →</span><span class="en">All →</span></button>
+    </div>
+    <div id="nearbyList"></div>
+
+    <div class="section-hdr" id="allHdr" style="display:none;">
+      <div class="section-title">🏪 <span class="hi">सभी दुकानें</span><span class="en">All Shops</span></div>
+    </div>
+    <div id="allList"></div>
+  </section>
+
+  <!-- SEARCH -->
+  <section id="search">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="दुकान, सेवा, श्रेणी खोजें..." oninput="renderSearch()">
+    </div>
+    <div class="filter-scroll" id="filterScroll"></div>
+    <div id="searchResults"></div>
+  </section>
+
+  <!-- ADD SHOP -->
+  <section id="add">
+    <div class="card">
+      <h2 style="font-size:17px;font-weight:800;margin-bottom:14px;">➕ <span class="hi">नई दुकान जोड़ें</span><span class="en">Add New Shop</span></h2>
+      <div class="field">
+        <label><span class="hi">दुकान / सेवा का नाम *</span><span class="en">Shop Name *</span></label>
+        <input type="text" id="addName" maxlength="60" placeholder="जैसे: शर्मा किराना">
+      </div>
+      <div class="field">
+        <label><span class="hi">श्रेणी *</span><span class="en">Category *</span></label>
+        <select id="addCat"></select>
+      </div>
+      <div class="field">
+        <label><span class="hi">फोन नंबर *</span><span class="en">Phone *</span></label>
+        <input type="tel" id="addPhone" inputmode="numeric" maxlength="10" placeholder="10 digit">
+      </div>
+      <div class="field">
+        <label><span class="hi">पता *</span><span class="en">Address *</span></label>
+        <textarea id="addAddr" maxlength="200" placeholder="दुकान का पता..."></textarea>
+      </div>
+      <button class="btn" onclick="submitShop()" id="submitShopBtn">✅ <span class="hi">जोड़ें</span><span class="en">Add</span></button>
+      <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:10px;">
+        <span class="hi">आपकी दुकान admin approval के बाद दिखेगी</span>
+        <span class="en">Your shop will appear after admin approval</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile">
+    <div class="profile-head">
+      <div class="profile-avatar" id="profileAvatar">👤</div>
+      <div class="profile-name" id="profileName">—</div>
+      <div class="profile-email" id="profileEmail">—</div>
+      <div id="profileBadge" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel" style="display:none;">
+      <div class="admin-title">👑 Admin Dashboard</div>
+      <div class="admin-stats">
+        <div class="admin-stat"><div class="admin-stat-num" id="statPending">0</div><div class="admin-stat-lbl">Pending</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="statShops">0</div><div class="admin-stat-lbl">Shops</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="statUsers">0</div><div class="admin-stat-lbl">Users</div></div>
+      </div>
+      <div class="admin-tabs" id="adminTabs">
+        <button class="admin-tab active" data-tab="pending" onclick="setAdminTab('pending')">⏳ Pending</button>
+        <button class="admin-tab" data-tab="shops" onclick="setAdminTab('shops')">🏬 Shops</button>
+        <button class="admin-tab" data-tab="users" onclick="setAdminTab('users')">👥 Users</button>
+        <button class="admin-tab" data-tab="premium" onclick="setAdminTab('premium')">⭐ Premium</button>
+        <button class="admin-tab" data-tab="settings" onclick="setAdminTab('settings')">⚙️ Settings</button>
+      </div>
+      <div class="admin-content" id="adminContent"></div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <button class="btn btn-secondary" style="border-radius:0;border:none;border-bottom:1px solid var(--border);margin:0;" onclick="openPrefs()">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></button>
+      <button class="btn btn-secondary" style="border-radius:0;border:none;margin:0;color:var(--danger);" onclick="logout()">🚪 <span class="hi">लॉगआउट</span><span class="en">Logout</span></button>
+    </div>
+  </section>
+
+  <!-- AUTH -->
+  <section id="auth">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo" id="secretLogo" title="Logo">
+          <img src="icon-512.png" alt="Logo" onerror="this.style.display='none';this.parentNode.innerHTML='🏘️';">
         </div>
-        <div class="sort-bar">
-            <span class="hi">क्रम:</span><span class="en">Sort:</span>
-            <select id="sortSelect" onchange="renderShops()">
-                <option value="dist">दूरी (Nearby)</option>
-                <option value="rating">रेटिंग (Top Rated)</option>
-            </select>
-        </div>
-        <div class="filter-scroll" id="filterContainer"></div>
-        <div id="shopListContainer"></div>
-    </section>
-
-    <section id="onlineTab" class="hidden">
-        <div style="margin-bottom:16px;">
-            <h2 style="font-size:17px;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:8px;">
-                <span class="live-pulse"></span>
-                <span class="hi">अभी जो ऑनलाइन हैं</span><span class="en">Currently Online</span>
-            </h2>
-        </div>
-        <div id="onlineShopListContainer"></div>
-    </section>
-
-    <!-- ==================== CLEAN GOOGLE LOGIN ONLY ==================== -->
-    <section id="auth" class="hidden">
-        <div class="card auth-modern-card">
-            <div class="auth-brand-mark" id="adminSecretLogo" title="Logo">
-                <img src="icon-512.png" alt="Logo" onerror="this.style.display='none';this.parentNode.innerHTML='🏘️';">
-            </div>
-            <h2 class="auth-title">Login</h2>
-
-            <button class="auth-google-btn" type="button" id="googleLoginBtn" onclick="loginWithGoogle()">
-                <span class="google-g">G</span>
-                <span>Google Login</span>
-            </button>
-
-            <!-- Hidden Admin Phone OTP (सिर्फ Logo पर 5 बार टैप करने पर) -->
-            <div id="phoneAuthFields" class="hidden" style="display:none!important;text-align:left;margin-top:16px;">
-                <div class="field">
-                    <label>Mobile Number (Admin)</label>
-                    <div class="input-wrap">
-                        <span>🇮🇳 +91</span>
-                        <input id="authPhoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit number">
-                    </div>
-                </div>
-                <button class="btn" type="button" onclick="sendPhoneOtp()">Send OTP</button>
-                <div id="otpVerifyArea" class="hidden" style="margin-top:12px;">
-                    <div class="field">
-                        <label>Enter OTP</label>
-                        <div class="input-wrap">
-                            <span>🔐</span>
-                            <input id="authOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit OTP">
-                        </div>
-                    </div>
-                    <button class="btn" type="button" onclick="verifyPhoneOtp()">Verify OTP</button>
-                </div>
-                <div id="recaptcha-container"></div>
-            </div>
-
-            <p class="auth-footer">🔒 <span class="hi">सुरक्षित लॉगिन</span><span class="en">Secure Login</span></p>
-        </div>
-    </section>
-
-    <section id="addShop" class="hidden">
-        <div class="card" style="padding:14px;">
-            <h2 style="font-size:18px;margin-bottom:10px;">➕ <span class="hi">नई जानकारी जोड़ें</span><span class="en">Add New Info</span></h2>
-            <div class="field">
-                <label><span class="hi">नाम (दुकान / सर्विस) *</span><span class="en">Name *</span></label>
-                <div class="input-wrap"><span>👤</span><input type="text" id="addName" maxlength="60"></div>
-            </div>
-            <div class="field">
-                <label><span class="hi">पता / लोकेशन *</span><span class="en">Address / Location *</span></label>
-                <div class="input-wrap"><span>🏠</span><textarea rows="2" id="addLoc" maxlength="200"></textarea></div>
-            </div>
-            <div class="field">
-                <label><span class="hi">फोन नंबर *</span><span class="en">Phone number *</span></label>
-                <div class="input-wrap"><span>📞</span><input type="tel" id="addPhone" inputmode="numeric" placeholder="10 अंकों का नंबर"></div>
-            </div>
-            <button class="btn" onclick="submitShop()" style="padding:12px;">✅ <span class="hi">रजिस्टर करें</span><span class="en">Register</span></button>
-        </div>
-    </section>
-
-    <section id="profile" class="hidden">
-        <div class="card" style="text-align:center;">
-            <div style="width:74px;height:74px;background:var(--accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px;border:3px solid var(--accent);">👤</div>
-            <h2 style="font-size:20px;margin-bottom:4px;" id="profileName">My Profile</h2>
-            <p style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px;" id="profilePhone"></p>
-            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;" id="profileBadge">✅ <span class="hi">वेरिफाइड यूज़र</span><span class="en">Verified User</span></p>
-
-            <!-- ADMIN PANEL (सिर्फ Admin Email से लॉगिन पर दिखेगा) -->
-            <div id="adminPanel" style="display:none;background:linear-gradient(135deg,#B91C1C,#991B1B);color:#fff;padding:16px;border-radius:16px;margin-bottom:20px;text-align:left;">
-                <div style="font-size:16px;font-weight:800;margin-bottom:10px;">👑 Admin Dashboard</div>
-                <div style="display:flex;gap:10px;margin-bottom:14px;">
-                    <div style="flex:1;background:rgba(0,0,0,.2);padding:10px;border-radius:10px;">
-                        <div style="font-size:18px;font-weight:800;" id="adminTotalShops">3</div>
-                        <div style="font-size:9px;font-weight:600;">Shops</div>
-                    </div>
-                    <div style="flex:1;background:rgba(0,0,0,.2);padding:10px;border-radius:10px;">
-                        <div style="font-size:18px;font-weight:800;" id="adminTotalStories">0</div>
-                        <div style="font-size:9px;font-weight:600;">Stories</div>
-                    </div>
-                    <div style="flex:1;background:rgba(0,0,0,.2);padding:10px;border-radius:10px;">
-                        <div style="font-size:18px;font-weight:800;" id="adminPendingCount">0</div>
-                        <div style="font-size:9px;font-weight:600;">Pending</div>
-                    </div>
-                </div>
-                <div class="admin-tabs" id="adminTabs">
-                    <button class="admin-tab active" data-tab="pending" onclick="setAdminTab('pending')">⏳ Pending</button>
-                    <button class="admin-tab" data-tab="reported" onclick="setAdminTab('reported')">⚠️ Reported</button>
-                    <button class="admin-tab" data-tab="premium" onclick="setAdminTab('premium')">⭐ Premium</button>
-                    <button class="admin-tab" data-tab="shops" onclick="setAdminTab('shops')">🏬 Shops</button>
-                    <button class="admin-tab" data-tab="stories" onclick="setAdminTab('stories')">📸 Stories</button>
-                    <button class="admin-tab" data-tab="banned" onclick="setAdminTab('banned')">🚫 Banned</button>
-                    <button class="admin-tab" data-tab="settings" onclick="setAdminTab('settings')">⚙️ Settings</button>
-                </div>
-                <div id="adminContent" style="max-height:300px;overflow-y:auto;font-size:12px;background:rgba(0,0,0,.15);padding:10px;border-radius:10px;"></div>
-            </div>
-
-            <button class="btn" onclick="logout()" style="background:var(--danger-soft);color:var(--danger);border:1px solid rgba(239,68,68,.3);">🚪 <span class="hi">लॉगआउट</span><span class="en">Logout</span></button>
-            <button class="btn btn-secondary" onclick="openPrefsModal()" style="margin-top:10px;">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></button>
-        </div>
-    </section>
+        <h2 class="auth-title">Login</h2>
+        <button class="google-btn" type="button" id="googleLoginBtn" onclick="loginWithGoogle()">
+          <span class="google-g">G</span>
+          <span>Google Login</span>
+        </button>
+        <p class="auth-foot">🔒 <span class="hi">सुरक्षित लॉगिन</span><span class="en">Secure Login</span></p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="bottom-nav">
-  <button id="nav-home" class="active" onclick="switchTab('home')"><div class="ico">🏠</div><span class="hi">होम</span><span class="en">Home</span></button>
-  <button id="nav-bazaar" onclick="switchTab('bazaar')"><div class="ico">🔍</div><span class="hi">खोजें</span><span class="en">Search</span></button>
-  <button id="nav-addShop" onclick="switchTab('addShop')"><div class="ico">➕</div><span class="hi">जोड़ें</span><span class="en">Add</span></button>
-  <button id="nav-onlineTab" onclick="switchTab('onlineTab')"><div class="ico">🟢</div><span class="hi">ऑनलाइन</span><span class="en">Online</span></button>
-  <button id="nav-profile" onclick="switchTab('profile')"><div class="ico">👤</div><span class="hi">प्रोफाइल</span><span class="en">Profile</span></button>
+<nav class="bottom-nav" id="bottomNav">
+  <button id="nav-home" onclick="switchTab('home')"><span class="ico">🏠</span><span class="hi">होम</span><span class="en">Home</span></button>
+  <button id="nav-search" onclick="switchTab('search')"><span class="ico">🔍</span><span class="hi">खोजें</span><span class="en">Search</span></button>
+  <button id="nav-add" onclick="switchTab('add')"><span class="ico">➕</span><span class="hi">जोड़ें</span><span class="en">Add</span></button>
+  <button id="nav-profile" onclick="switchTab('profile')"><span class="ico">👤</span><span class="hi">प्रोफाइल</span><span class="en">Profile</span></button>
 </nav>
 
+<!-- SHOP DETAIL MODAL -->
 <div id="shopModal" class="modal-overlay hidden" onclick="if(event.target.id==='shopModal')closeShopModal()">
-    <div class="bottom-sheet">
-        <button class="sheet-close" onclick="closeShopModal()"></button>
-        <div style="width:56px;height:56px;background:var(--primary-light);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;">🏬</div>
-        <h2 id="mShopName" style="font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">Name</h2>
-        <div id="mShopCat" style="font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:12px;"></div>
-        <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;">
-            <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">📍 पता</div>
-            <div id="mShopLoc" style="font-size:13px;font-weight:600;color:var(--text-dark);line-height:1.5;"></div>
-        </div>
-        <div style="display:flex;gap:12px;margin-bottom:12px;">
-            <button class="btn" id="mCallBtn" style="flex:1;margin:0;background:var(--accent-soft);color:var(--accent-dark);">📞 कॉल करें</button>
-            <button class="btn" id="mRouteBtn" style="flex:1;margin:0;background:var(--info-soft);color:var(--info);">📍 रास्ता</button>
-        </div>
-        <button class="btn btn-secondary" onclick="closeShopModal()">बंद करें</button>
+  <div class="modal">
+    <div class="modal-handle" onclick="closeShopModal()"></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div class="shop-img" style="width:56px;height:56px;font-size:26px;" id="mShopIcon">🏪</div>
+      <div style="flex:1;min-width:0;">
+        <h2 id="mShopName" style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:3px;">—</h2>
+        <div id="mShopCat" style="font-size:12px;color:var(--text-muted);font-weight:600;">—</div>
+      </div>
     </div>
+    <div class="modal-row"><span class="lbl">📞 Phone</span><span class="val" id="mShopPhone">—</span></div>
+    <div class="modal-row"><span class="lbl">📍 Address</span><span class="val" id="mShopAddr" style="max-width:60%;">—</span></div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn" style="margin:0;background:var(--primary-light);color:var(--primary-dark);" id="mCallBtn">📞 <span class="hi">कॉल</span><span class="en">Call</span></button>
+      <button class="btn" style="margin:0;background:var(--primary-light);color:var(--primary-dark);" id="mMapBtn">📍 <span class="hi">रास्ता</span><span class="en">Map</span></button>
+    </div>
+  </div>
 </div>
 
+<!-- PREFS MODAL -->
 <div id="prefsModal" class="modal-overlay hidden" onclick="if(event.target.id==='prefsModal')closePrefs()">
-    <div class="bottom-sheet">
-        <button class="sheet-close" onclick="closePrefs()"></button>
-        <h2 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:20px;">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></h2>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-            <button class="btn btn-secondary" onclick="toggleTheme()" style="margin:0;">🌙 थीम बदलें</button>
-            <button class="btn btn-secondary" onclick="toggleLang()" style="margin:0;">🌐 भाषा बदलें (हिंदी / English)</button>
-            <button class="btn btn-secondary" onclick="shareApp()" style="margin:0;">📤 ऐप शेयर करें</button>
-            <button class="btn btn-secondary" onclick="closePrefs()" style="margin:0;">✖ बंद करें</button>
-        </div>
-    </div>
+  <div class="modal">
+    <div class="modal-handle" onclick="closePrefs()"></div>
+    <h2 class="modal-title">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></h2>
+    <button class="btn btn-secondary" onclick="toggleTheme()" style="margin-bottom:8px;">🌙 <span class="hi">थीम बदलें</span><span class="en">Toggle Theme</span></button>
+    <button class="btn btn-secondary" onclick="toggleLang()" style="margin-bottom:8px;">🌐 <span class="hi">भाषा बदलें</span><span class="en">Change Language</span></button>
+    <button class="btn btn-secondary" onclick="shareApp()" style="margin-bottom:8px;">📤 <span class="hi">शेयर करें</span><span class="en">Share</span></button>
+    <button class="btn" onclick="closePrefs()"><span class="hi">बंद करें</span><span class="en">Close</span></button>
+  </div>
 </div>
 
-<!-- FIREBASE SDK -->
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyAdg2ZLjrpIWryYjRnsus3MvtRDR2SqztI",
@@ -345,28 +400,42 @@ const firebaseConfig = {
   messagingSenderId: "755973559107",
   appId: "1:755973559107:web:29cc37faba90f65d3d15f6"
 };
-
 const ADMIN_EMAILS = ["ashifmd400@gmail.com"];
-
-function isAdminEmail(email){
-  if(!email) return false;
-  return ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(email.trim().toLowerCase());
-}
 
 let auth = null, db = null;
 try {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
   if (firebase.firestore) db = firebase.firestore();
-
-  // महत्वपूर्ण: LOCAL persistence रखें ताकि लॉगिन करते ही तुरंत लॉगआउट न हो (वेब + ऐप दोनों में)
   auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-} catch (e) {
-  console.error("Init error:", e);
-}
+} catch(e){ console.error("Init error:", e); }
 
-/* ---------- TOAST ---------- */
-function showToast(msg, type='info'){
+/* ====== STATE ====== */
+let currentUser = null;
+let isAdminUser = false;
+let shops = [];
+let usersMap = {};
+let settings = { premiumEnabled: true };
+let activeCat = 'all';
+let currentTab = 'auth';
+let currentAdminTab = 'pending';
+let authHandledOnce = false;
+let isLoggingIn = false;
+let secretTapCount = 0, secretTapTimer = null;
+
+const CATEGORIES = [
+  { id:'grocery', name:'किराना', en:'Grocery', icon:'🛒', cls:'cat-bg-green' },
+  { id:'medical', name:'मेडिकल', en:'Medical', icon:'💊', cls:'cat-bg-red' },
+  { id:'food', name:'खाना', en:'Food', icon:'🍔', cls:'cat-bg-orange' },
+  { id:'service', name:'सर्विस', en:'Service', icon:'🔧', cls:'cat-bg-blue' },
+  { id:'job', name:'रोज़गार', en:'Jobs', icon:'💼', cls:'cat-bg-purple' },
+  { id:'other', name:'अन्य', en:'Other', icon:'🏪', cls:'cat-bg-cyan' }
+];
+function catById(id){ return CATEGORIES.find(c=>c.id===id) || CATEGORIES[5]; }
+function isAdminEmail(e){ return e && ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(e.trim().toLowerCase()); }
+
+/* ====== TOAST ====== */
+function toast(msg, type='info'){
   const box = document.getElementById('toastBox');
   if(!box) return;
   const el = document.createElement('div');
@@ -377,266 +446,73 @@ function showToast(msg, type='info'){
   setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 250); }, 3000);
 }
 
-/* ---------- NAVIGATION ---------- */
-let currentTab = 'auth';
-function switchTab(tabId){
-  currentTab = tabId;
-  const sections = ['home','bazaar','addShop','onlineTab','profile','auth'];
-  sections.forEach(id=>{
-    const sec = document.getElementById(id);
-    if(sec) sec.classList.toggle('hidden', id !== tabId);
+/* ====== NAV ====== */
+function switchTab(tab){
+  currentTab = tab;
+  ['home','search','add','profile','auth'].forEach(id=>{
+    const s = document.getElementById(id);
+    if(s) s.classList.toggle('active', id === tab);
   });
-  document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.classList.remove('active'));
-  const navBtn = document.getElementById('nav-' + tabId);
-  if(navBtn) navBtn.classList.add('active');
-  const backBtn = document.getElementById('backBtn');
-  if(backBtn) backBtn.style.display = tabId === 'home' ? 'none' : 'flex';
-  window.scrollTo({top:0, behavior:'smooth'});
-
-  if(tabId === 'profile') updateAdminPanelUI();
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + tab);
+  if(nb) nb.classList.add('active');
+  const bb = document.getElementById('backBtn');
+  if(bb) bb.classList.toggle('show', tab !== 'home' && tab !== 'auth');
+  document.getElementById('bottomNav').style.display = tab === 'auth' ? 'none' : 'flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(tab === 'profile') refreshProfile();
+  if(tab === 'home') renderHome();
+  if(tab === 'search') renderSearch();
+  if(tab === 'add') renderAddForm();
 }
 function goHome(){ switchTab('home'); }
 
-/* ---------- THEME & LANG ---------- */
+/* ====== THEME / LANG ====== */
 function toggleTheme(){
   document.body.classList.toggle('theme-dark');
-  document.body.classList.toggle('theme-light');
-  const isDark = document.body.classList.contains('theme-dark');
-  const btn = document.getElementById('themeBtn');
-  if(btn) btn.textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('theme-dark') ? '☀️' : '🌙';
 }
 function toggleLang(){
   const isHi = document.body.classList.contains('lang-hi');
   document.body.classList.toggle('lang-hi', !isHi);
   document.body.classList.toggle('lang-en', isHi);
-  const btn = document.getElementById('langBtn');
-  if(btn) btn.textContent = isHi ? 'हि' : 'EN';
+  document.getElementById('langBtn').textContent = isHi ? 'हि' : 'EN';
 }
 function shareApp(){
   if(navigator.share){
-    navigator.share({ title:'अपना क्षेत्र', text:'अपने आस-पास की दुकानें और सेवाएँ खोजें!', url:location.href }).catch(()=>{});
+    navigator.share({ title:'अपना क्षेत्र', text:'अपने आस-पास की दुकानें खोजें!', url:location.href }).catch(()=>{});
   } else {
     navigator.clipboard?.writeText(location.href);
-    showToast('🔗 लिंक कॉपी हो गया!', 'success');
-  }
-}
-function openAiModal(){ showToast('🤖 सहायक जल्द आ रहा है!', 'info'); }
-function detectUserLocation(){
-  const dot = document.getElementById('locDot');
-  const txt = document.getElementById('locText');
-  if(dot) dot.classList.add('active');
-  if(txt) txt.textContent = '📍 आपकी लोकेशन सेट है (10 KM)';
-  showToast('📍 लोकेशन सेट हो गई!', 'success');
-}
-function toggleAreaMap(){ document.getElementById('myAreaCard')?.classList.toggle('collapsed'); }
-function recenterArea(){ detectUserLocation(); }
-
-/* ---------- SHOPS ---------- */
-const CATEGORIES = [
-  { id:'grocery', name:'किराना', icon:'🛒', bg:'bg-green' },
-  { id:'medical', name:'मेडिकल', icon:'💊', bg:'bg-red' },
-  { id:'food', name:'खाना', icon:'🍔', bg:'bg-orange' },
-  { id:'service', name:'सर्विस', icon:'🔧', bg:'bg-blue' },
-  { id:'job', name:'रोज़गार', icon:'💼', bg:'bg-purple' },
-  { id:'other', name:'अन्य', icon:'🏪', bg:'bg-cyan' }
-];
-let SHOPS = [
-  { id:1, name:'शर्मा किराना स्टोर', sub:'किराना स्टोर', phone:'9876543210', loc:'मेन रोड, अपना क्षेत्र', dist:0.8, rating:4.6, cat:'grocery' },
-  { id:2, name:'जय मेडिकल', sub:'मेडिकल शॉप', phone:'9876543211', loc:'बाज़ार गली', dist:1.5, rating:4.8, cat:'medical' },
-  { id:3, name:'अली ढाबा', sub:'ढाबा', phone:'9876543212', loc:'हाईवे के पास', dist:2.1, rating:4.4, cat:'food' }
-];
-
-function renderCategories(){
-  const grid = document.getElementById('catGrid');
-  if(!grid) return;
-  grid.innerHTML = CATEGORIES.map(c=>`
-    <div class="cat-card-v" onclick="filterByCategory('${c.id}')">
-      <div class="cat-ico ${c.bg}">${c.icon}</div>
-      <div class="cat-lbl">${c.name}</div>
-    </div>
-  `).join('');
-}
-let activeCat = 'all';
-function filterByCategory(cat){
-  activeCat = cat;
-  switchTab('bazaar');
-  renderFilters();
-  renderShops();
-}
-function renderFilters(){
-  const fc = document.getElementById('filterContainer');
-  if(!fc) return;
-  fc.innerHTML = `<button class="filter-chip ${activeCat==='all'?'active':''}" onclick="filterByCategory('all')">सभी</button>` +
-    CATEGORIES.map(c=>`<button class="filter-chip ${activeCat===c.id?'active':''}" onclick="filterByCategory('${c.id}')">${c.icon} ${c.name}</button>`).join('');
-}
-function shopCardHtml(s){
-  return `
-    <div class="shop-card" onclick="openShopModal(${s.id})">
-      <div class="shop-img-box">🏬</div>
-      <div class="shop-info">
-        <h3>${s.name}</h3>
-        <div class="cat-lbl">${s.sub} • ${s.loc}</div>
-        <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
-          <span class="rating-badge">⭐ ${s.rating}</span>
-          <span class="dist-lbl">📍 ${s.dist} KM</span>
-        </div>
-      </div>
-    </div>
-  `;
-}
-function renderShops(){
-  const list = document.getElementById('shopListContainer');
-  const nearby = document.getElementById('nearbyShopsContainer');
-  const online = document.getElementById('onlineShopListContainer');
-  if(!list) return;
-  const q = (document.getElementById('bazaarSearch')?.value || '').toLowerCase();
-  let filtered = SHOPS.filter(s=>{
-    const matchCat = activeCat === 'all' || s.cat === activeCat;
-    const matchQ = !q || s.name.toLowerCase().includes(q) || s.loc.toLowerCase().includes(q);
-    return matchCat && matchQ;
-  });
-  list.innerHTML = filtered.length ? filtered.map(shopCardHtml).join('') : `<div class="empty-state"><div class="icon">🔍</div><div class="title">कोई दुकान नहीं मिली</div></div>`;
-  if(nearby) nearby.innerHTML = SHOPS.slice(0,2).map(shopCardHtml).join('');
-  if(online) online.innerHTML = SHOPS.map(shopCardHtml).join('');
-  const nh = document.getElementById('nearbyHeader');
-  if(nh) nh.style.display = 'flex';
-  const ats = document.getElementById('adminTotalShops');
-  if(ats) ats.textContent = SHOPS.length;
-}
-function onSearchInput(){ renderShops(); }
-function openShopModal(id){
-  const s = SHOPS.find(x=>x.id===id);
-  if(!s) return;
-  document.getElementById('mShopName').textContent = s.name;
-  document.getElementById('mShopCat').textContent = s.sub;
-  document.getElementById('mShopLoc').textContent = s.loc;
-  document.getElementById('mCallBtn').onclick = ()=> location.href = 'tel:' + s.phone;
-  document.getElementById('mRouteBtn').onclick = ()=> window.open('https://maps.google.com/?q='+encodeURIComponent(s.loc), '_blank');
-  document.getElementById('shopModal').classList.remove('hidden');
-}
-function closeShopModal(){ document.getElementById('shopModal').classList.add('hidden'); }
-function submitShop(){
-  const name = document.getElementById('addName')?.value.trim();
-  const loc = document.getElementById('addLoc')?.value.trim();
-  const phone = document.getElementById('addPhone')?.value.trim();
-  if(!name || !phone){ showToast('⚠️ नाम और फोन नंबर भरें', 'error'); return; }
-  SHOPS.unshift({ id:Date.now(), name, sub:'सामान्य', phone, loc:loc||'स्थानीय क्षेत्र', dist:0.5, rating:4.5, cat:'other' });
-  renderShops();
-  showToast('✅ दुकान रजिस्टर हो गई!', 'success');
-  switchTab('home');
-}
-function openPrefsModal(){ document.getElementById('prefsModal')?.classList.remove('hidden'); }
-function closePrefs(){ document.getElementById('prefsModal')?.classList.add('hidden'); }
-
-/* =========================================================
-   ADMIN DASHBOARD LOGIC
-   ========================================================= */
-function updateAdminPanelUI(){
-  const user = auth && auth.currentUser;
-  const adminPanel = document.getElementById('adminPanel');
-  const profileBadge = document.getElementById('profileBadge');
-  const isAdmin = user && isAdminEmail(user.email);
-
-  if(adminPanel) adminPanel.style.display = isAdmin ? 'block' : 'none';
-  if(profileBadge && isAdmin){
-    profileBadge.innerHTML = '👑 <span class="hi">ADMIN</span><span class="en">ADMIN</span>';
-    profileBadge.style.color = '#B91C1C';
-  } else if(profileBadge){
-    profileBadge.innerHTML = '✅ <span class="hi">वेरिफाइड यूज़र</span><span class="en">Verified User</span>';
-    profileBadge.style.color = 'var(--accent-dark)';
-  }
-  if(isAdmin) setAdminTab('shops');
-}
-
-function setAdminTab(tab){
-  document.querySelectorAll('.admin-tab').forEach(btn=>{
-    btn.classList.toggle('active', btn.dataset.tab === tab);
-  });
-  const content = document.getElementById('adminContent');
-  if(!content) return;
-
-  if(tab === 'shops'){
-    content.innerHTML = SHOPS.map(s=>`
-      <div style="background:rgba(0,0,0,.2);padding:10px;border-radius:8px;margin-bottom:8px;">
-        <div style="font-weight:800;font-size:13px;">🏬 ${s.name}</div>
-        <div style="font-size:11px;opacity:.85;margin:3px 0;">📍 ${s.loc} • 📞 ${s.phone}</div>
-        <span style="font-size:10px;background:rgba(255,255,255,.2);padding:2px 6px;border-radius:4px;">Active</span>
-      </div>
-    `).join('');
-  } else if(tab === 'pending'){
-    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">✅ कोई Pending Request नहीं है</div>`;
-  } else if(tab === 'reported'){
-    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">⚠️ कोई Report नहीं है</div>`;
-  } else if(tab === 'premium'){
-    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">⭐ Premium Users: 0</div>`;
-  } else if(tab === 'stories'){
-    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">📸 कोई Active Story नहीं है</div>`;
-  } else if(tab === 'banned'){
-    content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">🚫 कोई Banned User नहीं है</div>`;
-  } else if(tab === 'settings'){
-    content.innerHTML = `<div style="opacity:.9;line-height:1.6;">⚙️ Settings Active<br>Admin: ${ADMIN_EMAILS[0]}</div>`;
+    toast('🔗 लिंक कॉपी हुआ', 'success');
   }
 }
 
-/* =========================================================
-   GOOGLE LOGIN (POPUP FIRST + REDIRECT FALLBACK, APP SAFE)
-   ========================================================= */
-let secretTapCount = 0;
-let secretTapTimer = null;
-let confirmationResult = null;
-let isLoggingIn = false;
-let authHandledOnce = false;
-
-function isAdminPhoneUnlocked(){
-  try { if(sessionStorage.getItem('apna_admin_otp_unlocked') === '1') return true; } catch(e){}
-  return false;
-}
-function revealAdminPhoneOption(){
-  try { sessionStorage.setItem('apna_admin_otp_unlocked', '1'); } catch(e){}
-  const phoneFields = document.getElementById('phoneAuthFields');
-  if(phoneFields){
-    phoneFields.classList.remove('hidden');
-    phoneFields.style.setProperty('display', 'block', 'important');
-    phoneFields.style.textAlign = 'left';
-  }
-  showToast('🔓 Admin Option Unlocked', 'info');
-}
-
+/* ====== GOOGLE LOGIN (from 48 — preserved exactly) ====== */
 function loginWithGoogle(){
   if(isLoggingIn) return;
-  if(!auth){
-    showToast('⚠️ लॉगिन सेवा उपलब्ध नहीं है', 'error');
-    return;
-  }
+  if(!auth){ toast('⚠️ लॉगिन सेवा उपलब्ध नहीं', 'error'); return; }
   isLoggingIn = true;
   const btn = document.getElementById('googleLoginBtn');
   if(btn) btn.disabled = true;
 
   const provider = new firebase.auth.GoogleAuthProvider();
-  // हर बार लॉगिन करते समय अकाउंट चुनने का विकल्प दिखे
   provider.setCustomParameters({ prompt: 'select_account' });
 
-  // सबसे पहले पॉपअप आज़माएँ (URL में firebaseapp.com नहीं दिखता और मोबाइल/ऐप में स्थिर रहता है)
   auth.signInWithPopup(provider)
-    .then((result) => {
-      if(result && result.user){
-        verifyAndLoginGoogleUser(result.user, true);
-      }
-    })
-    .catch((err) => {
+    .then(res=>{ if(res && res.user) verifyAndLogin(res.user, true); })
+    .catch(err=>{
       console.warn("Popup error:", err);
       const code = err && err.code ? err.code : '';
-      // अगर पॉपअप ब्लॉक/सपोर्टेड नहीं है (जैसे कुछ WebView ऐप्स), तभी Redirect फॉलबैक चलाएँ
       if(
         code === 'auth/popup-blocked' ||
         code === 'auth/operation-not-supported-in-this-environment' ||
-        code === 'auth/cancelled-popup-request' && /Android|iPhone|iPad|iPod|Mobile|wv/i.test(navigator.userAgent)
+        (code === 'auth/cancelled-popup-request' && /Android|iPhone|iPad|iPod|Mobile|wv/i.test(navigator.userAgent))
       ){
-        auth.signInWithRedirect(provider).catch((e2)=>{
-          showToast('Google लॉगिन विफल, दोबारा प्रयास करें', 'error');
+        auth.signInWithRedirect(provider).catch(()=>{
+          toast('Google लॉगिन विफल, दोबारा प्रयास करें', 'error');
         });
       } else if(code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request'){
-        showToast('Google लॉगिन विफल, दोबारा प्रयास करें', 'error');
+        toast('Google लॉगिन विफल, दोबारा प्रयास करें', 'error');
       }
     })
     .finally(()=>{
@@ -645,107 +521,513 @@ function loginWithGoogle(){
     });
 }
 
-function verifyAndLoginGoogleUser(user, isFreshLogin){
-  const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
-  if(!isGoogleUser){
+function verifyAndLogin(user, isFresh){
+  const isGoogle = user && user.providerData && user.providerData.some(p=>p.providerId==='google.com');
+  if(!isGoogle){
     auth.signOut().catch(()=>{});
-    showToast('⛔ सिर्फ Google अकाउंट से लॉगिन करें', 'error');
+    toast('⛔ सिर्फ Google अकाउंट से लॉगिन करें', 'error');
     switchTab('auth');
     return;
   }
-  onAuthSuccess(user, isFreshLogin);
+  onAuthSuccess(user, isFresh);
 }
 
-function onAuthSuccess(user, isFreshLogin){
-  const name = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
-  const email = user.email || '';
-  const pn = document.getElementById('profileName');
-  const pp = document.getElementById('profilePhone');
-  if(pn) pn.textContent = name;
-  if(pp) pp.textContent = email;
+async function onAuthSuccess(user, isFresh){
+  currentUser = user;
+  isAdminUser = isAdminEmail(user.email);
+  try { await ensureUserDoc(user); } catch(e){}
+  try {
+    const banned = await checkBanned(user);
+    if(banned){ currentUser = null; isAdminUser = false; switchTab('auth'); return; }
+  } catch(e){}
 
-  updateAdminPanelUI();
+  await Promise.all([loadShops(), loadSettings(), loadUsers()]);
+  refreshProfile();
+  renderHome();
 
-  if(isFreshLogin){
-    if(isAdminEmail(email)){
-      switchTab('profile');
-      showToast('👑 Admin लॉगिन सफल', 'success');
-    } else {
-      switchTab('home');
-      showToast('✅ लॉगिन सफल', 'success');
-    }
-  } else {
-    // पेज रिफ्रेश/री-लोड पर अगर यूजर पहले से लॉगिन है और auth टैब पर है, तो होम पर भेजें
-    if(currentTab === 'auth'){
-      switchTab(isAdminEmail(email) ? 'profile' : 'home');
-    }
+  if(isFresh){
+    switchTab(isAdminUser ? 'profile' : 'home');
+    toast(isAdminUser ? '👑 Admin लॉगिन सफल' : '✅ लॉगिन सफल', 'success');
+  } else if(currentTab === 'auth'){
+    switchTab(isAdminUser ? 'profile' : 'home');
   }
 }
 
 function logout(){
   if(auth) auth.signOut().catch(()=>{});
-  try { sessionStorage.clear(); } catch(e){}
-  const adminPanel = document.getElementById('adminPanel');
-  if(adminPanel) adminPanel.style.display = 'none';
+  currentUser = null; isAdminUser = false;
+  shops = []; usersMap = {};
+  document.getElementById('adminPanel').style.display = 'none';
   switchTab('auth');
-  showToast('👋 लॉगआउट हो गया', 'info');
+  toast('👋 लॉगआउट हो गया', 'info');
 }
 
-/* Admin Phone OTP (Hidden) */
-function sendPhoneOtp(){
-  if(!isAdminPhoneUnlocked() || !auth){ showToast('⛔ उपलब्ध नहीं है', 'error'); return; }
-  const num = document.getElementById('authPhoneNumber')?.value.trim();
-  if(!/^\d{10}$/.test(num)){ showToast('⚠️ 10 अंकों का नंबर डालें', 'error'); return; }
-  const appVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size:'invisible' });
-  auth.signInWithPhoneNumber('+91' + num, appVerifier)
-    .then(res=>{
-      confirmationResult = res;
-      document.getElementById('otpVerifyArea')?.classList.remove('hidden');
-      showToast('📩 OTP भेजा गया!', 'success');
-    })
-    .catch(()=>showToast('OTP भेजने में समस्या', 'error'));
+/* ====== FIRESTORE DATA ====== */
+async function ensureUserDoc(user){
+  if(!db) return;
+  const ref = db.collection('users').doc(user.uid);
+  const doc = await ref.get();
+  if(!doc.exists){
+    await ref.set({
+      email: user.email || '',
+      name: user.displayName || (user.email||'').split('@')[0],
+      premium: false,
+      banned: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
 }
-function verifyPhoneOtp(){
-  const code = document.getElementById('authOtpCode')?.value.trim();
-  if(!code || !confirmationResult){ showToast('⚠️ OTP डालें', 'error'); return; }
-  confirmationResult.confirm(code)
-    .then(res=>onAuthSuccess(res.user, true))
-    .catch(()=>showToast('गलत OTP', 'error'));
+async function checkBanned(user){
+  if(!db) return false;
+  const doc = await db.collection('users').doc(user.uid).get();
+  if(doc.exists && doc.data().banned){
+    await auth.signOut();
+    toast('⛔ आपका अकाउंट बैन है', 'error');
+    return true;
+  }
+  return false;
 }
 
-/* ---------- INIT ---------- */
+async function loadShops(){
+  if(!db) return;
+  try {
+    const snap = await db.collection('shops').orderBy('createdAt','desc').get();
+    shops = snap.docs.map(d=>({ id:d.id, ...d.data() }));
+  } catch(e){
+    console.error("loadShops:", e);
+    shops = [];
+  }
+}
+async function loadSettings(){
+  if(!db) return;
+  try {
+    const doc = await db.collection('settings').doc('global').get();
+    if(doc.exists) settings = { ...settings, ...doc.data() };
+  } catch(e){ console.error("loadSettings:", e); }
+}
+async function loadUsers(){
+  if(!db || !isAdminUser) return;
+  try {
+    const snap = await db.collection('users').get();
+    usersMap = {};
+    snap.forEach(d=>{ usersMap[d.id] = { id:d.id, ...d.data() }; });
+  } catch(e){ console.error("loadUsers:", e); }
+}
+
+async function addShopToDb(data){
+  if(!db || !currentUser) return false;
+  try {
+    await db.collection('shops').add({
+      name: data.name,
+      category: data.category,
+      phone: data.phone,
+      address: data.address,
+      ownerId: currentUser.uid,
+      ownerEmail: currentUser.email || '',
+      ownerName: currentUser.displayName || '',
+      status: 'pending',
+      premium: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    return true;
+  } catch(e){ console.error("addShop:", e); return false; }
+}
+
+async function updateShop(id, patch){
+  if(!db) return false;
+  try { await db.collection('shops').doc(id).update(patch); return true; }
+  catch(e){ console.error("updateShop:", e); return false; }
+}
+async function deleteShop(id){
+  if(!db) return false;
+  try { await db.collection('shops').doc(id).delete(); return true; }
+  catch(e){ console.error("deleteShop:", e); return false; }
+}
+async function updateSettings(patch){
+  if(!db) return false;
+  try {
+    await db.collection('settings').doc('global').set({ ...settings, ...patch }, { merge:true });
+    settings = { ...settings, ...patch };
+    return true;
+  } catch(e){ console.error("updateSettings:", e); return false; }
+}
+async function updateUser(uid, patch){
+  if(!db) return false;
+  try { await db.collection('users').doc(uid).update(patch); return true; }
+  catch(e){ console.error("updateUser:", e); return false; }
+}
+
+/* ====== RENDERING ====== */
+function shopCard(s){
+  const cat = catById(s.category);
+  return `
+    <div class="shop-card ${s.premium?'premium':''}" onclick="openShopModal('${s.id}')">
+      <div class="shop-img">${cat.icon}</div>
+      <div class="shop-info">
+        <div class="shop-name">${escapeHtml(s.name||'—')} ${s.premium?'<span class="badge b-premium">⭐</span>':''}</div>
+        <div class="shop-meta">${escapeHtml(cat.name)} • ${escapeHtml(s.address||'')}</div>
+      </div>
+    </div>`;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function approvedShops(){ return shops.filter(s=>s.status === 'approved'); }
+
+function renderCategories(){
+  const grid = document.getElementById('catGrid');
+  if(!grid) return;
+  grid.innerHTML = CATEGORIES.map(c=>`
+    <div class="cat-card" onclick="filterCategory('${c.id}')">
+      <div class="cat-ico ${c.cls}">${c.icon}</div>
+      <div class="cat-lbl"><span class="hi">${c.name}</span><span class="en">${c.en}</span></div>
+    </div>`).join('');
+}
+
+function renderHome(){
+  renderCategories();
+  const approved = approvedShops();
+  const premium = approved.filter(s=>s.premium);
+
+  const ph = document.getElementById('premiumHdr');
+  const pl = document.getElementById('premiumList');
+  if(premium.length){
+    ph.style.display = 'flex';
+    pl.innerHTML = premium.slice(0,4).map(shopCard).join('');
+  } else { ph.style.display = 'none'; pl.innerHTML = ''; }
+
+  const nh = document.getElementById('nearbyHdr');
+  const nl = document.getElementById('nearbyList');
+  if(approved.length){
+    nh.style.display = 'flex';
+    nl.innerHTML = approved.slice(0,3).map(shopCard).join('');
+  } else {
+    nh.style.display = 'none';
+    nl.innerHTML = '';
+  }
+
+  const ah = document.getElementById('allHdr');
+  const al = document.getElementById('allList');
+  if(approved.length > 3){
+    ah.style.display = 'flex';
+    al.innerHTML = approved.slice(3).map(shopCard).join('');
+  } else if(approved.length === 0){
+    ah.style.display = 'none';
+    al.innerHTML = `<div class="empty">
+      <div class="empty-ico">🏪</div>
+      <div class="empty-title"><span class="hi">अभी कोई दुकान नहीं</span><span class="en">No shops yet</span></div>
+      <div class="empty-desc"><span class="hi">पहली दुकान जोड़ें — "+" बटन दबाएं</span><span class="en">Add first shop — tap "+"</span></div>
+    </div>`;
+  } else {
+    ah.style.display = 'none';
+    al.innerHTML = '';
+  }
+}
+
+function filterCategory(cat){
+  activeCat = cat;
+  switchTab('search');
+  renderFilters();
+  renderSearch();
+}
+function renderFilters(){
+  const fs = document.getElementById('filterScroll');
+  if(!fs) return;
+  fs.innerHTML = `<button class="filter-chip ${activeCat==='all'?'active':''}" onclick="filterCategory('all')">सभी</button>` +
+    CATEGORIES.map(c=>`<button class="filter-chip ${activeCat===c.id?'active':''}" onclick="filterCategory('${c.id}')">${c.icon} ${c.name}</button>`).join('');
+}
+
+function renderSearch(){
+  renderFilters();
+  const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+  const results = approvedShops().filter(s=>{
+    const catOk = activeCat === 'all' || s.category === activeCat;
+    const qOk = !q || (s.name||'').toLowerCase().includes(q) || (s.address||'').toLowerCase().includes(q) || (s.phone||'').includes(q);
+    return catOk && qOk;
+  });
+  const box = document.getElementById('searchResults');
+  if(!box) return;
+  if(results.length === 0){
+    box.innerHTML = `<div class="empty">
+      <div class="empty-ico">🔍</div>
+      <div class="empty-title"><span class="hi">कोई दुकान नहीं मिली</span><span class="en">No shops found</span></div>
+      <div class="empty-desc"><span class="hi">दूसरी श्रेणी या शब्द आज़माएं</span><span class="en">Try another category or word</span></div>
+    </div>`;
+  } else {
+    box.innerHTML = results.map(shopCard).join('');
+  }
+}
+
+function renderAddForm(){
+  const sel = document.getElementById('addCat');
+  if(sel && sel.options.length === 0){
+    sel.innerHTML = CATEGORIES.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  }
+}
+
+async function submitShop(){
+  const name = document.getElementById('addName').value.trim();
+  const category = document.getElementById('addCat').value;
+  const phone = document.getElementById('addPhone').value.trim();
+  const address = document.getElementById('addAddr').value.trim();
+
+  if(!name || !phone || !address){
+    toast('⚠️ सभी ज़रूरी फ़ील्ड भरें', 'error'); return;
+  }
+  if(!/^\d{10}$/.test(phone)){
+    toast('⚠️ 10 अंकों का फोन नंबर डालें', 'error'); return;
+  }
+  const btn = document.getElementById('submitShopBtn');
+  btn.disabled = true;
+  const ok = await addShopToDb({ name, category, phone, address });
+  btn.disabled = false;
+  if(ok){
+    toast('✅ दुकान admin approval के लिए भेजी गई', 'success');
+    document.getElementById('addName').value = '';
+    document.getElementById('addPhone').value = '';
+    document.getElementById('addAddr').value = '';
+    await loadShops();
+    renderHome();
+    switchTab('home');
+  } else {
+    toast('❌ दुकान जोड़ने में समस्या', 'error');
+  }
+}
+
+/* ====== SHOP MODAL ====== */
+function openShopModal(id){
+  const s = shops.find(x=>x.id === id);
+  if(!s) return;
+  const cat = catById(s.category);
+  document.getElementById('mShopIcon').textContent = cat.icon;
+  document.getElementById('mShopName').textContent = s.name || '—';
+  document.getElementById('mShopCat').textContent = cat.name + (s.premium ? ' • ⭐ Premium' : '');
+  document.getElementById('mShopPhone').textContent = s.phone || '—';
+  document.getElementById('mShopAddr').textContent = s.address || '—';
+  document.getElementById('mCallBtn').onclick = ()=>{ if(s.phone) location.href = 'tel:' + s.phone; };
+  document.getElementById('mMapBtn').onclick = ()=>{
+    const q = encodeURIComponent((s.name||'') + ' ' + (s.address||''));
+    window.open('https://www.google.com/maps/search/?api=1&query=' + q, '_blank');
+  };
+  document.getElementById('shopModal').classList.remove('hidden');
+}
+function closeShopModal(){ document.getElementById('shopModal').classList.add('hidden'); }
+
+/* ====== PREFS ====== */
+function openPrefs(){ document.getElementById('prefsModal').classList.remove('hidden'); }
+function closePrefs(){ document.getElementById('prefsModal').classList.add('hidden'); }
+
+/* ====== PROFILE ====== */
+function refreshProfile(){
+  if(!currentUser) return;
+  document.getElementById('profileName').textContent = currentUser.displayName || (currentUser.email||'').split('@')[0];
+  document.getElementById('profileEmail').textContent = currentUser.email || '';
+  const badge = document.getElementById('profileBadge');
+  if(isAdminUser){
+    badge.innerHTML = '<span class="badge b-premium" style="font-size:11px;padding:4px 10px;">👑 ADMIN</span>';
+  } else {
+    badge.innerHTML = '<span class="badge b-approved" style="font-size:11px;padding:4px 10px;">✅ <span class="hi">वेरिफाइड यूज़र</span><span class="en">Verified User</span></span>';
+  }
+  const ap = document.getElementById('adminPanel');
+  if(isAdminUser){
+    ap.style.display = 'block';
+    updateAdminStats();
+    setAdminTab(currentAdminTab);
+  } else {
+    ap.style.display = 'none';
+  }
+}
+
+/* ====== ADMIN ====== */
+function updateAdminStats(){
+  if(!isAdminUser) return;
+  const pending = shops.filter(s=>s.status === 'pending').length;
+  const totalShops = shops.length;
+  const totalUsers = Object.keys(usersMap).length;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statShops').textContent = totalShops;
+  document.getElementById('statUsers').textContent = totalUsers;
+}
+
+function setAdminTab(tab){
+  currentAdminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab === tab));
+  const c = document.getElementById('adminContent');
+  if(!c) return;
+
+  if(tab === 'pending'){
+    const pending = shops.filter(s=>s.status === 'pending');
+    if(pending.length === 0){
+      c.innerHTML = `<div class="admin-empty">✅ <span class="hi">कोई Pending Request नहीं</span><span class="en">No pending requests</span></div>`;
+      return;
+    }
+    c.innerHTML = pending.map(s=>{
+      const cat = catById(s.category);
+      return `<div class="admin-item">
+        <div class="admin-item-name">${cat.icon} ${escapeHtml(s.name||'')}</div>
+        <div class="admin-item-meta">${escapeHtml(s.address||'')}<br>📞 ${escapeHtml(s.phone||'')} • ${escapeHtml(s.ownerEmail||'')}</div>
+        <div class="admin-actions">
+          <button class="admin-btn approve" onclick="approveShop('${s.id}')">✅ Approve</button>
+          <button class="admin-btn reject" onclick="rejectShop('${s.id}')">❌ Reject</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  else if(tab === 'shops'){
+    if(shops.length === 0){
+      c.innerHTML = `<div class="admin-empty">🏪 <span class="hi">कोई दुकान नहीं</span><span class="en">No shops</span></div>`;
+      return;
+    }
+    c.innerHTML = shops.map(s=>{
+      const cat = catById(s.category);
+      const statusBadge = s.status === 'approved'
+        ? '<span style="font-size:9px;background:rgba(5,150,105,.4);padding:2px 6px;border-radius:4px;margin-left:4px;">APPROVED</span>'
+        : s.status === 'pending'
+        ? '<span style="font-size:9px;background:rgba(217,119,6,.4);padding:2px 6px;border-radius:4px;margin-left:4px;">PENDING</span>'
+        : '<span style="font-size:9px;background:rgba(220,38,38,.4);padding:2px 6px;border-radius:4px;margin-left:4px;">REJECTED</span>';
+      return `<div class="admin-item">
+        <div class="admin-item-name">${cat.icon} ${escapeHtml(s.name||'')} ${s.premium?'<span style="font-size:10px;background:rgba(245,158,11,.5);padding:2px 6px;border-radius:4px;margin-left:4px;">⭐</span>':''}${statusBadge}</div>
+        <div class="admin-item-meta">${escapeHtml(s.address||'')}<br>📞 ${escapeHtml(s.phone||'')}</div>
+        <div class="admin-actions">
+          <button class="admin-btn premium" onclick="toggleShopPremium('${s.id}')">${s.premium?'⭐ Remove':'⭐ Premium'}</button>
+          <button class="admin-btn delete" onclick="confirmDeleteShop('${s.id}')">🗑️ Delete</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  else if(tab === 'users'){
+    const uids = Object.keys(usersMap);
+    if(uids.length === 0){
+      c.innerHTML = `<div class="admin-empty">👥 <span class="hi">कोई यूज़र नहीं</span><span class="en">No users</span></div>`;
+      return;
+    }
+    c.innerHTML = uids.map(uid=>{
+      const u = usersMap[uid];
+      return `<div class="admin-item">
+        <div class="admin-item-name">${escapeHtml(u.name||'—')} ${u.premium?'<span style="font-size:10px;background:rgba(245,158,11,.5);padding:2px 6px;border-radius:4px;margin-left:4px;">⭐</span>':''}${u.banned?'<span style="font-size:10px;background:rgba(220,38,38,.5);padding:2px 6px;border-radius:4px;margin-left:4px;">BANNED</span>':''}</div>
+        <div class="admin-item-meta">${escapeHtml(u.email||'')}</div>
+        <div class="admin-actions">
+          <button class="admin-btn premium" onclick="toggleUserPremium('${uid}')">${u.premium?'⭐ Remove':'⭐ Premium'}</button>
+          <button class="admin-btn ban" onclick="toggleUserBan('${uid}')">${u.banned?'✅ Unban':'🚫 Ban'}</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  else if(tab === 'premium'){
+    const premiumUsers = Object.values(usersMap).filter(u=>u.premium);
+    const premiumShops = shops.filter(s=>s.premium);
+    c.innerHTML = `
+      <div class="flag-row">
+        <div class="flag-label">Premium Plan<small>Global on/off switch</small></div>
+        <label class="switch">
+          <input type="checkbox" id="premEnabledToggle" ${settings.premiumEnabled?'checked':''} onchange="toggleGlobalPremium(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);">
+        <div style="font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px;">⭐ Premium Users (${premiumUsers.length})</div>
+        ${premiumUsers.length ? premiumUsers.map(u=>`<div style="font-size:11px;padding:4px 0;opacity:.9;">• ${escapeHtml(u.name||u.email||'')}</div>`).join('') : '<div style="font-size:11px;opacity:.7;">कोई नहीं</div>'}
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);">
+        <div style="font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px;">⭐ Premium Shops (${premiumShops.length})</div>
+        ${premiumShops.length ? premiumShops.map(s=>`<div style="font-size:11px;padding:4px 0;opacity:.9;">• ${escapeHtml(s.name||'')}</div>`).join('') : '<div style="font-size:11px;opacity:.7;">कोई नहीं</div>'}
+      </div>`;
+  }
+  else if(tab === 'settings'){
+    c.innerHTML = `
+      <div class="flag-row">
+        <div class="flag-label">App Name<small>अपना क्षेत्र</small></div>
+        <div style="font-size:11px;opacity:.85;">v1.0</div>
+      </div>
+      <div class="flag-row">
+        <div class="flag-label">Admin Email<small>${ADMIN_EMAILS[0]}</small></div>
+        <div style="font-size:11px;opacity:.85;">Active</div>
+      </div>
+      <div class="flag-row">
+        <div class="flag-label">Firestore<small>apna-chhetr</small></div>
+        <div style="font-size:11px;opacity:.85;">Connected</div>
+      </div>
+      <div class="flag-row">
+        <div class="flag-label">Total Shops<small>All statuses</small></div>
+        <div style="font-size:11px;opacity:.85;">${shops.length}</div>
+      </div>`;
+  }
+}
+
+async function approveShop(id){
+  const ok = await updateShop(id, { status:'approved' });
+  if(ok){ toast('✅ दुकान approve हुई', 'success'); await loadShops(); renderHome(); updateAdminStats(); setAdminTab('pending'); }
+  else toast('❌ विफल', 'error');
+}
+async function rejectShop(id){
+  const ok = await updateShop(id, { status:'rejected' });
+  if(ok){ toast('❌ दुकान reject हुई', 'info'); await loadShops(); updateAdminStats(); setAdminTab('pending'); }
+  else toast('❌ विफल', 'error');
+}
+async function toggleShopPremium(id){
+  const s = shops.find(x=>x.id === id);
+  if(!s) return;
+  const ok = await updateShop(id, { premium: !s.premium });
+  if(ok){ toast(s.premium ? '⭐ Premium हटाया' : '⭐ Premium बनाया', 'success'); await loadShops(); renderHome(); setAdminTab('shops'); }
+  else toast('❌ विफल', 'error');
+}
+async function confirmDeleteShop(id){
+  const s = shops.find(x=>x.id === id);
+  if(!s) return;
+  if(!confirm(`Delete "${s.name}"?`)) return;
+  const ok = await deleteShop(id);
+  if(ok){ toast('🗑️ दुकान हट गई', 'info'); await loadShops(); renderHome(); updateAdminStats(); setAdminTab('shops'); }
+  else toast('❌ विफल', 'error');
+}
+async function toggleUserPremium(uid){
+  const u = usersMap[uid];
+  if(!u) return;
+  const ok = await updateUser(uid, { premium: !u.premium });
+  if(ok){ toast(u.premium?'⭐ हटाया':'⭐ Premium बना', 'success'); await loadUsers(); setAdminTab('users'); }
+  else toast('❌ विफल', 'error');
+}
+async function toggleUserBan(uid){
+  const u = usersMap[uid];
+  if(!u) return;
+  const ok = await updateUser(uid, { banned: !u.banned });
+  if(ok){ toast(u.banned?'✅ Unban हुआ':'🚫 Ban हुआ', 'info'); await loadUsers(); setAdminTab('users'); }
+  else toast('❌ विफल', 'error');
+}
+async function toggleGlobalPremium(val){
+  const ok = await updateSettings({ premiumEnabled: val });
+  if(ok){ toast(val ? '⭐ Premium Plan ON' : '⭐ Premium Plan OFF', 'success'); }
+  else toast('❌ विफल', 'error');
+}
+
+/* ====== INIT ====== */
 document.addEventListener('DOMContentLoaded', ()=>{
-  const logo = document.getElementById('adminSecretLogo');
+  // Secret logo tap (5 times) — kept hidden, not required now
+  const logo = document.getElementById('secretLogo');
   if(logo){
     logo.addEventListener('click', ()=>{
       secretTapCount++;
       clearTimeout(secretTapTimer);
       secretTapTimer = setTimeout(()=>{ secretTapCount = 0; }, 2200);
-      if(secretTapCount >= 5){ secretTapCount = 0; revealAdminPhoneOption(); }
+      if(secretTapCount >= 5){
+        secretTapCount = 0;
+        toast('🔓 Hidden option unlocked', 'info');
+      }
     });
   }
-  if(isAdminPhoneUnlocked()) revealAdminPhoneOption();
-
   renderCategories();
   renderFilters();
-  renderShops();
 
   if(auth){
-    // रीडायरेक्ट फॉलबैक का रिज़ल्ट चेक करें
     auth.getRedirectResult().then(res=>{
-      if(res && res.user){
-        verifyAndLoginGoogleUser(res.user, true);
-      }
+      if(res && res.user) verifyAndLogin(res.user, true);
     }).catch(()=>{});
 
-    // सेशन ट्रैक करें (बिना बार-बार टैब बदले और बिना तुरंत लॉगआउट किए)
     auth.onAuthStateChanged(user=>{
       if(user){
-        verifyAndLoginGoogleUser(user, !authHandledOnce);
+        verifyAndLogin(user, !authHandledOnce);
         authHandledOnce = true;
       } else {
         authHandledOnce = false;
-        updateAdminPanelUI();
+        currentUser = null; isAdminUser = false;
         switchTab('auth');
       }
     });
