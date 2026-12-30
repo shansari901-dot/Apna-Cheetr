@@ -76,47 +76,27 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
 .status-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}.status-open{background:var(--accent-soft);color:var(--accent-dark)}.status-closed{background:var(--danger-soft);color:var(--danger)}
 .rating-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:3px 6px;border-radius:6px;background:var(--warn-soft);color:#B45309}
 .verified-badge{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--info-soft);color:var(--info)}
-.trend-badge{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(236,72,153,.1);color:#BE185D}
-.new-badge{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-dark)}
-.premium-badge{display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:linear-gradient(135deg,#D9A920,#B8860B);color:#fff;letter-spacing:.3px}
-.calls-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;border:1px solid rgba(217,119,6,.3)}
 .live-pulse{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulseLive 2s infinite}
 @keyframes pulseLive{0%{box-shadow:0 0 0 0 rgba(24,168,120,.55)}70%{box-shadow:0 0 0 8px rgba(24,168,120,0)}100%{box-shadow:0 0 0 0 rgba(24,168,120,0)}}
-.fav-btn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--primary-light);border:none;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;z-index:5;transition:transform .15s ease}
-.fav-btn:active{transform:scale(.9)}.fav-btn.active{background:var(--danger);color:#fff}
 .search-box{background:var(--card-bg);padding:12px 16px;border-radius:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;border:1px solid var(--border);position:relative;box-shadow:var(--shadow-xs)}
 .search-box span{font-size:15px;color:var(--text-muted)}.search-box input{border:none;outline:none;width:100%;font-size:13.5px;font-weight:500;background:transparent}
-.recent-list{position:absolute;top:100%;left:0;right:0;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;margin-top:6px;z-index:100;box-shadow:var(--shadow-lg);max-height:220px;overflow-y:auto}
-.recent-item{padding:12px 16px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.recent-item:last-child{border-bottom:none}
 .filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;scrollbar-width:none}.filter-scroll::-webkit-scrollbar{display:none}
 .filter-chip{background:var(--card-bg);border:1px solid var(--border);padding:9px 16px;border-radius:50px;font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s ease}
 .filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 8px var(--accent-glow)}
 .sort-bar{display:flex;gap:8px;margin-bottom:12px;align-items:center;font-size:12px;font-weight:600;color:var(--text-muted)}
 .sort-bar select{background:var(--card-bg);border:1px solid var(--border);color:var(--text-dark);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:600;outline:none}
 .empty-state{text-align:center;padding:40px 24px}.empty-state .icon{font-size:48px;margin-bottom:12px;opacity:.9}.empty-state .title{font-size:16px;font-weight:800;color:var(--text-dark);margin-bottom:8px}
-.empty-state .desc{font-size:13px;font-weight:500;color:var(--text-muted);line-height:1.55;max-width:280px;margin:0 auto}.empty-state .cta{margin-top:20px;padding:11px 24px;background:var(--accent);color:#fff;border:none;border-radius:50px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 12px var(--accent-glow)}
+.empty-state .desc{font-size:13px;font-weight:500;color:var(--text-muted);line-height:1.55;max-width:280px;margin:0 auto}
 .card{background:var(--card-bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;border:1px solid var(--border);width:100%;box-shadow:var(--shadow-xs)}
-.card h2{font-size:17px;font-weight:800;margin-bottom:14px;color:var(--text-dark);letter-spacing:-.1px}.field{margin-bottom:12px;width:100%}
-.field label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px}
+.field{margin-bottom:12px;width:100%}.field label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px}
 .input-wrap{display:flex;align-items:center;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:0 12px;transition:border-color .15s ease,background .15s ease}
 .input-wrap:focus-within{border-color:var(--accent);background:var(--card-bg)}.input-wrap span{font-size:15px;opacity:.55;margin-right:8px}
 .input-wrap input,.input-wrap select,.input-wrap textarea{width:100%;padding:10px 0;border:none;background:transparent;font-size:13px;font-weight:500;outline:none}
-.input-wrap select option{background:var(--primary-light);color:var(--text-dark)}.phone-wrap{display:flex;gap:8px}
-.phone-wrap .cc-box{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:0 10px;display:flex;align-items:center;min-width:110px}
-.phone-wrap .cc-box select{border:none;background:transparent;color:var(--text-dark);font-size:12.5px;font-weight:600;outline:none;padding:10px 0;width:100%}
-.phone-wrap .num-box{flex:1;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:0 12px;display:flex;align-items:center;transition:border-color .15s ease}
-.phone-wrap .num-box:focus-within{border-color:var(--accent)}.phone-wrap .num-box input{border:none;background:transparent;color:var(--text-dark);font-size:13px;font-weight:500;outline:none;padding:10px 0;width:100%}
-.radio-group{display:flex;gap:8px;margin-top:5px}.radio-box{flex:1;background:var(--surface-soft);padding:10px;border-radius:10px;border:1px solid var(--border);text-align:center;font-size:11.5px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .15s ease}
-.radio-box.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+.input-wrap select option{background:var(--primary-light);color:var(--text-dark)}
 .btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;color:#fff;background:var(--accent);margin-top:10px;transition:transform .12s ease;box-shadow:0 2px 8px var(--accent-glow)}
 .btn:active{transform:scale(.985)}.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.btn-secondary{background:var(--primary-light);color:var(--text-dark);border:1px solid var(--border);box-shadow:none}
-.loc-preview{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--accent-soft);border:1px solid rgba(24,168,120,.25);border-radius:10px;margin-bottom:10px}
-.loc-preview textarea{border:none;background:transparent;outline:none;width:100%;font-size:12.5px;font-weight:600;color:var(--accent-dark);resize:none;font-family:inherit}
 .map-pick-btn{width:100%;background:var(--info-soft);color:var(--info);border:1px dashed rgba(59,130,246,.5);margin-bottom:10px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:700;border-radius:10px;cursor:pointer}
 .map-pick-btn.picked{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--accent);border-style:solid}
-.form-section{margin-bottom:16px}.form-section-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.form-section-num{width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
-.form-section-title{font-size:12.5px;font-weight:800;color:var(--text-dark);letter-spacing:-.1px}
 .bottom-nav{position:fixed!important;bottom:0!important;left:0;right:0;background:var(--card-bg);display:flex;justify-content:space-around;padding:8px 0 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:999999!important;border-top:1px solid var(--border);box-shadow:0 -2px 12px rgba(15,23,41,.04)}
 .bottom-nav button{flex:1;background:none;border:none;font-size:10.5px;font-weight:600;color:var(--text-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding:4px 0}
 .bottom-nav button .ico{font-size:20px;filter:grayscale(1);opacity:.55;transition:filter .15s,opacity .15s}.bottom-nav button.active{color:var(--accent-dark);font-weight:800}
@@ -125,58 +105,71 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 .bottom-sheet{background:var(--card-bg);width:100%;max-width:480px;border-top-left-radius:22px;border-top-right-radius:22px;padding:22px 20px 24px;max-height:88vh;overflow-y:auto;border-top:1px solid var(--border);position:relative;animation:slideUp .22s cubic-bezier(.2,.8,.2,1)}
 .sheet-close{width:40px;height:5px;background:var(--border-strong);border-radius:10px;margin:0 auto 22px;cursor:pointer;border:none;padding:0}
-.custom-alert-box{background:var(--card-bg);border-radius:16px;padding:24px;width:90%;max-width:340px;text-align:center;border:1px solid var(--border);margin:auto;box-shadow:var(--shadow-lg)}
-.custom-alert-title{font-size:17px;font-weight:800;color:var(--text-dark);margin-bottom:12px}.custom-alert-desc{font-size:13px;color:var(--text-muted);margin-bottom:22px;line-height:1.55}
-.custom-alert-btns{display:flex;gap:12px;justify-content:center}.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-dark);padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
-.btn-danger{background:var(--danger);border:none;color:#fff;padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
-.report-modal-box{background:var(--card-bg);border-radius:18px;padding:22px;width:92%;max-width:380px;margin:auto;border:1px solid var(--border);box-shadow:var(--shadow-lg)}
-.report-modal-title{font-size:17px;font-weight:800;color:var(--text-dark);margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.report-modal-desc{font-size:12.5px;color:var(--text-muted);font-weight:500;margin-bottom:14px;line-height:1.55}.report-reasons{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-.report-reason-opt{background:var(--surface-soft);border:1.5px solid var(--border);padding:12px 14px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text-dark);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s ease}
-.report-reason-opt:active{transform:scale(.985)}.report-reason-opt.selected{border-color:var(--warn);background:var(--warn-soft);color:#92400E}
-.report-modal-btns{display:flex;gap:10px;margin-top:6px}.report-modal-btns button{flex:1;padding:12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none}
-.report-cancel-btn{background:var(--primary-light);color:var(--text-dark);border:1px solid var(--border)!important}.report-submit-btn{background:var(--danger);color:#fff}
 .toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:99999999;display:flex;flex-direction:column;gap:10px;pointer-events:none;width:90%;max-width:400px}
 .toast{background:#0F1729;color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transform:translateY(-16px);opacity:0;transition:all .25s ease;box-shadow:var(--shadow-lg)}
 .toast.show{transform:translateY(0);opacity:1}.toast.error{background:#7F1D1D;border-left:4px solid var(--danger)}.toast.success{background:#064E3B;border-left:4px solid var(--accent)}.toast.info{background:#1E3A8A;border-left:4px solid var(--info)}
-.switch{position:relative;display:inline-block;width:46px;height:26px}.switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--border-strong);transition:.3s;border-radius:34px}
-.slider:before{position:absolute;content:"";height:20px;width:20px;left:3px;bottom:3px;background:#fff;transition:.3s;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-input:checked+.slider{background:var(--accent)}input:checked+.slider:before{transform:translateX(20px)}
-#map{width:100%;height:250px;border-radius:12px;margin-top:10px;z-index:1}.map-search-bar{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text-dark);margin-bottom:10px;font-size:13px;outline:none}
 .type-toggle{display:flex;gap:6px;margin-bottom:16px;background:var(--primary-light);padding:4px;border-radius:12px}
 .type-toggle button{flex:1;padding:10px;border:none;background:transparent;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--text-muted);cursor:pointer}
 .type-toggle button.active{background:var(--accent);color:#fff}
+#map{width:100%;height:250px;border-radius:12px;margin-top:10px;z-index:1}.map-search-bar{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text-dark);margin-bottom:10px;font-size:13px;outline:none}
 
-/* MODERN LOGIN UI */
-.auth-modern-card{max-width:430px;margin:14px auto;padding:30px 22px 24px!important;border-radius:26px!important;text-align:center!important;box-shadow:0 14px 40px rgba(15,23,41,.10);border:1px solid var(--border)!important;position:relative;overflow:hidden}
-.auth-brand-mark{width:72px;height:72px;margin:0 auto 16px;border-radius:22px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 8px 20px rgba(24,168,120,.18);border:1px solid rgba(24,168,120,.2);cursor:pointer;user-select:none}
+/* ============ MODERN GOOGLE-ONLY LOGIN UI ============ */
+.auth-modern-card{
+  max-width:420px;
+  margin:24px auto;
+  padding:34px 22px 26px!important;
+  border-radius:28px!important;
+  text-align:center!important;
+  box-shadow:0 14px 40px rgba(15,23,41,.10);
+  border:1px solid var(--border)!important;
+  position:relative;
+  overflow:hidden;
+}
+.auth-brand-mark{
+  width:76px;height:76px;
+  margin:0 auto 18px;
+  border-radius:24px;
+  overflow:hidden;
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+  box-shadow:0 8px 20px rgba(24,168,120,.18);
+  border:1px solid rgba(24,168,120,.2);
+  user-select:none;
+}
 .auth-brand-mark img{width:100%;height:100%;object-fit:cover}
 .auth-title{font-size:24px;font-weight:850;letter-spacing:-.5px;margin:0 0 6px;color:var(--text-dark)}
-.auth-subtitle{font-size:13px;color:var(--text-muted);margin:0 0 24px;font-weight:500}
-.auth-google-btn{width:100%;min-height:52px;border:1.5px solid var(--border);border-radius:15px;background:var(--card-bg);color:var(--text-dark);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,41,.05);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.auth-subtitle{font-size:13px;color:var(--text-muted);margin:0 0 26px;font-weight:500}
+.auth-google-btn{
+  width:100%;min-height:54px;
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  background:var(--card-bg);
+  color:var(--text-dark);
+  font-size:14.5px;font-weight:750;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(15,23,41,.06);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
 .auth-google-btn:active{transform:scale(.98);border-color:var(--accent)}
-.google-g{font-family:Arial,sans-serif;font-size:20px;font-weight:900;color:#4285F4;background:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid #EAEAEA}
-.auth-divider{display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:10.5px;font-weight:700;letter-spacing:.3px;margin:22px 0 18px}
-.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--border);flex:1}
-.auth-tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;padding:5px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;margin-bottom:20px!important}
-.auth-tabs button{border:0!important;border-radius:10px!important;background:transparent!important;color:var(--text-muted)!important;padding:11px 8px!important;font-size:12.5px!important;font-weight:750!important;cursor:pointer;transition:all .15s ease}
-.auth-tabs button.active{background:var(--card-bg)!important;color:var(--accent-dark)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.auth-modern-card .field{text-align:left;margin-bottom:14px}
-.auth-modern-card .field label{font-size:11.5px;margin-bottom:6px;display:block;color:var(--text-dark);font-weight:750;letter-spacing:.1px}
-.auth-modern-card .input-wrap{min-height:50px;border-radius:13px!important;background:var(--surface-soft);border:1.5px solid var(--border);padding:0 14px}
-.auth-modern-card .input-wrap:focus-within{border-color:var(--accent);background:var(--card-bg);box-shadow:0 0 0 3px var(--accent-glow)}
-.auth-modern-card .input-wrap input{font-size:13.5px!important;font-weight:500}
-.pw-toggle-btn{background:none;border:none;color:var(--text-muted);font-size:15px;cursor:pointer;padding:4px 2px;margin-left:6px;opacity:.75;flex-shrink:0}
-.pw-toggle-btn:active{opacity:1}
-.auth-consent{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:11px;color:var(--text-muted);font-weight:600;margin:14px 0 4px;cursor:pointer;line-height:1.45}
-.auth-consent input{margin-top:2px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0}
-.auth-primary-btn{min-height:50px;border-radius:14px!important;font-size:14px!important;font-weight:800!important;margin-top:12px;box-shadow:0 4px 14px var(--accent-glow)}
-.auth-link-btn{border:0;background:transparent;color:var(--accent-dark);font-size:12px;font-weight:750;padding:12px 8px 4px;cursor:pointer;display:inline-block}
-.auth-note{font-size:10.5px;color:var(--text-muted);line-height:1.55;margin:12px 0 0}
-.auth-footer{border-top:1px solid var(--border);padding-top:16px;margin:20px 0 0;font-size:10.5px;color:var(--text-muted);font-weight:500}
-#recaptcha-container{display:flex;justify-content:center;min-height:0;margin-top:10px;overflow:visible}
-@media(max-width:360px){.brand-title{font-size:14.5px}main{padding:14px 12px 28px}.auth-modern-card{padding:24px 16px 20px!important}.auth-title{font-size:21px}}
+.auth-google-btn:disabled{opacity:.6;cursor:not-allowed}
+.google-g{
+  font-family:Arial,sans-serif;font-size:20px;font-weight:900;
+  color:#4285F4;background:#fff;border-radius:50%;
+  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.12);
+  border:1px solid #EAEAEA;
+}
+.auth-google-note{
+  font-size:11.5px;color:var(--text-muted);line-height:1.6;
+  margin:18px 0 0;font-weight:500;
+}
+.auth-footer{
+  border-top:1px solid var(--border);padding-top:16px;margin:22px 0 0;
+  font-size:10.5px;color:var(--text-muted);font-weight:500;
+}
+@media(max-width:360px){.brand-title{font-size:14.5px}main{padding:14px 12px 28px}.auth-modern-card{padding:26px 16px 20px!important}.auth-title{font-size:21px}}
 </style>
 </head>
 <body class="lang-hi theme-light">
@@ -232,59 +225,34 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
             <div id="myAreaMap"></div>
             <div class="area-status" id="areaStatus"><span class="hi">GPS ट्रैक हो रहा है...</span><span class="en">Tracking GPS...</span></div>
         </div>
-        <div id="liveCounter" style="display:none;">
-            <span class="live-pulse" style="flex-shrink:0;"></span>
-            <div style="flex:1;min-width:0;">
-                <div id="liveCountText"></div>
-                <div id="liveCountSub"></div>
-            </div>
-            <button onclick="switchTab('onlineTab')">→</button>
-        </div>
         <div id="storySectionWrap" style="display:none;">
             <div class="section-header">
                 <div class="section-title">🔥 <span class="hi">आज की खास ऑफर</span><span class="en">Today's Offers</span></div>
             </div>
             <div class="story-container" id="liveStoryContainer"></div>
         </div>
-        <div id="trendingSectionWrap" style="display:none;">
-            <div class="section-header">
-                <div class="section-title">🏆 <span class="hi">ट्रेंडिंग दुकानें</span><span class="en">Trending Shops</span></div>
-            </div>
-            <div id="trendingContainer"></div>
-        </div>
         <div class="section-header">
             <div class="section-title"><span class="hi">मुख्य श्रेणियाँ</span><span class="en">Main Categories</span></div>
             <button class="section-link" onclick="switchTab('bazaar')"><span class="hi">सभी →</span><span class="en">All →</span></button>
         </div>
         <div class="cat-grid" id="catGrid"></div>
-        <div class="section-header" id="favHeader" style="display:none;">
-            <div class="section-title">❤️ <span class="hi">आपके फेवरेट</span><span class="en">Your Favourites</span></div>
-        </div>
-        <div id="favContainer"></div>
         <div class="section-header" id="nearbyHeader" style="display:none;">
             <div class="section-title">📍 <span class="hi">आपके पास की दुकानें</span><span class="en">Nearby Shops</span></div>
             <button class="section-link" onclick="switchTab('bazaar')"><span class="hi">सभी →</span><span class="en">All →</span></button>
         </div>
         <div id="nearbyShopsContainer"></div>
-        <div class="section-header" id="onlinePrevHeader" style="display:none;margin-top:22px;">
-            <div class="section-title"><span class="live-pulse" style="margin-right:6px;"></span><span class="hi">अभी ऑनलाइन</span><span class="en">Online Now</span></div>
-            <button class="section-link" onclick="switchTab('onlineTab')"><span class="hi">सभी →</span><span class="en">All →</span></button>
-        </div>
-        <div id="onlinePrevContainer"></div>
     </section>
 
     <section id="bazaar" class="hidden">
         <div class="search-box">
             <span>🔍</span>
-            <input type="text" id="bazaarSearch" placeholder="दुकान, सेवा या काम खोजें..." oninput="onSearchInput(this.value)" onfocus="showRecentSearches()" autocomplete="off">
-            <div id="recentBox" style="display:none;" class="recent-list"></div>
+            <input type="text" id="bazaarSearch" placeholder="दुकान, सेवा या काम खोजें..." oninput="onSearchInput(this.value)" autocomplete="off">
         </div>
         <div class="sort-bar">
             <span class="hi">क्रम:</span><span class="en">Sort:</span>
             <select id="sortSelect" onchange="renderShops()">
                 <option value="dist">दूरी (Nearby)</option>
                 <option value="rating">रेटिंग (Top Rated)</option>
-                <option value="new">नए (Newest)</option>
             </select>
         </div>
         <div class="filter-scroll" id="filterContainer"></div>
@@ -298,134 +266,57 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
                 <span class="hi">अभी जो ऑनलाइन हैं</span><span class="en">Currently Online</span>
             </h2>
         </div>
-        <div class="filter-scroll" id="onlineFilterContainer"></div>
         <div id="onlineShopListContainer" style="margin-top:16px;"></div>
     </section>
 
-    <!-- ==================== MODERN LOGIN SECTION ==================== -->
+    <!-- ==================== ONLY GOOGLE LOGIN ==================== -->
     <section id="auth" class="hidden">
         <div class="card auth-modern-card">
-            <!-- 5 बार टैप करने पर Admin Mobile OTP Unlock होगा -->
             <div class="auth-brand-mark" id="adminSecretLogo" title="अपना क्षेत्र">
                 <img src="icon-512.png" alt="अपना क्षेत्र" onerror="this.style.display='none';this.parentNode.innerHTML='🏘️';">
             </div>
 
-            <h2 class="auth-title"><span class="hi">अपना क्षेत्र में स्वागत है</span><span class="en">Welcome to Apna Chhetr</span></h2>
-            <p class="auth-subtitle"><span class="hi">आगे बढ़ने के लिए लॉगिन करें</span><span class="en">Sign in to continue</span></p>
+            <h2 class="auth-title">
+                <span class="hi">अपना क्षेत्र में स्वागत है</span>
+                <span class="en">Welcome to Apna Chhetr</span>
+            </h2>
+            <p class="auth-subtitle">
+                <span class="hi">लॉगिन करने के लिए Google अकाउंट चुनें</span>
+                <span class="en">Choose your Google account to continue</span>
+            </p>
 
-            <!-- Google Login -->
-            <button class="auth-google-btn" type="button" onclick="loginWithGoogle()">
+            <!-- केवल Google Login -->
+            <button class="auth-google-btn" type="button" id="googleLoginBtn" onclick="loginWithGoogle()">
                 <span class="google-g">G</span>
                 <span class="hi">Google से जारी रखें</span>
                 <span class="en">Continue with Google</span>
             </button>
 
-            <div class="auth-divider">
-                <span class="hi">या ईमेल से जारी रखें</span>
-                <span class="en">OR CONTINUE WITH EMAIL</span>
-            </div>
+            <p class="auth-google-note">
+                <span class="hi">🔐 हर बार लॉगिन करते समय Google अकाउंट चुनने और अनुमति (Permission) देने का विकल्प आएगा। बिना Google वेरिफिकेशन कोई लॉगिन नहीं हो सकता।</span>
+                <span class="en">🔐 Every login will ask you to choose your Google account and grant permission. No login without Google verification.</span>
+            </p>
 
-            <!-- सिर्फ Email Login और Register टैब -->
-            <div class="type-toggle auth-tabs">
-                <button class="active" id="tabLogin" type="button" onclick="setAuthMode('login')">
-                    <span class="hi">लॉगिन करें</span><span class="en">Login</span>
-                </button>
-                <button id="tabRegister" type="button" onclick="setAuthMode('register')">
-                    <span class="hi">नया अकाउंट</span><span class="en">Register</span>
-                </button>
-                <!-- Admin-only Phone OTP Tab (पूरी तरह छिपा हुआ) -->
-                <button id="tabPhone" type="button" onclick="setAuthMode('phone')" style="display:none!important;">
-                    <span class="hi">मोबाइल OTP</span><span class="en">Phone OTP</span>
-                </button>
-            </div>
-
-            <!-- Email / Password Fields -->
-            <div id="emailAuthFields">
+            <!-- Hidden Admin Phone OTP (सिर्फ 5 बार लोगो टैप करने पर) -->
+            <div id="phoneAuthFields" class="hidden" style="display:none!important;text-align:left;margin-top:16px;">
                 <div class="field">
-                    <label><span class="hi">ईमेल आईडी</span><span class="en">Email address</span></label>
-                    <div class="input-wrap">
-                        <span>✉</span>
-                        <input id="authEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com">
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label><span class="hi">पासवर्ड</span><span class="en">Password</span></label>
-                    <div class="input-wrap">
-                        <span>🔒</span>
-                        <input id="authPassword" type="password" autocomplete="current-password" placeholder="कम से कम 6 अक्षर">
-                        <button type="button" class="pw-toggle-btn" onclick="togglePasswordVisibility()" id="pwToggleBtn" aria-label="Show password">👁️</button>
-                    </div>
-                </div>
-
-                <div class="field hidden" id="nameField">
-                    <label><span class="hi">आपका पूरा नाम</span><span class="en">Your full name</span></label>
-                    <div class="input-wrap">
-                        <span>👤</span>
-                        <input id="authName" type="text" autocomplete="name" placeholder="अपना नाम लिखें">
-                    </div>
-                </div>
-
-                <div class="field" id="referralFieldWrap" style="display:none;">
-                    <label><span class="hi">रेफरल कोड (ऑप्शनल)</span><span class="en">Referral code (optional)</span></label>
-                    <div class="input-wrap">
-                        <span>🎁</span>
-                        <input id="authRefCode" type="text" placeholder="जैसे: SHAR2046" maxlength="12" style="text-transform:uppercase">
-                    </div>
-                </div>
-
-                <label class="auth-consent" id="consentWrap">
-                    <input type="checkbox" id="authConsent" checked>
-                    <span>
-                        <span class="hi">मैं Privacy Policy और Terms & Conditions से सहमत हूँ।</span>
-                        <span class="en">I agree to Privacy Policy & Terms.</span>
-                    </span>
-                </label>
-
-                <button class="btn auth-primary-btn" type="button" onclick="doAuth()" id="authBtn">
-                    <span class="hi">लॉगिन करें</span><span class="en">Login</span>
-                </button>
-
-                <button class="auth-link-btn" type="button" onclick="forgotPassword()" id="forgotPasswordBtn">
-                    <span class="hi">पासवर्ड भूल गए?</span><span class="en">Forgot password?</span>
-                </button>
-            </div>
-
-            <!-- Hidden Phone OTP Fields (सिर्फ Admin Unlock पर दिखेगा) -->
-            <div id="phoneAuthFields" class="hidden" style="display:none!important;text-align:left;">
-                <div class="field">
-                    <label><span class="hi">मोबाइल नंबर</span><span class="en">Mobile number</span></label>
+                    <label><span class="hi">मोबाइल नंबर (Admin)</span><span class="en">Mobile number (Admin)</span></label>
                     <div class="input-wrap">
                         <span>🇮🇳 +91</span>
-                        <input id="authPhoneNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+                        <input id="authPhoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर">
                     </div>
                 </div>
-                <div class="field">
-                    <label><span class="hi">आपका नाम (पहली बार)</span><span class="en">Your name (first login)</span></label>
-                    <div class="input-wrap">
-                        <span>👤</span>
-                        <input id="authPhoneName" type="text" autocomplete="name" placeholder="अपना नाम लिखें">
-                    </div>
-                </div>
-                <button class="btn auth-primary-btn" type="button" id="sendOtpBtn" onclick="sendPhoneOtp()">
-                    <span class="hi">OTP भेजें</span><span class="en">Send OTP</span>
-                </button>
-                <div id="otpVerifyArea" class="hidden" style="margin-top:14px;">
+                <button class="btn auth-primary-btn" type="button" onclick="sendPhoneOtp()">OTP भेजें</button>
+                <div id="otpVerifyArea" class="hidden" style="margin-top:12px;">
                     <div class="field">
-                        <label><span class="hi">SMS में आया OTP डालें</span><span class="en">Enter SMS OTP</span></label>
+                        <label><span class="hi">SMS OTP डालें</span><span class="en">Enter SMS OTP</span></label>
                         <div class="input-wrap">
                             <span>🔐</span>
-                            <input id="authOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 अंकों का OTP">
+                            <input id="authOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
                         </div>
                     </div>
-                    <button class="btn auth-primary-btn" type="button" id="verifyOtpBtn" onclick="verifyPhoneOtp()">
-                        <span class="hi">OTP Verify करके लॉगिन करें</span><span class="en">Verify OTP & Login</span>
-                    </button>
+                    <button class="btn auth-primary-btn" type="button" onclick="verifyPhoneOtp()">OTP Verify करें</button>
                 </div>
-                <p class="auth-note">
-                    <span class="hi">OTP Firebase SMS से आएगा। पहली बार लॉगिन पर अकाउंट अपने-आप बनेगा।</span>
-                    <span class="en">Firebase will send an SMS. Your account is created on first sign-in.</span>
-                </p>
                 <div id="recaptcha-container"></div>
             </div>
 
@@ -439,77 +330,19 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
     <section id="addShop" class="hidden">
         <div class="card" style="padding:14px;">
             <h2 style="font-size:18px;margin-bottom:10px;">➕ <span class="hi">नई जानकारी जोड़ें</span><span class="en">Add New Info</span></h2>
-            <div id="addShopNotice" style="background:var(--warn-soft);border:1px solid rgba(245,158,11,.3);padding:8px 10px;border-radius:8px;margin-bottom:12px;font-size:10.5px;color:#92400E;font-weight:600;line-height:1.4;">
-                ⚠️ <span class="hi">Admin approval के बाद live होगा। Max 3/day।</span>
-                <span class="en">Needs admin approval. Max 3/day.</span>
+            <div class="field">
+                <label><span class="hi">नाम (दुकान / सर्विस) *</span><span class="en">Name *</span></label>
+                <div class="input-wrap"><span>👤</span><input type="text" id="addName" maxlength="60"></div>
             </div>
-            <div class="form-section">
-                <div class="form-section-head">
-                    <div class="form-section-num">1</div>
-                    <div class="form-section-title"><span class="hi">मूल जानकारी</span><span class="en">Basic Info</span></div>
-                </div>
-                <div class="field">
-                    <label><span class="hi">मेन केटेगरी *</span><span class="en">Main Category *</span></label>
-                    <div class="input-wrap" style="border-radius:8px;"><span>📑</span><select id="addMainCat" onchange="updateSubCats()" style="padding:8px 0;font-size:12px;"></select></div>
-                </div>
-                <div class="field hidden" id="jobTypeField">
-                    <label><span class="hi">क्या चाहिए? *</span><span class="en">What needed? *</span></label>
-                    <div class="radio-group">
-                        <label class="radio-box active" id="rbHiring" onclick="setJobType('hiring')" style="padding:8px;">
-                            <input type="radio" name="jobType" value="hiring" checked hidden> 👷 <span class="hi">वर्कर चाहिए</span><span class="en">Hiring</span>
-                        </label>
-                        <label class="radio-box" id="rbSeeking" onclick="setJobType('seeking')" style="padding:8px;">
-                            <input type="radio" name="jobType" value="seeking" hidden> 💼 <span class="hi">काम चाहिए</span><span class="en">Seeking</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="field hidden" id="subCatField">
-                    <label><span class="hi">उप-श्रेणी *</span><span class="en">Sub Category *</span></label>
-                    <div class="input-wrap" style="border-radius:8px;"><span>📋</span><select id="addSubCat" style="padding:8px 0;font-size:12px;"></select></div>
-                </div>
-                <div class="field">
-                    <label id="nameLabel"><span class="hi">नाम (दुकान / सर्विस) *</span><span class="en">Name *</span></label>
-                    <div class="input-wrap" style="border-radius:8px;"><span>👤</span><input type="text" id="addName" maxlength="60" style="padding:8px 0;font-size:12px;"></div>
-                </div>
+            <div class="field">
+                <label><span class="hi">पता / लोकेशन *</span><span class="en">Address / Location *</span></label>
+                <div class="input-wrap"><span>🏠</span><textarea rows="2" id="addLoc" maxlength="200"></textarea></div>
             </div>
-            <div class="form-section">
-                <div class="form-section-head">
-                    <div class="form-section-num">2</div>
-                    <div class="form-section-title"><span class="hi">टाइमिंग (ऑप्शनल)</span><span class="en">Timing (Optional)</span></div>
-                </div>
-                <div class="field" id="hoursField" style="margin-bottom:0;">
-                    <div style="display:flex;gap:6px;">
-                        <div class="input-wrap" style="flex:1;border-radius:8px;padding:0 8px;"><span style="font-size:12px;">🕒</span><input type="time" id="addOpenTime" value="09:00" style="padding:8px 0;font-size:12px;"></div>
-                        <div class="input-wrap" style="flex:1;border-radius:8px;padding:0 8px;"><span style="font-size:12px;">🕒</span><input type="time" id="addCloseTime" value="21:00" style="padding:8px 0;font-size:12px;"></div>
-                    </div>
-                </div>
+            <div class="field">
+                <label><span class="hi">फोन नंबर *</span><span class="en">Phone number *</span></label>
+                <div class="input-wrap"><span>📞</span><input type="tel" id="addPhone" inputmode="numeric" placeholder="10 अंकों का नंबर"></div>
             </div>
-            <div class="form-section">
-                <div class="form-section-head">
-                    <div class="form-section-num">3</div>
-                    <div class="form-section-title"><span class="hi">लोकेशन</span><span class="en">Location</span></div>
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                    <button class="btn map-pick-btn" id="mapPickBtn" onclick="openRealMapPicker()" style="padding:10px;font-size:12px;">📍 <span class="hi">मैप पर पिन लगाएँ (ज़रूरी है)</span><span class="en">Drop pin (required)</span></button>
-                    <div class="loc-preview" style="padding:8px 10px;">
-                        <span>🏠</span>
-                        <textarea rows="2" id="addLoc" maxlength="200" style="font-size:12px;" placeholder="पता लिखें..."></textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="form-section">
-                <div class="form-section-head">
-                    <div class="form-section-num">4</div>
-                    <div class="form-section-title"><span class="hi">संपर्क</span><span class="en">Contact</span></div>
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                    <div class="phone-wrap">
-                        <div class="cc-box" style="border-radius:8px;"><select id="shopCountry" style="padding:8px 0;font-size:12px;"><option value="+91">🇮🇳 +91</option></select></div>
-                        <div class="num-box" style="border-radius:8px;padding:0 10px;"><input type="tel" id="addPhone" placeholder="Phone" inputmode="numeric" style="padding:8px 0;font-size:12px;"></div>
-                    </div>
-                </div>
-            </div>
-            <button class="btn" onclick="submitShop()" id="submitShopBtn" style="margin-top:6px;padding:12px;">✅ <span class="hi">रजिस्टर करें</span><span class="en">Register</span></button>
+            <button class="btn" onclick="submitShop()" style="padding:12px;">✅ <span class="hi">रजिस्टर करें</span><span class="en">Register</span></button>
         </div>
     </section>
 
@@ -518,23 +351,7 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
             <div style="width:74px;height:74px;background:var(--accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px;border:3px solid var(--accent);">👤</div>
             <h2 style="font-size:20px;margin-bottom:4px;" id="profileName">My Profile</h2>
             <p style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px;" id="profilePhone"></p>
-            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;">✅ <span class="hi">वेरिफाइड यूज़र</span><span class="en">Verified User</span></p>
-            <div id="shopStatusWrap" style="display:none;background:var(--surface-soft);border:1px solid var(--border);padding:16px;border-radius:16px;text-align:left;margin-bottom:20px;">
-                <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px;">
-                    <div style="width:46px;height:46px;background:var(--card-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid var(--border);">🏬</div>
-                    <div style="flex:1;">
-                        <h3 style="font-size:15px;color:var(--text-dark);font-weight:800;margin-bottom:2px;" id="dashShopName">My Shop</h3>
-                        <p style="font-size:11px;color:var(--text-muted);font-weight:600;" id="dashShopStats">0 views • 0 ratings</p>
-                    </div>
-                </div>
-                <div style="border-top:1px dashed var(--border);padding-top:16px;display:flex;justify-content:space-between;align-items:center;">
-                    <div><div style="font-size:13px;font-weight:800;color:var(--text-dark);"><span class="hi">स्टेटस</span><span class="en">Status</span></div></div>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                        <span id="switchText" style="font-size:11px;font-weight:800;color:var(--accent-dark);">ON</span>
-                        <label class="switch"><input type="checkbox" id="liveSwitch" checked onchange="toggleShopStatus(this)"><span class="slider"></span></label>
-                    </div>
-                </div>
-            </div>
+            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;">✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span></p>
             <button class="btn" onclick="logout()" style="background:var(--danger-soft);color:var(--danger);border:1px solid rgba(239,68,68,.3);box-shadow:none;">🚪 <span class="hi">लॉगआउट</span><span class="en">Logout</span></button>
             <button class="btn btn-secondary" onclick="openPrefsModal()" style="margin-top:10px;">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></button>
         </div>
@@ -549,73 +366,21 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
   <button id="nav-profile" onclick="switchTab('profile')"><div class="ico">👤</div><span class="hi">प्रोफाइल</span><span class="en">Profile</span></button>
 </nav>
 
-<div id="realMapModal" class="modal-overlay hidden" style="z-index:999999999;">
-    <div class="bottom-sheet" style="height:85vh;display:flex;flex-direction:column;">
-        <button class="sheet-close" onclick="closeRealMap()"></button>
-        <h2 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:10px;">📍 <span class="hi">अपनी जगह खोजें</span><span class="en">Find your place</span></h2>
-        <input type="text" id="mapSearchInput" class="map-search-bar" placeholder="🔍 जगह का नाम लिखें...">
-        <button class="btn" style="margin-top:0;margin-bottom:10px;padding:10px;background:var(--info-soft);color:var(--info);box-shadow:none;" onclick="searchOnMap()">🔍 <span class="hi">खोजें</span><span class="en">Search</span></button>
-        <p style="font-size:11px;color:var(--text-muted);margin-bottom:10px;"><span class="hi">नक्शे को खिसका कर लाल पिन अपनी दुकान पर रखें।</span><span class="en">Move map so pin is on your shop.</span></p>
-        <div id="map" style="flex:1;"></div>
-        <button class="btn" style="margin-top:15px;" onclick="confirmMapLocation()">✅ <span class="hi">लोकेशन कन्फर्म करें</span><span class="en">Confirm location</span></button>
-    </div>
-</div>
-
-<div id="addStoryModal" class="modal-overlay hidden" onclick="closeModals(event)">
+<div id="shopModal" class="modal-overlay hidden" onclick="if(event.target.id==='shopModal')closeShopModal()">
     <div class="bottom-sheet">
-        <button class="sheet-close"></button>
-        <h2 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:16px;">🔥 <span class="hi">नया ऑफर डालें</span><span class="en">New Offer</span></h2>
-        <div class="type-toggle">
-            <button class="active" id="typePhotoBtn" onclick="setStoryType('photo')">📸 <span class="hi">फोटो</span><span class="en">Photo</span></button>
-            <button id="typeTextBtn" onclick="setStoryType('text')">✍️ <span class="hi">टेक्स्ट</span><span class="en">Text</span></button>
-        </div>
-        <div class="field">
-            <label><span class="hi">मुख्य श्रेणी चुनें *</span><span class="en">Main Category *</span></label>
-            <div class="input-wrap"><span>📑</span><select id="storyCat" onchange="updateStorySubCats()"></select></div>
-        </div>
-        <div class="field">
-            <label><span class="hi">उप-श्रेणी चुनें *</span><span class="en">Sub Category *</span></label>
-            <div class="input-wrap"><span>📋</span><select id="storySubCat"><option value="" disabled selected>-- --</option></select></div>
-        </div>
-        <div class="field" id="storyPhotoField">
-            <label><span class="hi">फोटो अपलोड करें *</span><span class="en">Upload Photo *</span></label>
-            <div class="input-wrap" style="padding:20px;text-align:center;display:block;border:2px dashed var(--accent);background:var(--accent-soft);cursor:pointer;border-radius:12px;" onclick="document.getElementById('storyPhotoInput').click()">
-                <div style="font-size:30px;margin-bottom:5px;">📸</div>
-                <div style="font-size:13px;font-weight:600;color:var(--accent-dark);"><span class="hi">फोटो जोड़ने के लिए क्लिक करें</span><span class="en">Click to add photo</span></div>
-                <input type="file" id="storyPhotoInput" accept="image/*" style="display:none;" onchange="previewStoryPhoto(event)">
-            </div>
-            <img id="storyPhotoPreview" alt="" style="width:100%;margin-top:12px;border-radius:12px;display:none;border:1px solid var(--border);">
-        </div>
-        <div class="field hidden" id="storyTextField">
-            <label><span class="hi">ऑफर / जानकारी लिखें *</span><span class="en">Offer / Info *</span></label>
-            <div class="input-wrap" style="padding:8px 14px;">
-                <textarea id="storyTextInput" rows="4" maxlength="120" style="padding:8px 0;"></textarea>
-            </div>
-            <div style="font-size:10px;color:var(--text-muted);margin-top:4px;"><span id="storyCharCount">0</span>/120</div>
-        </div>
-        <button class="btn" style="margin-top:10px;" onclick="submitStory()">✅ <span class="hi">प्रकाशित करें</span><span class="en">Publish</span></button>
-    </div>
-</div>
-
-<div id="shopModal" class="modal-overlay hidden" onclick="closeShopModal(event)">
-    <div class="bottom-sheet">
-        <button class="sheet-close"></button>
-        <div style="width:56px;height:56px;background:var(--primary-light);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;" id="mShopIcon">🏬</div>
+        <button class="sheet-close" onclick="closeShopModal()"></button>
+        <div style="width:56px;height:56px;background:var(--primary-light);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;">🏬</div>
         <h2 id="mShopName" style="font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">Name</h2>
-        <div style="font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span id="mShopCat"></span>
-        </div>
-        <div id="mShopMeta" style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;"></div>
-        <div style="display:flex;gap:12px;margin-bottom:16px;">
-            <button class="btn" id="mCallBtn" style="flex:1;margin:0;background:var(--accent-soft);color:var(--accent-dark);box-shadow:none;">📞 <span class="hi">कॉल करें</span><span class="en">Call</span></button>
-            <button class="btn" id="mRouteBtn" style="flex:1;margin:0;background:var(--info-soft);color:var(--info);box-shadow:none;">📍 <span class="hi">रास्ता</span><span class="en">Route</span></button>
-            <button class="btn" id="mFavBtn" style="flex:0;margin:0;padding:14px;background:rgba(236,72,153,.08);color:#BE185D;box-shadow:none;">🤍</button>
-        </div>
+        <div id="mShopCat" style="font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:12px;"></div>
         <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;">
-            <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">📍 <span class="hi">पता</span><span class="en">Address</span></div>
+            <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">📍 पता</div>
             <div id="mShopLoc" style="font-size:13px;font-weight:600;color:var(--text-dark);line-height:1.5;"></div>
         </div>
-        <button class="btn btn-secondary" onclick="closeShopModal()"><span class="hi">बंद करें</span><span class="en">Close</span></button>
+        <div style="display:flex;gap:12px;margin-bottom:12px;">
+            <button class="btn" id="mCallBtn" style="flex:1;margin:0;background:var(--accent-soft);color:var(--accent-dark);box-shadow:none;">📞 कॉल करें</button>
+            <button class="btn" id="mRouteBtn" style="flex:1;margin:0;background:var(--info-soft);color:var(--info);box-shadow:none;">📍 रास्ता</button>
+        </div>
+        <button class="btn btn-secondary" onclick="closeShopModal()">बंद करें</button>
     </div>
 </div>
 
@@ -624,10 +389,10 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
         <button class="sheet-close" onclick="closePrefs()"></button>
         <h2 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:20px;">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></h2>
         <div style="display:flex;flex-direction:column;gap:10px;">
-            <button class="btn btn-secondary" onclick="toggleTheme()" style="margin:0;">🌙 <span class="hi">थीम बदलें (डार्क / लाइट)</span><span class="en">Toggle Theme</span></button>
-            <button class="btn btn-secondary" onclick="toggleLang()" style="margin:0;">🌐 <span class="hi">भाषा बदलें (हिंदी / English)</span><span class="en">Change Language</span></button>
-            <button class="btn btn-secondary" onclick="shareApp()" style="margin:0;">📤 <span class="hi">ऐप शेयर करें</span><span class="en">Share App</span></button>
-            <button class="btn btn-secondary" onclick="closePrefs()" style="margin:0;">✖ <span class="hi">बंद करें</span><span class="en">Close</span></button>
+            <button class="btn btn-secondary" onclick="toggleTheme()" style="margin:0;">🌙 थीम बदलें</button>
+            <button class="btn btn-secondary" onclick="toggleLang()" style="margin:0;">🌐 भाषा बदलें (हिंदी / English)</button>
+            <button class="btn btn-secondary" onclick="shareApp()" style="margin:0;">📤 ऐप शेयर करें</button>
+            <button class="btn btn-secondary" onclick="closePrefs()" style="margin:0;">✖ बंद करें</button>
         </div>
     </div>
 </div>
@@ -638,14 +403,8 @@ input:checked+.slider{background:var(--accent)}input:checked+.slider:before{tran
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* =========================================================
-   ADMIN PHONE LOGIN CONTROL
-   - डिफ़ॉल्ट रूप से false (Mobile OTP छिपा हुआ है)
-   - खुद के लिए खोलने हेतु लॉगिन स्क्रीन के Logo पर 5 बार टैप करें
-   - सबके लिए खोलना हो तो नीचे true कर दें
+   ⚠️ यहाँ अपने Firebase Console की असली Keys डालें
    ========================================================= */
-const ENABLE_PHONE_LOGIN = false;
-
-/* ⚠️ अपने Firebase Console वाला firebaseConfig यहाँ रखें */
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
   authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -655,16 +414,19 @@ const firebaseConfig = {
   appId: "YOUR_APP_ID"
 };
 
-let auth, db;
+let auth = null;
 try {
-  if (typeof firebase !== 'undefined' && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+  if (typeof firebase !== 'undefined' && firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
     firebase.initializeApp(firebaseConfig);
     auth = firebase.auth();
-    db = firebase.firestore ? firebase.firestore() : null;
+    // हर बार पेज खोलने/रिफ्रेश करने पर सेशन अपने-आप ऑन न हो (Permission मांगे)
+    auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
   }
-} catch (e) { console.warn("Firebase init skipped:", e); }
+} catch (e) {
+  console.error("Firebase init error:", e);
+}
 
-/* ---------- TOAST & UTILS ---------- */
+/* ---------- TOAST ---------- */
 function showToast(msg, type='info'){
   const box = document.getElementById('toastBox');
   if(!box) return;
@@ -673,7 +435,7 @@ function showToast(msg, type='info'){
   el.textContent = msg;
   box.appendChild(el);
   requestAnimationFrame(()=>el.classList.add('show'));
-  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 250); }, 3200);
+  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 250); }, 3500);
 }
 
 /* ---------- NAVIGATION ---------- */
@@ -692,7 +454,7 @@ function switchTab(tabId){
 }
 function goHome(){ switchTab('home'); }
 
-/* ---------- THEME & LANGUAGE ---------- */
+/* ---------- THEME & LANG ---------- */
 function toggleTheme(){
   document.body.classList.toggle('theme-dark');
   document.body.classList.toggle('theme-light');
@@ -716,22 +478,17 @@ function shareApp(){
   }
 }
 function openAiModal(){ showToast('🤖 AI सहायक जल्द आ रहा है!', 'info'); }
-
-/* ---------- LOCATION SIMPLE ---------- */
-function detectUserLocation(showMap){
+function detectUserLocation(){
   const dot = document.getElementById('locDot');
   const txt = document.getElementById('locText');
   if(dot) dot.classList.add('active');
   if(txt) txt.textContent = '📍 आपकी लोकेशन सेट है (10 KM)';
   showToast('📍 लोकेशन सेट हो गई!', 'success');
 }
-function toggleAreaMap(){
-  const c = document.getElementById('myAreaCard');
-  if(c) c.classList.toggle('collapsed');
-}
-function recenterArea(){ detectUserLocation(false); }
+function toggleAreaMap(){ document.getElementById('myAreaCard')?.classList.toggle('collapsed'); }
+function recenterArea(){ detectUserLocation(); }
 
-/* ---------- CATEGORIES & SHOPS DEMO ---------- */
+/* ---------- SHOPS DEMO ---------- */
 const CATEGORIES = [
   { id:'grocery', name:'किराना', icon:'🛒', bg:'bg-green' },
   { id:'medical', name:'मेडिकल', icon:'💊', bg:'bg-red' },
@@ -740,18 +497,10 @@ const CATEGORIES = [
   { id:'job', name:'रोज़गार', icon:'💼', bg:'bg-purple' },
   { id:'other', name:'अन्य', icon:'🏪', bg:'bg-cyan' }
 ];
-const SUB_CATS = {
-  grocery: ['किराना स्टोर','फल-सब्ज़ी','डेयरी'],
-  medical: ['मेडिकल शॉप','क्लिनिक','लैब'],
-  food: ['ढाबा','चाय-नाश्ता','बेकरी'],
-  service: ['इलेक्ट्रिशियन','प्लंबर','मोबाइल रिपेयर'],
-  job: ['वर्कर चाहिए','काम चाहिए','ड्राइवर'],
-  other: ['सामान्य दुकान','सर्विस']
-};
 let SHOPS = [
-  { id:1, name:'शर्मा किराना स्टोर', cat:'grocery', sub:'किराना स्टोर', phone:'9876543210', loc:'मेन रोड, अपना क्षेत्र', dist:0.8, rating:4.6, open:true, online:true },
-  { id:2, name:'जय मेडिकल', cat:'medical', sub:'मेडिकल शॉप', phone:'9876543211', loc:'बाज़ार गली', dist:1.5, rating:4.8, open:true, online:true },
-  { id:3, name:'अली ढाबा', cat:'food', sub:'ढाबा', phone:'9876543212', loc:'हाईवे के पास', dist:2.1, rating:4.4, open:true, online:false }
+  { id:1, name:'शर्मा किराना स्टोर', sub:'किराना स्टोर', phone:'9876543210', loc:'मेन रोड, अपना क्षेत्र', dist:0.8, rating:4.6, cat:'grocery' },
+  { id:2, name:'जय मेडिकल', sub:'मेडिकल शॉप', phone:'9876543211', loc:'बाज़ार गली', dist:1.5, rating:4.8, cat:'medical' },
+  { id:3, name:'अली ढाबा', sub:'ढाबा', phone:'9876543212', loc:'हाईवे के पास', dist:2.1, rating:4.4, cat:'food' }
 ];
 
 function renderCategories(){
@@ -764,7 +513,6 @@ function renderCategories(){
     </div>
   `).join('');
 }
-
 let activeCat = 'all';
 function filterByCategory(cat){
   activeCat = cat;
@@ -778,33 +526,14 @@ function renderFilters(){
   fc.innerHTML = `<button class="filter-chip ${activeCat==='all'?'active':''}" onclick="filterByCategory('all')">सभी</button>` +
     CATEGORIES.map(c=>`<button class="filter-chip ${activeCat===c.id?'active':''}" onclick="filterByCategory('${c.id}')">${c.icon} ${c.name}</button>`).join('');
 }
-
-function renderShops(){
-  const list = document.getElementById('shopListContainer');
-  const nearby = document.getElementById('nearbyShopsContainer');
-  if(!list) return;
-  const q = (document.getElementById('bazaarSearch')?.value || '').toLowerCase();
-  let filtered = SHOPS.filter(s=>{
-    const matchCat = activeCat === 'all' || s.cat === activeCat;
-    const matchQ = !q || s.name.toLowerCase().includes(q) || s.loc.toLowerCase().includes(q);
-    return matchCat && matchQ;
-  });
-  const html = filtered.length ? filtered.map(s=>shopCardHtml(s)).join('') : `<div class="empty-state"><div class="icon">🔍</div><div class="title">कोई दुकान नहीं मिली</div><div class="desc">दूसरी श्रेणी या नाम से खोजें।</div></div>`;
-  list.innerHTML = html;
-  if(nearby) nearby.innerHTML = SHOPS.slice(0,2).map(s=>shopCardHtml(s)).join('');
-  const nh = document.getElementById('nearbyHeader');
-  if(nh) nh.style.display = 'flex';
-}
-
 function shopCardHtml(s){
   return `
     <div class="shop-card" onclick="openShopModal(${s.id})">
       <div class="shop-img-box">🏬</div>
       <div class="shop-info">
-        <h3>${s.name} ${s.online?'<span class="live-pulse"></span>':''}</h3>
+        <h3>${s.name}</h3>
         <div class="cat-lbl">${s.sub} • ${s.loc}</div>
         <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
-          <span class="status-badge ${s.open?'status-open':'status-closed'}">${s.open?'खुला है':'बंद है'}</span>
           <span class="rating-badge">⭐ ${s.rating}</span>
           <span class="dist-lbl">📍 ${s.dist} KM</span>
         </div>
@@ -812,320 +541,166 @@ function shopCardHtml(s){
     </div>
   `;
 }
-
-function onSearchInput(val){ renderShops(); }
-function showRecentSearches(){}
-
+function renderShops(){
+  const list = document.getElementById('shopListContainer');
+  const nearby = document.getElementById('nearbyShopsContainer');
+  const online = document.getElementById('onlineShopListContainer');
+  if(!list) return;
+  const q = (document.getElementById('bazaarSearch')?.value || '').toLowerCase();
+  let filtered = SHOPS.filter(s=>{
+    const matchCat = activeCat === 'all' || s.cat === activeCat;
+    const matchQ = !q || s.name.toLowerCase().includes(q) || s.loc.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  list.innerHTML = filtered.length ? filtered.map(shopCardHtml).join('') : `<div class="empty-state"><div class="icon">🔍</div><div class="title">कोई दुकान नहीं मिली</div></div>`;
+  if(nearby) nearby.innerHTML = SHOPS.slice(0,2).map(shopCardHtml).join('');
+  if(online) online.innerHTML = SHOPS.map(shopCardHtml).join('');
+  const nh = document.getElementById('nearbyHeader');
+  if(nh) nh.style.display = 'flex';
+}
+function onSearchInput(){ renderShops(); }
 function openShopModal(id){
   const s = SHOPS.find(x=>x.id===id);
   if(!s) return;
   document.getElementById('mShopName').textContent = s.name;
   document.getElementById('mShopCat').textContent = s.sub;
   document.getElementById('mShopLoc').textContent = s.loc;
-  document.getElementById('mShopMeta').innerHTML = `<span class="status-badge status-open">खुला है</span><span class="rating-badge">⭐ ${s.rating}</span>`;
   document.getElementById('mCallBtn').onclick = ()=> location.href = 'tel:' + s.phone;
   document.getElementById('mRouteBtn').onclick = ()=> window.open('https://maps.google.com/?q='+encodeURIComponent(s.loc), '_blank');
   document.getElementById('shopModal').classList.remove('hidden');
 }
-function closeShopModal(e){
-  if(e && e.target.id !== 'shopModal') return;
-  document.getElementById('shopModal').classList.add('hidden');
-}
-
-/* ---------- ADD SHOP FORM ---------- */
-function initAddShop(){
-  const mainSel = document.getElementById('addMainCat');
-  const storySel = document.getElementById('storyCat');
-  const opts = CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-  if(mainSel) mainSel.innerHTML = opts;
-  if(storySel) storySel.innerHTML = opts;
-  updateSubCats();
-}
-function updateSubCats(){
-  const main = document.getElementById('addMainCat')?.value || 'grocery';
-  const subSel = document.getElementById('addSubCat');
-  if(subSel) subSel.innerHTML = (SUB_CATS[main]||[]).map(x=>`<option value="${x}">${x}</option>`).join('');
-}
-function setJobType(type){
-  document.getElementById('rbHiring')?.classList.toggle('active', type==='hiring');
-  document.getElementById('rbSeeking')?.classList.toggle('active', type==='seeking');
-}
+function closeShopModal(){ document.getElementById('shopModal').classList.add('hidden'); }
 function submitShop(){
   const name = document.getElementById('addName')?.value.trim();
   const loc = document.getElementById('addLoc')?.value.trim();
   const phone = document.getElementById('addPhone')?.value.trim();
-  const cat = document.getElementById('addMainCat')?.value || 'other';
-  const sub = document.getElementById('addSubCat')?.value || 'सामान्य';
   if(!name || !phone){ showToast('⚠️ नाम और फोन नंबर भरें', 'error'); return; }
-  SHOPS.unshift({ id: Date.now(), name, cat, sub, phone, loc: loc||'स्थानीय क्षेत्र', dist:0.5, rating:4.5, open:true, online:true });
+  SHOPS.unshift({ id:Date.now(), name, sub:'सामान्य', phone, loc:loc||'स्थानीय क्षेत्र', dist:0.5, rating:4.5, cat:'other' });
   renderShops();
   showToast('✅ दुकान रजिस्टर हो गई!', 'success');
   switchTab('home');
 }
-
-/* ---------- MAP PICKER ---------- */
-let pickerMap = null, pickedLatLng = { lat: 28.6139, lng: 77.2090 };
-function openRealMapPicker(){
-  document.getElementById('realMapModal').classList.remove('hidden');
-  setTimeout(()=>{
-    if(!pickerMap && typeof L !== 'undefined'){
-      pickerMap = L.map('map').setView([pickedLatLng.lat, pickedLatLng.lng], 14);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(pickerMap);
-      pickerMap.on('move', ()=>{
-        const c = pickerMap.getCenter();
-        pickedLatLng = { lat: c.lat, lng: c.lng };
-      });
-    } else if(pickerMap) pickerMap.invalidateSize();
-  }, 200);
-}
-function closeRealMap(){ document.getElementById('realMapModal').classList.add('hidden'); }
-function searchOnMap(){
-  const q = document.getElementById('mapSearchInput')?.value.trim();
-  if(!q) return;
-  showToast('🔍 खोजा गया: ' + q, 'info');
-}
-function confirmMapLocation(){
-  const locInput = document.getElementById('addLoc');
-  if(locInput) locInput.value = `Lat: ${pickedLatLng.lat.toFixed(4)}, Lng: ${pickedLatLng.lng.toFixed(4)}`;
-  document.getElementById('mapPickBtn')?.classList.add('picked');
-  closeRealMap();
-  showToast('📍 लोकेशन कन्फर्म हो गई!', 'success');
-}
-
-/* ---------- MODALS HELPERS ---------- */
-function closeModals(e){ if(e && e.target.classList.contains('modal-overlay')) e.target.classList.add('hidden'); }
 function openPrefsModal(){ document.getElementById('prefsModal')?.classList.remove('hidden'); }
 function closePrefs(){ document.getElementById('prefsModal')?.classList.add('hidden'); }
-function toggleShopStatus(el){
-  const txt = document.getElementById('switchText');
-  if(txt) txt.textContent = el.checked ? 'ON' : 'OFF';
-}
-function setStoryType(t){
-  document.getElementById('storyPhotoField')?.classList.toggle('hidden', t!=='photo');
-  document.getElementById('storyTextField')?.classList.toggle('hidden', t!=='text');
-  document.getElementById('typePhotoBtn')?.classList.toggle('active', t==='photo');
-  document.getElementById('typeTextBtn')?.classList.toggle('active', t==='text');
-}
-function updateStorySubCats(){
-  const main = document.getElementById('storyCat')?.value || 'grocery';
-  const subSel = document.getElementById('storySubCat');
-  if(subSel) subSel.innerHTML = (SUB_CATS[main]||[]).map(x=>`<option value="${x}">${x}</option>`).join('');
-}
-function previewStoryPhoto(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const img = document.getElementById('storyPhotoPreview');
-  img.src = URL.createObjectURL(file);
-  img.style.display = 'block';
-}
-function submitStory(){ closeModals(); showToast('✅ ऑफर प्रकाशित हो गया!', 'success'); }
 
 /* =========================================================
-   MODERN AUTH & ADMIN SECRET OTP LOGIC
+   STRICT GOOGLE-ONLY LOGIN (NO FAKE / NO AUTO LOGIN)
    ========================================================= */
-let authMode = 'login';
 let secretTapCount = 0;
 let secretTapTimer = null;
+let confirmationResult = null;
+let isLoggingIn = false;
 
 function isAdminPhoneUnlocked(){
-  if(ENABLE_PHONE_LOGIN) return true;
   try {
     if(sessionStorage.getItem('apna_admin_otp_unlocked') === '1') return true;
   } catch(e){}
-  const params = new URLSearchParams(location.search);
-  if(params.get('admin_otp') === '1'){
-    try { sessionStorage.setItem('apna_admin_otp_unlocked', '1'); } catch(e){}
-    return true;
-  }
   return false;
 }
-
 function revealAdminPhoneOption(){
   try { sessionStorage.setItem('apna_admin_otp_unlocked', '1'); } catch(e){}
-  const tabPhone = document.getElementById('tabPhone');
   const phoneFields = document.getElementById('phoneAuthFields');
-  if(tabPhone){
-    tabPhone.style.setProperty('display', 'block', 'important');
-    tabPhone.style.visibility = 'visible';
-  }
   if(phoneFields){
     phoneFields.classList.remove('hidden');
     phoneFields.style.setProperty('display', 'block', 'important');
     phoneFields.style.textAlign = 'left';
   }
-  showToast('🔓 Admin Phone OTP Option Unlocked', 'info');
+  showToast('🔓 Admin Phone OTP Unlocked', 'info');
 }
 
-function setAuthMode(mode){
-  if(mode === 'phone' && !isAdminPhoneUnlocked()){
-    mode = 'login';
-  }
-  authMode = mode;
-  const tabLogin = document.getElementById('tabLogin');
-  const tabRegister = document.getElementById('tabRegister');
-  const tabPhone = document.getElementById('tabPhone');
-  const emailFields = document.getElementById('emailAuthFields');
-  const phoneFields = document.getElementById('phoneAuthFields');
-  const nameField = document.getElementById('nameField');
-  const forgotBtn = document.getElementById('forgotPasswordBtn');
-  const authBtn = document.getElementById('authBtn');
-
-  [tabLogin, tabRegister, tabPhone].forEach(b => b && b.classList.remove('active'));
-
-  if(mode === 'login'){
-    tabLogin?.classList.add('active');
-    emailFields?.classList.remove('hidden');
-    phoneFields?.classList.add('hidden');
-    nameField?.classList.add('hidden');
-    if(forgotBtn) forgotBtn.style.display = 'inline-block';
-    if(authBtn) authBtn.innerHTML = '<span class="hi">लॉगिन करें</span><span class="en">Login</span>';
-  } else if(mode === 'register'){
-    tabRegister?.classList.add('active');
-    emailFields?.classList.remove('hidden');
-    phoneFields?.classList.add('hidden');
-    nameField?.classList.remove('hidden');
-    if(forgotBtn) forgotBtn.style.display = 'none';
-    if(authBtn) authBtn.innerHTML = '<span class="hi">अकाउंट बनाएँ</span><span class="en">Create Account</span>';
-  } else if(mode === 'phone'){
-    tabPhone?.classList.add('active');
-    emailFields?.classList.add('hidden');
-    phoneFields?.classList.remove('hidden');
-  }
-}
-
-function togglePasswordVisibility(){
-  const input = document.getElementById('authPassword');
-  const btn = document.getElementById('pwToggleBtn');
-  if(!input) return;
-  const isPw = input.type === 'password';
-  input.type = isPw ? 'text' : 'password';
-  if(btn) btn.textContent = isPw ? '🙈' : '👁️';
-}
-
+/* सिर्फ Google Login — हर बार Permission / Account Picker मांगेगा */
 function loginWithGoogle(){
-  if(auth){
-    const provider = new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(provider)
-      .then(res => onAuthSuccess(res.user))
-      .catch(err => {
-        if(err.code === 'auth/popup-blocked') {
-          auth.signInWithRedirect(provider);
-        } else {
-          showToast('Google लॉगिन एरर: ' + err.message, 'error');
-        }
-      });
-  } else {
-    // Fallback demo mode if Firebase config not yet replaced
-    onAuthSuccess({ displayName: 'Google User', email: 'user@gmail.com', phoneNumber: '' });
-  }
-}
-
-function doAuth(){
-  const consent = document.getElementById('authConsent');
-  if(consent && !consent.checked){
-    showToast('⚠️ कृपया Terms & Privacy Policy स्वीकार करें', 'error');
-    return;
-  }
-  const email = document.getElementById('authEmail')?.value.trim();
-  const pass = document.getElementById('authPassword')?.value;
-  const name = document.getElementById('authName')?.value.trim();
-  if(!email || !pass || pass.length < 6){
-    showToast('⚠️ सही ईमेल और कम से कम 6 अक्षरों का पासवर्ड डालें', 'error');
-    return;
-  }
-  if(authMode === 'register' && !name){
-    showToast('⚠️ अपना नाम लिखें', 'error');
-    return;
-  }
-  if(auth){
-    const authBtn = document.getElementById('authBtn');
-    if(authBtn) authBtn.disabled = true;
-    if(authMode === 'login'){
-      auth.signInWithEmailAndPassword(email, pass)
-        .then(res => onAuthSuccess(res.user))
-        .catch(err => showToast('लॉगिन एरर: ' + err.message, 'error'))
-        .finally(()=>{ if(authBtn) authBtn.disabled = false; });
-    } else {
-      auth.createUserWithEmailAndPassword(email, pass)
-        .then(res => {
-          if(name && res.user) return res.user.updateProfile({ displayName: name }).then(()=>onAuthSuccess(res.user));
-          onAuthSuccess(res.user);
-        })
-        .catch(err => showToast('रजिस्टर एरर: ' + err.message, 'error'))
-        .finally(()=>{ if(authBtn) authBtn.disabled = false; });
-    }
-  } else {
-    onAuthSuccess({ displayName: name || email.split('@')[0], email: email, phoneNumber: '' });
-  }
-}
-
-function forgotPassword(){
-  const email = document.getElementById('authEmail')?.value.trim();
-  if(!email){ showToast('⚠️ पहले अपना ईमेल लिखें', 'error'); return; }
-  if(auth){
-    auth.sendPasswordResetEmail(email)
-      .then(()=>showToast('📧 पासवर्ड रीसेट लिंक ईमेल पर भेजा गया!', 'success'))
-      .catch(err=>showToast('एरर: '+err.message, 'error'));
-  } else {
-    showToast('📧 रीसेट लिंक भेजा गया!', 'success');
-  }
-}
-
-/* Phone OTP (सिर्फ Admin Unlock होने पर ही काम करेगा) */
-let confirmationResult = null;
-function sendPhoneOtp(){
-  if(!isAdminPhoneUnlocked()){
-    showToast('⛔ Phone OTP फिलहाल बंद है', 'error');
-    return;
-  }
-  const num = document.getElementById('authPhoneNumber')?.value.trim();
-  if(!/^\d{10}$/.test(num)){
-    showToast('⚠️ 10 अंकों का सही मोबाइल नंबर डालें', 'error');
-    return;
-  }
+  if(isLoggingIn) return;
   if(!auth){
-    showToast('⚠️ Firebase config सेट करें', 'error');
+    showToast('⚠️ Firebase Config नहीं डाला गया है! पहले असली API Key डालें।', 'error');
     return;
   }
-  const appVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size:'invisible' });
-  auth.signInWithPhoneNumber('+91' + num, appVerifier)
-    .then(res => {
-      confirmationResult = res;
-      document.getElementById('otpVerifyArea')?.classList.remove('hidden');
-      showToast('📩 OTP भेजा गया!', 'success');
+  isLoggingIn = true;
+  const btn = document.getElementById('googleLoginBtn');
+  if(btn) btn.disabled = true;
+
+  // हर बार Google Account चुनने व Permission मांगने के लिए prompt सेट करें
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({
+    prompt: 'select_account consent'
+  });
+
+  // सुनिश्चित करें कि पुराना सेशन ऑटो-लॉगिन न करे
+  auth.setPersistence(firebase.auth.Auth.Persistence.NONE)
+    .then(() => auth.signInWithPopup(provider))
+    .then((result) => {
+      const user = result.user;
+      // वेरिफाई कि यह असली Google प्रोवाइडर यूजर है
+      const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+      if(!isGoogleUser || !user.emailVerified){
+        return auth.signOut().then(()=>{
+          throw new Error('सिर्फ वेरिफाइड Google अकाउंट से लॉगिन करें।');
+        });
+      }
+      onAuthSuccess(user);
     })
-    .catch(err => showToast('OTP एरर: ' + err.message, 'error'));
-}
-function verifyPhoneOtp(){
-  if(!isAdminPhoneUnlocked()) return;
-  const code = document.getElementById('authOtpCode')?.value.trim();
-  if(!code || !confirmationResult){ showToast('⚠️ OTP डालें', 'error'); return; }
-  confirmationResult.confirm(code)
-    .then(res => onAuthSuccess(res.user))
-    .catch(err => showToast('गलत OTP: ' + err.message, 'error'));
+    .catch((err) => {
+      console.error("Google Auth error:", err);
+      if(err.code === 'auth/popup-blocked'){
+        showToast('⚠️ पॉपअप ब्लॉक है! ब्राउज़र में पॉपअप Allow करें।', 'error');
+      } else if(err.code === 'auth/cancelled-popup-request' || err.code === 'auth/popup-closed-by-user'){
+        showToast('❌ Google लॉगिन रद्द किया गया।', 'info');
+      } else {
+        showToast('Google लॉगिन एरर: ' + (err.message || err), 'error');
+      }
+    })
+    .finally(()=>{
+      isLoggingIn = false;
+      if(btn) btn.disabled = false;
+    });
 }
 
 function onAuthSuccess(user){
   const name = user.displayName || user.email?.split('@')[0] || 'User';
-  const phone = user.phoneNumber || user.email || '';
+  const email = user.email || '';
   const pn = document.getElementById('profileName');
   const pp = document.getElementById('profilePhone');
   if(pn) pn.textContent = name;
-  if(pp) pp.textContent = phone;
+  if(pp) pp.textContent = email;
   switchTab('home');
   showToast('✅ स्वागत है, ' + name + '!', 'success');
 }
 
 function logout(){
   if(auth) auth.signOut().catch(()=>{});
+  // पूरा सेशन साफ करें ताकि अगली बार फिर Google Permission मांगे
+  try { sessionStorage.clear(); } catch(e){}
   switchTab('auth');
-  setAuthMode('login');
   showToast('👋 लॉगआउट हो गया', 'info');
+}
+
+/* Admin Phone OTP (सिर्फ 5 टैप Unlock पर) */
+function sendPhoneOtp(){
+  if(!isAdminPhoneUnlocked() || !auth){
+    showToast('⛔ Phone OTP उपलब्ध नहीं है', 'error');
+    return;
+  }
+  const num = document.getElementById('authPhoneNumber')?.value.trim();
+  if(!/^\d{10}$/.test(num)){ showToast('⚠️ 10 अंकों का नंबर डालें', 'error'); return; }
+  const appVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size:'invisible' });
+  auth.signInWithPhoneNumber('+91' + num, appVerifier)
+    .then(res=>{
+      confirmationResult = res;
+      document.getElementById('otpVerifyArea')?.classList.remove('hidden');
+      showToast('📩 OTP भेजा गया!', 'success');
+    })
+    .catch(err=>showToast('OTP एरर: ' + err.message, 'error'));
+}
+function verifyPhoneOtp(){
+  const code = document.getElementById('authOtpCode')?.value.trim();
+  if(!code || !confirmationResult){ showToast('⚠️ OTP डालें', 'error'); return; }
+  confirmationResult.confirm(code)
+    .then(res=>onAuthSuccess(res.user))
+    .catch(err=>showToast('गलत OTP: ' + err.message, 'error'));
 }
 
 /* ---------- INIT ---------- */
 document.addEventListener('DOMContentLoaded', ()=>{
-  // Secret 5-tap unlock on logo
   const logo = document.getElementById('adminSecretLogo');
   if(logo){
     logo.addEventListener('click', ()=>{
@@ -1138,20 +713,18 @@ document.addEventListener('DOMContentLoaded', ()=>{
       }
     });
   }
-
   if(isAdminPhoneUnlocked()) revealAdminPhoneOption();
 
   renderCategories();
   renderFilters();
   renderShops();
-  initAddShop();
-  setAuthMode('login');
 
+  // पेज खुलते ही पुराना सेशन साफ करें ताकि हर बार Google Permission मांगे
   if(auth){
-    auth.onAuthStateChanged(user=>{
-      if(user) onAuthSuccess(user);
-    });
+    auth.signOut().catch(()=>{});
   }
+  // शुरुआत में लॉगिन स्क्रीन दिखाएँ
+  switchTab('auth');
 });
 </script>
 </body>
