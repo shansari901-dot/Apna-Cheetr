@@ -89,19 +89,17 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
 .admin-tab{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:50px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .admin-tab.active{background:#fff;color:#991B1B}
 
-/* MODERN GOOGLE-ONLY LOGIN UI */
-.auth-modern-card{max-width:420px;margin:24px auto;padding:34px 22px 26px!important;border-radius:28px!important;text-align:center!important;box-shadow:0 14px 40px rgba(15,23,41,.10);border:1px solid var(--border)!important;position:relative;overflow:hidden}
-.auth-brand-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 20px rgba(24,168,120,.18);border:1px solid rgba(24,168,120,.2);user-select:none}
+/* CLEAN GOOGLE LOGIN UI */
+.auth-modern-card{max-width:380px;margin:36px auto;padding:36px 24px 28px!important;border-radius:28px!important;text-align:center!important;box-shadow:0 14px 40px rgba(15,23,41,.10);border:1px solid var(--border)!important;position:relative;overflow:hidden}
+.auth-brand-mark{width:68px;height:68px;margin:0 auto 18px;border-radius:20px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px rgba(24,168,120,.18);border:1px solid rgba(24,168,120,.2);user-select:none}
 .auth-brand-mark img{width:100%;height:100%;object-fit:cover}
-.auth-title{font-size:24px;font-weight:850;letter-spacing:-.5px;margin:0 0 6px;color:var(--text-dark)}
-.auth-subtitle{font-size:13px;color:var(--text-muted);margin:0 0 26px;font-weight:500}
-.auth-google-btn{width:100%;min-height:54px;border:1.5px solid var(--border);border-radius:16px;background:var(--card-bg);color:var(--text-dark);font-size:14.5px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,41,.06)}
+.auth-title{font-size:22px;font-weight:800;letter-spacing:-.3px;margin:0 0 22px;color:var(--text-dark)}
+.auth-google-btn{width:100%;min-height:52px;border:1.5px solid var(--border);border-radius:15px;background:var(--card-bg);color:var(--text-dark);font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,41,.06)}
 .auth-google-btn:active{transform:scale(.98);border-color:var(--accent)}
 .auth-google-btn:disabled{opacity:.6;cursor:not-allowed}
 .google-g{font-family:Arial,sans-serif;font-size:20px;font-weight:900;color:#4285F4;background:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid #EAEAEA}
-.auth-google-note{font-size:11.5px;color:var(--text-muted);line-height:1.6;margin:18px 0 0;font-weight:500}
-.auth-footer{border-top:1px solid var(--border);padding-top:16px;margin:22px 0 0;font-size:10.5px;color:var(--text-muted);font-weight:500}
-@media(max-width:360px){.brand-title{font-size:14.5px}main{padding:14px 12px 28px}.auth-modern-card{padding:26px 16px 20px!important}.auth-title{font-size:21px}}
+.auth-footer{border-top:1px solid var(--border);padding-top:16px;margin:24px 0 0;font-size:11px;color:var(--text-muted);font-weight:500}
+@media(max-width:360px){.brand-title{font-size:14.5px}main{padding:14px 12px 28px}.auth-modern-card{padding:28px 16px 22px!important}}
 </style>
 </head>
 <body class="lang-hi theme-light">
@@ -193,50 +191,43 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
         <div id="onlineShopListContainer"></div>
     </section>
 
-    <!-- ==================== STRICT GOOGLE-ONLY LOGIN ==================== -->
+    <!-- ==================== CLEAN GOOGLE LOGIN ONLY ==================== -->
     <section id="auth" class="hidden">
         <div class="card auth-modern-card">
-            <div class="auth-brand-mark" id="adminSecretLogo" title="अपना क्षेत्र">
-                <img src="icon-512.png" alt="अपना क्षेत्र" onerror="this.style.display='none';this.parentNode.innerHTML='🏘️';">
+            <div class="auth-brand-mark" id="adminSecretLogo" title="Logo">
+                <img src="icon-512.png" alt="Logo" onerror="this.style.display='none';this.parentNode.innerHTML='🏘️';">
             </div>
-            <h2 class="auth-title"><span class="hi">अपना क्षेत्र में स्वागत है</span><span class="en">Welcome to Apna Chhetr</span></h2>
-            <p class="auth-subtitle"><span class="hi">आगे बढ़ने के लिए Google अकाउंट से लॉगिन करें</span><span class="en">Sign in with your Google account to continue</span></p>
+            <h2 class="auth-title">Login</h2>
 
             <button class="auth-google-btn" type="button" id="googleLoginBtn" onclick="loginWithGoogle()">
                 <span class="google-g">G</span>
-                <span class="hi">Google से जारी रखें</span>
-                <span class="en">Continue with Google</span>
+                <span>Google Login</span>
             </button>
 
-            <p class="auth-google-note">
-                <span class="hi">🔐 हर बार लॉगिन करने पर Google अकाउंट चुनने और अनुमति (Permission) देने का विकल्प आएगा। सिर्फ वेरिफाइड Google अकाउंट से ही लॉगिन होगा।</span>
-                <span class="en">🔐 Every time you log in, Google will ask you to choose an account and grant permission. Only verified Google accounts are allowed.</span>
-            </p>
-
-            <!-- Hidden Admin Phone OTP -->
+            <!-- Hidden Admin Phone OTP (सिर्फ Logo पर 5 बार टैप करने पर) -->
             <div id="phoneAuthFields" class="hidden" style="display:none!important;text-align:left;margin-top:16px;">
                 <div class="field">
-                    <label><span class="hi">मोबाइल नंबर (Admin Only)</span><span class="en">Mobile number (Admin Only)</span></label>
+                    <label>Mobile Number (Admin)</label>
                     <div class="input-wrap">
                         <span>🇮🇳 +91</span>
-                        <input id="authPhoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर">
+                        <input id="authPhoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit number">
                     </div>
                 </div>
-                <button class="btn" type="button" onclick="sendPhoneOtp()">OTP भेजें</button>
+                <button class="btn" type="button" onclick="sendPhoneOtp()">Send OTP</button>
                 <div id="otpVerifyArea" class="hidden" style="margin-top:12px;">
                     <div class="field">
-                        <label>SMS OTP डालें</label>
+                        <label>Enter OTP</label>
                         <div class="input-wrap">
                             <span>🔐</span>
-                            <input id="authOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
+                            <input id="authOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit OTP">
                         </div>
                     </div>
-                    <button class="btn" type="button" onclick="verifyPhoneOtp()">OTP Verify करें</button>
+                    <button class="btn" type="button" onclick="verifyPhoneOtp()">Verify OTP</button>
                 </div>
                 <div id="recaptcha-container"></div>
             </div>
 
-            <p class="auth-footer">🔒 <span class="hi">आपकी जानकारी सुरक्षित रखी जाती है।</span><span class="en">Your information is protected.</span></p>
+            <p class="auth-footer">🔒 <span class="hi">सुरक्षित लॉगिन</span><span class="en">Secure Login</span></p>
         </div>
     </section>
 
@@ -264,7 +255,7 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
             <div style="width:74px;height:74px;background:var(--accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px;border:3px solid var(--accent);">👤</div>
             <h2 style="font-size:20px;margin-bottom:4px;" id="profileName">My Profile</h2>
             <p style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px;" id="profilePhone"></p>
-            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;" id="profileBadge">✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span></p>
+            <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;" id="profileBadge">✅ <span class="hi">वेरिफाइड यूज़र</span><span class="en">Verified User</span></p>
 
             <!-- ADMIN PANEL (सिर्फ Admin Email से लॉगिन पर दिखेगा) -->
             <div id="adminPanel" style="display:none;background:linear-gradient(135deg,#B91C1C,#991B1B);color:#fff;padding:16px;border-radius:16px;margin-bottom:20px;text-align:left;">
@@ -346,9 +337,6 @@ main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{displa
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-/* =========================================================
-   FIREBASE CONFIG (आपकी असली Keys)
-   ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyAdg2ZLjrpIWryYjRnsus3MvtRDR2SqztI",
   authDomain: "apna-chhetr.firebaseapp.com",
@@ -358,12 +346,7 @@ const firebaseConfig = {
   appId: "1:755973559107:web:29cc37faba90f65d3d15f6"
 };
 
-/* =========================================================
-   ADMIN EMAIL LIST (यहाँ अपनी Admin Gmail ID रखें)
-   ========================================================= */
-const ADMIN_EMAILS = [
-  "ashifmd400@gmail.com"
-];
+const ADMIN_EMAILS = ["ashifmd400@gmail.com"];
 
 function isAdminEmail(email){
   if(!email) return false;
@@ -375,9 +358,11 @@ try {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
   if (firebase.firestore) db = firebase.firestore();
-  auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
+
+  // महत्वपूर्ण: LOCAL persistence रखें ताकि लॉगिन करते ही तुरंत लॉगआउट न हो (वेब + ऐप दोनों में)
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 } catch (e) {
-  console.error("Firebase init error:", e);
+  console.error("Init error:", e);
 }
 
 /* ---------- TOAST ---------- */
@@ -389,11 +374,13 @@ function showToast(msg, type='info'){
   el.textContent = msg;
   box.appendChild(el);
   requestAnimationFrame(()=>el.classList.add('show'));
-  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 250); }, 3500);
+  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 250); }, 3000);
 }
 
 /* ---------- NAVIGATION ---------- */
+let currentTab = 'auth';
 function switchTab(tabId){
+  currentTab = tabId;
   const sections = ['home','bazaar','addShop','onlineTab','profile','auth'];
   sections.forEach(id=>{
     const sec = document.getElementById(id);
@@ -433,7 +420,7 @@ function shareApp(){
     showToast('🔗 लिंक कॉपी हो गया!', 'success');
   }
 }
-function openAiModal(){ showToast('🤖 AI सहायक जल्द आ रहा है!', 'info'); }
+function openAiModal(){ showToast('🤖 सहायक जल्द आ रहा है!', 'info'); }
 function detectUserLocation(){
   const dot = document.getElementById('locDot');
   const txt = document.getElementById('locText');
@@ -552,18 +539,16 @@ function updateAdminPanelUI(){
 
   if(adminPanel) adminPanel.style.display = isAdmin ? 'block' : 'none';
   if(profileBadge && isAdmin){
-    profileBadge.innerHTML = '👑 <span class="hi">ADMIN (मास्टर एक्सेस)</span><span class="en">ADMIN (Master Access)</span>';
+    profileBadge.innerHTML = '👑 <span class="hi">ADMIN</span><span class="en">ADMIN</span>';
     profileBadge.style.color = '#B91C1C';
   } else if(profileBadge){
-    profileBadge.innerHTML = '✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span>';
+    profileBadge.innerHTML = '✅ <span class="hi">वेरिफाइड यूज़र</span><span class="en">Verified User</span>';
     profileBadge.style.color = 'var(--accent-dark)';
   }
   if(isAdmin) setAdminTab('shops');
 }
 
-let currentAdminTab = 'shops';
 function setAdminTab(tab){
-  currentAdminTab = tab;
   document.querySelectorAll('.admin-tab').forEach(btn=>{
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
@@ -589,17 +574,18 @@ function setAdminTab(tab){
   } else if(tab === 'banned'){
     content.innerHTML = `<div style="opacity:.85;text-align:center;padding:12px;">🚫 कोई Banned User नहीं है</div>`;
   } else if(tab === 'settings'){
-    content.innerHTML = `<div style="opacity:.9;line-height:1.6;">⚙️ App Settings Active<br>Project: apna-chhetr<br>Admin: ashifmd400@gmail.com</div>`;
+    content.innerHTML = `<div style="opacity:.9;line-height:1.6;">⚙️ Settings Active<br>Admin: ${ADMIN_EMAILS[0]}</div>`;
   }
 }
 
 /* =========================================================
-   STRICT GOOGLE-ONLY LOGIN + ADMIN SECRET OTP
+   GOOGLE LOGIN (POPUP FIRST + REDIRECT FALLBACK, APP SAFE)
    ========================================================= */
 let secretTapCount = 0;
 let secretTapTimer = null;
 let confirmationResult = null;
 let isLoggingIn = false;
+let authHandledOnce = false;
 
 function isAdminPhoneUnlocked(){
   try { if(sessionStorage.getItem('apna_admin_otp_unlocked') === '1') return true; } catch(e){}
@@ -613,13 +599,13 @@ function revealAdminPhoneOption(){
     phoneFields.style.setProperty('display', 'block', 'important');
     phoneFields.style.textAlign = 'left';
   }
-  showToast('🔓 Admin Phone OTP Unlocked', 'info');
+  showToast('🔓 Admin Option Unlocked', 'info');
 }
 
 function loginWithGoogle(){
   if(isLoggingIn) return;
   if(!auth){
-    showToast('⚠️ Firebase Auth initialize नहीं हुआ!', 'error');
+    showToast('⚠️ लॉगिन सेवा उपलब्ध नहीं है', 'error');
     return;
   }
   isLoggingIn = true;
@@ -627,25 +613,30 @@ function loginWithGoogle(){
   if(btn) btn.disabled = true;
 
   const provider = new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account consent' });
+  // हर बार लॉगिन करते समय अकाउंट चुनने का विकल्प दिखे
+  provider.setCustomParameters({ prompt: 'select_account' });
 
-  auth.setPersistence(firebase.auth.Auth.Persistence.NONE)
-    .then(() => {
-      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-      if (isMobile) return auth.signInWithRedirect(provider);
-      return auth.signInWithPopup(provider);
-    })
+  // सबसे पहले पॉपअप आज़माएँ (URL में firebaseapp.com नहीं दिखता और मोबाइल/ऐप में स्थिर रहता है)
+  auth.signInWithPopup(provider)
     .then((result) => {
       if(result && result.user){
-        verifyAndLoginGoogleUser(result.user);
+        verifyAndLoginGoogleUser(result.user, true);
       }
     })
     .catch((err) => {
-      console.error("Google Auth error:", err);
-      if(err.code === 'auth/popup-blocked'){
-        auth.signInWithRedirect(provider);
-      } else if(err.code !== 'auth/cancelled-popup-request' && err.code !== 'auth/popup-closed-by-user'){
-        showToast('Google लॉगिन एरर: ' + (err.message || err), 'error');
+      console.warn("Popup error:", err);
+      const code = err && err.code ? err.code : '';
+      // अगर पॉपअप ब्लॉक/सपोर्टेड नहीं है (जैसे कुछ WebView ऐप्स), तभी Redirect फॉलबैक चलाएँ
+      if(
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        code === 'auth/cancelled-popup-request' && /Android|iPhone|iPad|iPod|Mobile|wv/i.test(navigator.userAgent)
+      ){
+        auth.signInWithRedirect(provider).catch((e2)=>{
+          showToast('Google लॉगिन विफल, दोबारा प्रयास करें', 'error');
+        });
+      } else if(code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request'){
+        showToast('Google लॉगिन विफल, दोबारा प्रयास करें', 'error');
       }
     })
     .finally(()=>{
@@ -654,19 +645,19 @@ function loginWithGoogle(){
     });
 }
 
-function verifyAndLoginGoogleUser(user){
+function verifyAndLoginGoogleUser(user, isFreshLogin){
   const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
   if(!isGoogleUser){
     auth.signOut().catch(()=>{});
-    showToast('⛔ सिर्फ Google अकाउंट से लॉगिन करें!', 'error');
+    showToast('⛔ सिर्फ Google अकाउंट से लॉगिन करें', 'error');
     switchTab('auth');
     return;
   }
-  onAuthSuccess(user);
+  onAuthSuccess(user, isFreshLogin);
 }
 
-function onAuthSuccess(user){
-  const name = user.displayName || user.email?.split('@')[0] || 'User';
+function onAuthSuccess(user, isFreshLogin){
+  const name = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
   const email = user.email || '';
   const pn = document.getElementById('profileName');
   const pp = document.getElementById('profilePhone');
@@ -675,12 +666,19 @@ function onAuthSuccess(user){
 
   updateAdminPanelUI();
 
-  if(isAdminEmail(email)){
-    showToast('👑 Admin Login Successful (' + email + ')', 'success');
-    switchTab('profile'); // Admin ko seedha Profile/Admin Dashboard dikhaye
+  if(isFreshLogin){
+    if(isAdminEmail(email)){
+      switchTab('profile');
+      showToast('👑 Admin लॉगिन सफल', 'success');
+    } else {
+      switchTab('home');
+      showToast('✅ लॉगिन सफल', 'success');
+    }
   } else {
-    switchTab('home');
-    showToast('✅ स्वागत है, ' + name + '!', 'success');
+    // पेज रिफ्रेश/री-लोड पर अगर यूजर पहले से लॉगिन है और auth टैब पर है, तो होम पर भेजें
+    if(currentTab === 'auth'){
+      switchTab(isAdminEmail(email) ? 'profile' : 'home');
+    }
   }
 }
 
@@ -695,7 +693,7 @@ function logout(){
 
 /* Admin Phone OTP (Hidden) */
 function sendPhoneOtp(){
-  if(!isAdminPhoneUnlocked() || !auth){ showToast('⛔ Phone OTP उपलब्ध नहीं है', 'error'); return; }
+  if(!isAdminPhoneUnlocked() || !auth){ showToast('⛔ उपलब्ध नहीं है', 'error'); return; }
   const num = document.getElementById('authPhoneNumber')?.value.trim();
   if(!/^\d{10}$/.test(num)){ showToast('⚠️ 10 अंकों का नंबर डालें', 'error'); return; }
   const appVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size:'invisible' });
@@ -705,14 +703,14 @@ function sendPhoneOtp(){
       document.getElementById('otpVerifyArea')?.classList.remove('hidden');
       showToast('📩 OTP भेजा गया!', 'success');
     })
-    .catch(err=>showToast('OTP एरर: ' + err.message, 'error'));
+    .catch(()=>showToast('OTP भेजने में समस्या', 'error'));
 }
 function verifyPhoneOtp(){
   const code = document.getElementById('authOtpCode')?.value.trim();
   if(!code || !confirmationResult){ showToast('⚠️ OTP डालें', 'error'); return; }
   confirmationResult.confirm(code)
-    .then(res=>onAuthSuccess(res.user))
-    .catch(err=>showToast('गलत OTP: ' + err.message, 'error'));
+    .then(res=>onAuthSuccess(res.user, true))
+    .catch(()=>showToast('गलत OTP', 'error'));
 }
 
 /* ---------- INIT ---------- */
@@ -733,20 +731,21 @@ document.addEventListener('DOMContentLoaded', ()=>{
   renderShops();
 
   if(auth){
+    // रीडायरेक्ट फॉलबैक का रिज़ल्ट चेक करें
     auth.getRedirectResult().then(res=>{
       if(res && res.user){
-        verifyAndLoginGoogleUser(res.user);
-      } else {
-        switchTab('auth');
+        verifyAndLoginGoogleUser(res.user, true);
       }
-    }).catch(()=>{
-      switchTab('auth');
-    });
+    }).catch(()=>{});
 
+    // सेशन ट्रैक करें (बिना बार-बार टैब बदले और बिना तुरंत लॉगआउट किए)
     auth.onAuthStateChanged(user=>{
       if(user){
-        onAuthSuccess(user);
+        verifyAndLoginGoogleUser(user, !authHandledOnce);
+        authHandledOnce = true;
       } else {
+        authHandledOnce = false;
+        updateAdminPanelUI();
         switchTab('auth');
       }
     });
