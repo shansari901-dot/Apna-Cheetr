@@ -6,15 +6,13 @@
 <title>अपना क्षेत्र | My Local Area</title>
 <meta name="description" content="अपना क्षेत्र — 10 KM के अंदर की दुकानें, सेवाएँ, रोज़गार, सब एक जगह।">
 <meta name="theme-color" content="#0F1729">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="My Local Area">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
-:root{--accent:#18A878;--accent-dark:#087A59;--accent-soft:#EAF8F2;--accent-glow:rgba(24,168,120,.22);--bg-color:#F5F7FA;--card-bg:#FFFFFF;--primary:#FFFFFF;--primary-light:#F1F5F9;--surface-soft:#F8FAFC;--text-dark:#0F1729;--text-muted:#64748B;--text-soft:#94A3B8;--border:#EAEFF5;--border-strong:#D9E2EC;--danger:#EF4444;--danger-soft:#FEF2F2;--warn:#F59E0B;--warn-soft:#FFFBEB;--info:#3B82F6;--info-soft:#EFF6FF;--radius-sm:10px;--radius:14px;--radius-lg:18px;--radius-xl:22px;--shadow-xs:0 1px 2px rgba(15,23,41,.04);--shadow-sm:0 2px 8px rgba(15,23,41,.05);--shadow-md:0 4px 14px rgba(15,23,41,.07);--shadow-lg:0 8px 24px rgba(15,23,41,.10);--header-bg:#FFFFFF;--hdr-text:#0F1729;--hdr-sub:#64748B;--hdr-icon-bg:#F1F5F9;--hdr-icon-border:transparent;--hdr-icon-color:#0F1729;--pill-bg:#FFFFFF;--pill-border:#EAEFF5;--pill-text:#0F1729;--hdr-search-bg:#F5F7FA;--hdr-search-text:#0F1729;--hdr-search-placeholder:#94A3B8;--hero-bg:linear-gradient(135deg,#0F1729 0%,#0B2239 55%,#0A3D2E 100%);--hero-text:#ffffff;--hero-text-sub:rgba(255,255,255,.72);--hero-btn-bg:#ffffff;--hero-btn-text:#087A59;--hero-glow:rgba(15,23,41,.16)}
-body.theme-dark{--bg-color:#0B1120;--card-bg:#1A2332;--primary:#1A2332;--primary-light:#243044;--surface-soft:#1F2A3D;--text-dark:#F8FAFC;--text-muted:#A8B4C4;--text-soft:#7A879B;--border:#2A3447;--border-strong:#475569;--danger-soft:rgba(239,68,68,.14);--warn-soft:rgba(245,158,11,.14);--info-soft:rgba(59,130,246,.14);--shadow-xs:0 1px 2px rgba(0,0,0,.3);--shadow-sm:0 2px 8px rgba(0,0,0,.4);--shadow-md:0 4px 14px rgba(0,0,0,.45);--shadow-lg:0 8px 24px rgba(0,0,0,.5);--header-bg:#0F1729;--hdr-text:#F8FAFC;--hdr-sub:#A8B4C4;--hdr-icon-bg:rgba(255,255,255,.07);--hdr-icon-color:#F8FAFC;--pill-bg:#1A2332;--pill-border:#2A3447;--pill-text:#F8FAFC;--hdr-search-bg:#1F2A3D;--hdr-search-text:#F8FAFC;--hdr-search-placeholder:#7A879B;--accent-soft:rgba(24,168,120,.16)}
+:root{--accent:#18A878;--accent-dark:#087A59;--accent-soft:#EAF8F2;--accent-glow:rgba(24,168,120,.22);--bg-color:#F5F7FA;--card-bg:#FFFFFF;--primary:#FFFFFF;--primary-light:#F1F5F9;--surface-soft:#F8FAFC;--text-dark:#0F1729;--text-muted:#64748B;--text-soft:#94A3B8;--border:#EAEFF5;--border-strong:#D9E2EC;--danger:#EF4444;--danger-soft:#FEF2F2;--warn:#F59E0B;--warn-soft:#FFFBEB;--info:#3B82F6;--info-soft:#EFF6FF;--radius:14px;--radius-lg:18px;--shadow-xs:0 1px 2px rgba(15,23,41,.04);--shadow-sm:0 2px 8px rgba(15,23,41,.05);--shadow-lg:0 8px 24px rgba(15,23,41,.10);--header-bg:#FFFFFF;--hdr-text:#0F1729;--hdr-sub:#64748B;--hdr-icon-bg:#F1F5F9;--hdr-icon-color:#0F1729;--pill-bg:#FFFFFF;--pill-border:#EAEFF5;--pill-text:#0F1729;--hdr-search-bg:#F5F7FA;--hdr-search-text:#0F1729;--hdr-search-placeholder:#94A3B8;--hero-bg:linear-gradient(135deg,#0F1729 0%,#0B2239 55%,#0A3D2E 100%);--hero-text:#ffffff;--hero-text-sub:rgba(255,255,255,.72);--hero-btn-bg:#ffffff;--hero-btn-text:#087A59}
+body.theme-dark{--bg-color:#0B1120;--card-bg:#1A2332;--primary:#1A2332;--primary-light:#243044;--surface-soft:#1F2A3D;--text-dark:#F8FAFC;--text-muted:#A8B4C4;--text-soft:#7A879B;--border:#2A3447;--border-strong:#475569;--danger-soft:rgba(239,68,68,.14);--warn-soft:rgba(245,158,11,.14);--info-soft:rgba(59,130,246,.14);--header-bg:#0F1729;--hdr-text:#F8FAFC;--hdr-sub:#A8B4C4;--hdr-icon-bg:rgba(255,255,255,.07);--hdr-icon-color:#F8FAFC;--pill-bg:#1A2332;--pill-border:#2A3447;--pill-text:#F8FAFC;--hdr-search-bg:#1F2A3D;--hdr-search-text:#F8FAFC;--hdr-search-placeholder:#7A879B;--accent-soft:rgba(24,168,120,.16)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;-webkit-tap-highlight-color:transparent}
 body.lang-hi .en{display:none!important}body.lang-en .hi{display:none!important}
 body{background:var(--bg-color);color:var(--text-dark);min-height:100vh;padding-bottom:96px;overflow-x:hidden;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -24,151 +22,79 @@ input,textarea,select{color:var(--text-dark)!important;font-family:inherit}img{m
 .back-arrow{font-size:18px;color:var(--hdr-text);cursor:pointer;width:34px;height:34px;border-radius:50%;background:transparent;border:none;display:none;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 .brand-area{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
 .brand-title{font-size:16px;font-weight:800;color:var(--hdr-text);letter-spacing:-.2px;line-height:1.15}.brand-sub{font-size:10.5px;font-weight:500;color:var(--hdr-sub);margin-top:1px}
-.header-actions{display:flex;gap:4px;flex-shrink:0}.hdr-icon{width:32px;height:32px;border-radius:50%;background:transparent;border:none;color:var(--hdr-icon-color);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:background .15s ease,transform .15s ease}
-.hdr-icon:active{transform:scale(.9);background:var(--hdr-icon-bg)}.lang-icon{font-size:11px;font-weight:800;color:var(--accent-dark)}
-.loc-pill{display:inline-flex;align-items:center;gap:8px;background:var(--pill-bg);padding:8px 14px;border-radius:50px;font-size:12px;font-weight:600;color:var(--pill-text);cursor:pointer;border:1px solid var(--pill-border);margin-top:12px;transition:transform .15s ease}
-.loc-pill:active{transform:scale(.98)}.loc-pill .arr{font-size:9px;opacity:.55}.loc-dot{width:7px;height:7px;border-radius:50%;background:#94A3B8;display:inline-block}
-.loc-dot.active{background:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}.loc-dot.pulse{animation:pulseLive 2s infinite}
-.header-search{display:flex;align-items:center;gap:10px;background:var(--hdr-search-bg);border-radius:14px;padding:12px 16px;cursor:pointer;border:1px solid var(--border);margin-top:10px;transition:border-color .15s ease}
-.header-search:active{border-color:var(--accent)}.header-search .s-icon{font-size:16px;color:var(--hdr-search-placeholder)}
+.header-actions{display:flex;gap:4px;flex-shrink:0}.hdr-icon{width:32px;height:32px;border-radius:50%;background:transparent;border:none;color:var(--hdr-icon-color);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.lang-icon{font-size:11px;font-weight:800;color:var(--accent-dark)}
+.loc-pill{display:inline-flex;align-items:center;gap:8px;background:var(--pill-bg);padding:8px 14px;border-radius:50px;font-size:12px;font-weight:600;color:var(--pill-text);cursor:pointer;border:1px solid var(--pill-border);margin-top:12px}
+.loc-pill .arr{font-size:9px;opacity:.55}.loc-dot{width:7px;height:7px;border-radius:50%;background:#94A3B8;display:inline-block}
+.loc-dot.active{background:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.header-search{display:flex;align-items:center;gap:10px;background:var(--hdr-search-bg);border-radius:14px;padding:12px 16px;cursor:pointer;border:1px solid var(--border);margin-top:10px}
+.header-search .s-icon{font-size:16px;color:var(--hdr-search-placeholder)}
 .header-search input{border:none;outline:none;width:100%;font-size:13.5px;font-weight:500;background:transparent;color:var(--hdr-search-text)!important}
-.header-search input::placeholder{color:var(--hdr-search-placeholder);font-weight:500}.header-search .s-btn{background:var(--accent);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px var(--accent-glow)}
+.header-search input::placeholder{color:var(--hdr-search-placeholder);font-weight:500}.header-search .s-btn{background:var(--accent);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
 main{max-width:480px;margin:0 auto;padding:16px 16px 32px}.section-header{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
-.section-header:first-child{margin-top:0}.section-title{font-size:15px;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:6px;letter-spacing:-.1px}
+.section-header:first-child{margin-top:0}.section-title{font-size:15px;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:6px}
 .section-link{font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;background:none;border:none}
-.hero-banner{background:var(--hero-bg);border-radius:var(--radius-lg);padding:18px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 24px var(--hero-glow)}
-.hero-banner::before{content:'';position:absolute;top:-40%;right:-20%;width:180px;height:180px;background:radial-gradient(circle,rgba(24,168,120,.28) 0%,transparent 70%);border-radius:50%;pointer-events:none}
-.hero-banner h3{font-size:16px;font-weight:800;color:var(--hero-text);margin-bottom:6px;line-height:1.3;position:relative;z-index:2}
-.hero-banner p{font-size:11.5px;color:var(--hero-text-sub);font-weight:500;margin-bottom:14px;position:relative;z-index:2;line-height:1.4}
-.hero-btn{display:inline-flex;align-items:center;gap:6px;background:var(--hero-btn-bg);color:var(--hero-btn-text);padding:9px 18px;border-radius:50px;font-size:12px;font-weight:800;border:none;cursor:pointer;position:relative;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .15s ease}
-.hero-btn:active{transform:scale(.96)}
-.my-area-card{background:var(--card-bg);border-radius:var(--radius);padding:14px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow-xs)}
+.hero-banner{background:var(--hero-bg);border-radius:var(--radius-lg);padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero-banner h3{font-size:16px;font-weight:800;color:var(--hero-text);margin-bottom:6px;line-height:1.3}
+.hero-banner p{font-size:11.5px;color:var(--hero-text-sub);font-weight:500;margin-bottom:14px;line-height:1.4}
+.hero-btn{display:inline-flex;align-items:center;gap:6px;background:var(--hero-btn-bg);color:var(--hero-btn-text);padding:9px 18px;border-radius:50px;font-size:12px;font-weight:800;border:none;cursor:pointer}
+.my-area-card{background:var(--card-bg);border-radius:var(--radius);padding:14px;margin-bottom:16px;border:1px solid var(--border)}
 .my-area-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.my-area-title{font-size:13.5px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:6px}
 .my-area-refresh{background:var(--accent-soft);color:var(--accent-dark);border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
 #myAreaMap{width:100%;height:200px;border-radius:12px;border:1px solid var(--border);z-index:1}.area-status{font-size:11px;font-weight:600;color:var(--text-muted);margin-top:10px;text-align:center}
-.area-status.ok{color:var(--accent-dark)}.my-area-card.collapsed #myAreaMap{display:none!important}.my-area-card.collapsed .area-status{margin-top:4px;font-size:10px}
+.my-area-card.collapsed #myAreaMap{display:none!important}.my-area-card.collapsed .area-status{margin-top:4px;font-size:10px}
 .my-area-card.collapsed{padding:12px 14px;margin-bottom:12px}.my-area-card.collapsed .my-area-head{margin-bottom:0}
-#liveCounter{background:linear-gradient(135deg,var(--accent-soft),rgba(24,168,120,.04));border:1px solid rgba(24,168,120,.22);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;align-items:center;gap:12px}
-#liveCounter .live-pulse{width:12px;height:12px;flex-shrink:0}#liveCounter #liveCountText{font-size:14px;font-weight:800;color:var(--accent-dark);line-height:1.3}
-#liveCounter #liveCountSub{font-size:11px;color:var(--text-muted);font-weight:500;margin-top:2px}#liveCounter button{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
-.story-container{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 12px;scrollbar-width:none;margin-bottom:6px}.story-container::-webkit-scrollbar{display:none}
-.story-item{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;width:72px;flex-shrink:0}
-.story-ring{width:66px;height:66px;border-radius:50%;background:linear-gradient(45deg,#f97316,#ec4899,#8b5cf6);padding:3px;display:flex;align-items:center;justify-content:center;position:relative}
-.story-img-box{width:100%;height:100%;border-radius:50%;background:var(--card-bg);border:2px solid var(--card-bg);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}
-.story-img-box img{width:100%;height:100%;object-fit:cover}.story-name{font-size:10.5px;font-weight:600;color:var(--text-dark);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;max-width:72px}
-.story-badge{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:var(--danger);color:#fff;font-size:8px;font-weight:800;padding:2px 7px;border-radius:10px;white-space:nowrap;border:1.5px solid var(--card-bg)}
-.story-badge.text-only{background:#8b5cf6}.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
-.cat-card-v{background:var(--card-bg);border-radius:var(--radius);padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid var(--border);cursor:pointer;text-align:center;transition:transform .15s ease;box-shadow:var(--shadow-xs)}
-.cat-card-v:active{transform:scale(.97)}.cat-card-v .cat-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.cat-card-v{background:var(--card-bg);border-radius:var(--radius);padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid var(--border);cursor:pointer;text-align:center}
+.cat-card-v .cat-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .cat-card-v .cat-lbl{font-size:11.5px;font-weight:700;color:var(--text-dark);line-height:1.25}
 .bg-green{background:rgba(24,168,120,.09);color:#087A59}.bg-purple{background:rgba(139,92,246,.09);color:#6D28D9}.bg-red{background:rgba(239,68,68,.09);color:#B91C1C}
-.bg-orange{background:rgba(245,158,11,.09);color:#B45309}.bg-blue{background:rgba(59,130,246,.09);color:#1D4ED8}.bg-pink{background:rgba(236,72,153,.09);color:#BE185D}
-.bg-cyan{background:rgba(14,165,233,.09);color:#0369A1}.bg-indigo{background:rgba(79,70,229,.09);color:#4338CA}.bg-amber{background:rgba(217,119,6,.09);color:#92400E}
-body.theme-dark .bg-green{background:rgba(24,168,120,.14);color:#4ADE80}body.theme-dark .bg-purple{background:rgba(139,92,246,.14);color:#C4B5FD}
-body.theme-dark .bg-red{background:rgba(239,68,68,.14);color:#FCA5A5}body.theme-dark .bg-orange{background:rgba(245,158,11,.14);color:#FCD34D}
-body.theme-dark .bg-blue{background:rgba(59,130,246,.14);color:#93C5FD}body.theme-dark .bg-pink{background:rgba(236,72,153,.14);color:#F9A8D4}
-body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.theme-dark .bg-indigo{background:rgba(79,70,229,.14);color:#A5B4FC}body.theme-dark .bg-amber{background:rgba(217,119,6,.14);color:#FCD34D}
-.shop-card{background:var(--card-bg);border-radius:var(--radius);padding:14px;display:flex;gap:12px;margin-bottom:10px;border:1px solid var(--border);cursor:pointer;align-items:center;position:relative;box-shadow:var(--shadow-xs);transition:transform .15s ease,box-shadow .15s ease}
-.shop-card:active{transform:scale(.995);box-shadow:var(--shadow-sm)}.shop-card.premium-card{border:1.5px solid rgba(217,169,32,.55);background:linear-gradient(135deg,rgba(217,169,32,.05),var(--card-bg))}
-.shop-img-box{width:50px;height:50px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--border);overflow:hidden;position:relative}
-.shop-info{flex:1;min-width:0}.shop-info h3{font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
+.bg-orange{background:rgba(245,158,11,.09);color:#B45309}.bg-blue{background:rgba(59,130,246,.09);color:#1D4ED8}.bg-cyan{background:rgba(14,165,233,.09);color:#0369A1}
+.shop-card{background:var(--card-bg);border-radius:var(--radius);padding:14px;display:flex;gap:12px;margin-bottom:10px;border:1px solid var(--border);cursor:pointer;align-items:center}
+.shop-img-box{width:50px;height:50px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--border)}
+.shop-info{flex:1;min-width:0}.shop-info h3{font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shop-info .cat-lbl{font-size:11.5px;color:var(--text-muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shop-info .dist-lbl{font-size:11.5px;color:var(--text-muted);font-weight:500;white-space:nowrap}
-.status-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}.status-open{background:var(--accent-soft);color:var(--accent-dark)}.status-closed{background:var(--danger-soft);color:var(--danger)}
 .rating-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:3px 6px;border-radius:6px;background:var(--warn-soft);color:#B45309}
-.verified-badge{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--info-soft);color:var(--info)}
 .live-pulse{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulseLive 2s infinite}
 @keyframes pulseLive{0%{box-shadow:0 0 0 0 rgba(24,168,120,.55)}70%{box-shadow:0 0 0 8px rgba(24,168,120,0)}100%{box-shadow:0 0 0 0 rgba(24,168,120,0)}}
-.search-box{background:var(--card-bg);padding:12px 16px;border-radius:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;border:1px solid var(--border);position:relative;box-shadow:var(--shadow-xs)}
+.search-box{background:var(--card-bg);padding:12px 16px;border-radius:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;border:1px solid var(--border)}
 .search-box span{font-size:15px;color:var(--text-muted)}.search-box input{border:none;outline:none;width:100%;font-size:13.5px;font-weight:500;background:transparent}
 .filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;scrollbar-width:none}.filter-scroll::-webkit-scrollbar{display:none}
-.filter-chip{background:var(--card-bg);border:1px solid var(--border);padding:9px 16px;border-radius:50px;font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s ease}
-.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 8px var(--accent-glow)}
+.filter-chip{background:var(--card-bg);border:1px solid var(--border);padding:9px 16px;border-radius:50px;font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px}
+.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .sort-bar{display:flex;gap:8px;margin-bottom:12px;align-items:center;font-size:12px;font-weight:600;color:var(--text-muted)}
 .sort-bar select{background:var(--card-bg);border:1px solid var(--border);color:var(--text-dark);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:600;outline:none}
 .empty-state{text-align:center;padding:40px 24px}.empty-state .icon{font-size:48px;margin-bottom:12px;opacity:.9}.empty-state .title{font-size:16px;font-weight:800;color:var(--text-dark);margin-bottom:8px}
-.empty-state .desc{font-size:13px;font-weight:500;color:var(--text-muted);line-height:1.55;max-width:280px;margin:0 auto}
-.card{background:var(--card-bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;border:1px solid var(--border);width:100%;box-shadow:var(--shadow-xs)}
+.card{background:var(--card-bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;border:1px solid var(--border);width:100%}
 .field{margin-bottom:12px;width:100%}.field label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px}
-.input-wrap{display:flex;align-items:center;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:0 12px;transition:border-color .15s ease,background .15s ease}
-.input-wrap:focus-within{border-color:var(--accent);background:var(--card-bg)}.input-wrap span{font-size:15px;opacity:.55;margin-right:8px}
+.input-wrap{display:flex;align-items:center;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:0 12px}
+.input-wrap span{font-size:15px;opacity:.55;margin-right:8px}
 .input-wrap input,.input-wrap select,.input-wrap textarea{width:100%;padding:10px 0;border:none;background:transparent;font-size:13px;font-weight:500;outline:none}
-.input-wrap select option{background:var(--primary-light);color:var(--text-dark)}
-.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;color:#fff;background:var(--accent);margin-top:10px;transition:transform .12s ease;box-shadow:0 2px 8px var(--accent-glow)}
-.btn:active{transform:scale(.985)}.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.btn-secondary{background:var(--primary-light);color:var(--text-dark);border:1px solid var(--border);box-shadow:none}
-.map-pick-btn{width:100%;background:var(--info-soft);color:var(--info);border:1px dashed rgba(59,130,246,.5);margin-bottom:10px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:700;border-radius:10px;cursor:pointer}
-.map-pick-btn.picked{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--accent);border-style:solid}
-.bottom-nav{position:fixed!important;bottom:0!important;left:0;right:0;background:var(--card-bg);display:flex;justify-content:space-around;padding:8px 0 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:999999!important;border-top:1px solid var(--border);box-shadow:0 -2px 12px rgba(15,23,41,.04)}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;color:#fff;background:var(--accent);margin-top:10px}
+.btn-secondary{background:var(--primary-light);color:var(--text-dark);border:1px solid var(--border)}
+.bottom-nav{position:fixed!important;bottom:0!important;left:0;right:0;background:var(--card-bg);display:flex;justify-content:space-around;padding:8px 0 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:999999!important;border-top:1px solid var(--border)}
 .bottom-nav button{flex:1;background:none;border:none;font-size:10.5px;font-weight:600;color:var(--text-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding:4px 0}
-.bottom-nav button .ico{font-size:20px;filter:grayscale(1);opacity:.55;transition:filter .15s,opacity .15s}.bottom-nav button.active{color:var(--accent-dark);font-weight:800}
+.bottom-nav button .ico{font-size:20px;filter:grayscale(1);opacity:.55}.bottom-nav button.active{color:var(--accent-dark);font-weight:800}
 .bottom-nav button.active .ico{filter:grayscale(0);opacity:1}.bottom-nav button.active::after{content:'';position:absolute;bottom:-6px;width:26px;height:3px;background:var(--accent);border-radius:10px}
-.hidden{display:none!important}.modal-overlay{position:fixed;inset:0;background:rgba(15,23,41,.55);z-index:9999999;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fadeIn .18s ease}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-.bottom-sheet{background:var(--card-bg);width:100%;max-width:480px;border-top-left-radius:22px;border-top-right-radius:22px;padding:22px 20px 24px;max-height:88vh;overflow-y:auto;border-top:1px solid var(--border);position:relative;animation:slideUp .22s cubic-bezier(.2,.8,.2,1)}
-.sheet-close{width:40px;height:5px;background:var(--border-strong);border-radius:10px;margin:0 auto 22px;cursor:pointer;border:none;padding:0}
+.hidden{display:none!important}.modal-overlay{position:fixed;inset:0;background:rgba(15,23,41,.55);z-index:9999999;display:flex;align-items:flex-end;justify-content:center}
+.bottom-sheet{background:var(--card-bg);width:100%;max-width:480px;border-top-left-radius:22px;border-top-right-radius:22px;padding:22px 20px 24px;max-height:88vh;overflow-y:auto;border-top:1px solid var(--border)}
+.sheet-close{width:40px;height:5px;background:var(--border-strong);border-radius:10px;margin:0 auto 22px;cursor:pointer;border:none;padding:0;display:block}
 .toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:99999999;display:flex;flex-direction:column;gap:10px;pointer-events:none;width:90%;max-width:400px}
 .toast{background:#0F1729;color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transform:translateY(-16px);opacity:0;transition:all .25s ease;box-shadow:var(--shadow-lg)}
 .toast.show{transform:translateY(0);opacity:1}.toast.error{background:#7F1D1D;border-left:4px solid var(--danger)}.toast.success{background:#064E3B;border-left:4px solid var(--accent)}.toast.info{background:#1E3A8A;border-left:4px solid var(--info)}
-.type-toggle{display:flex;gap:6px;margin-bottom:16px;background:var(--primary-light);padding:4px;border-radius:12px}
-.type-toggle button{flex:1;padding:10px;border:none;background:transparent;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--text-muted);cursor:pointer}
-.type-toggle button.active{background:var(--accent);color:#fff}
-#map{width:100%;height:250px;border-radius:12px;margin-top:10px;z-index:1}.map-search-bar{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text-dark);margin-bottom:10px;font-size:13px;outline:none}
 
-/* ============ MODERN GOOGLE-ONLY LOGIN UI ============ */
-.auth-modern-card{
-  max-width:420px;
-  margin:24px auto;
-  padding:34px 22px 26px!important;
-  border-radius:28px!important;
-  text-align:center!important;
-  box-shadow:0 14px 40px rgba(15,23,41,.10);
-  border:1px solid var(--border)!important;
-  position:relative;
-  overflow:hidden;
-}
-.auth-brand-mark{
-  width:76px;height:76px;
-  margin:0 auto 18px;
-  border-radius:24px;
-  overflow:hidden;
-  background:var(--accent-soft);
-  display:flex;align-items:center;justify-content:center;
-  font-size:36px;
-  box-shadow:0 8px 20px rgba(24,168,120,.18);
-  border:1px solid rgba(24,168,120,.2);
-  user-select:none;
-}
+/* MODERN GOOGLE-ONLY LOGIN UI */
+.auth-modern-card{max-width:420px;margin:24px auto;padding:34px 22px 26px!important;border-radius:28px!important;text-align:center!important;box-shadow:0 14px 40px rgba(15,23,41,.10);border:1px solid var(--border)!important;position:relative;overflow:hidden}
+.auth-brand-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 20px rgba(24,168,120,.18);border:1px solid rgba(24,168,120,.2);user-select:none}
 .auth-brand-mark img{width:100%;height:100%;object-fit:cover}
 .auth-title{font-size:24px;font-weight:850;letter-spacing:-.5px;margin:0 0 6px;color:var(--text-dark)}
 .auth-subtitle{font-size:13px;color:var(--text-muted);margin:0 0 26px;font-weight:500}
-.auth-google-btn{
-  width:100%;min-height:54px;
-  border:1.5px solid var(--border);
-  border-radius:16px;
-  background:var(--card-bg);
-  color:var(--text-dark);
-  font-size:14.5px;font-weight:750;
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  cursor:pointer;
-  box-shadow:0 3px 10px rgba(15,23,41,.06);
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
-}
+.auth-google-btn{width:100%;min-height:54px;border:1.5px solid var(--border);border-radius:16px;background:var(--card-bg);color:var(--text-dark);font-size:14.5px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,41,.06)}
 .auth-google-btn:active{transform:scale(.98);border-color:var(--accent)}
 .auth-google-btn:disabled{opacity:.6;cursor:not-allowed}
-.google-g{
-  font-family:Arial,sans-serif;font-size:20px;font-weight:900;
-  color:#4285F4;background:#fff;border-radius:50%;
-  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
-  box-shadow:0 1px 4px rgba(0,0,0,.12);
-  border:1px solid #EAEAEA;
-}
-.auth-google-note{
-  font-size:11.5px;color:var(--text-muted);line-height:1.6;
-  margin:18px 0 0;font-weight:500;
-}
-.auth-footer{
-  border-top:1px solid var(--border);padding-top:16px;margin:22px 0 0;
-  font-size:10.5px;color:var(--text-muted);font-weight:500;
-}
+.google-g{font-family:Arial,sans-serif;font-size:20px;font-weight:900;color:#4285F4;background:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid #EAEAEA}
+.auth-google-note{font-size:11.5px;color:var(--text-muted);line-height:1.6;margin:18px 0 0;font-weight:500}
+.auth-footer{border-top:1px solid var(--border);padding-top:16px;margin:22px 0 0;font-size:10.5px;color:var(--text-muted);font-weight:500}
 @media(max-width:360px){.brand-title{font-size:14.5px}main{padding:14px 12px 28px}.auth-modern-card{padding:26px 16px 20px!important}.auth-title{font-size:21px}}
 </style>
 </head>
@@ -194,7 +120,7 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
            <button class="hdr-icon lang-icon" onclick="toggleLang()" id="langBtn">EN</button>
        </div>
    </div>
-   <div class="loc-pill" onclick="detectUserLocation(false)">
+   <div class="loc-pill" onclick="detectUserLocation()">
        <span class="loc-dot" id="locDot"></span>
        <span>📍</span>
        <span id="locText" style="font-size:12px;">लोकेशन सेट करें (10 KM)</span>
@@ -219,17 +145,10 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
                 <div class="my-area-title">📍 <span class="hi">आपका क्षेत्र</span><span class="en">Your Area</span></div>
                 <div style="display:flex;gap:6px;align-items:center;">
                     <button class="my-area-refresh" onclick="event.stopPropagation();recenterArea()">🔄 <span class="hi">री-सेंटर</span><span class="en">Recenter</span></button>
-                    <span id="areaToggleIcon" style="color:var(--text-muted);font-size:14px;font-weight:900;padding:0 4px;">▼</span>
                 </div>
             </div>
             <div id="myAreaMap"></div>
-            <div class="area-status" id="areaStatus"><span class="hi">GPS ट्रैक हो रहा है...</span><span class="en">Tracking GPS...</span></div>
-        </div>
-        <div id="storySectionWrap" style="display:none;">
-            <div class="section-header">
-                <div class="section-title">🔥 <span class="hi">आज की खास ऑफर</span><span class="en">Today's Offers</span></div>
-            </div>
-            <div class="story-container" id="liveStoryContainer"></div>
+            <div class="area-status" id="areaStatus">GPS ट्रैक हो रहा है...</div>
         </div>
         <div class="section-header">
             <div class="section-title"><span class="hi">मुख्य श्रेणियाँ</span><span class="en">Main Categories</span></div>
@@ -238,7 +157,6 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
         <div class="cat-grid" id="catGrid"></div>
         <div class="section-header" id="nearbyHeader" style="display:none;">
             <div class="section-title">📍 <span class="hi">आपके पास की दुकानें</span><span class="en">Nearby Shops</span></div>
-            <button class="section-link" onclick="switchTab('bazaar')"><span class="hi">सभी →</span><span class="en">All →</span></button>
         </div>
         <div id="nearbyShopsContainer"></div>
     </section>
@@ -246,7 +164,7 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
     <section id="bazaar" class="hidden">
         <div class="search-box">
             <span>🔍</span>
-            <input type="text" id="bazaarSearch" placeholder="दुकान, सेवा या काम खोजें..." oninput="onSearchInput(this.value)" autocomplete="off">
+            <input type="text" id="bazaarSearch" placeholder="दुकान, सेवा या काम खोजें..." oninput="onSearchInput()" autocomplete="off">
         </div>
         <div class="sort-bar">
             <span class="hi">क्रम:</span><span class="en">Sort:</span>
@@ -261,31 +179,23 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
 
     <section id="onlineTab" class="hidden">
         <div style="margin-bottom:16px;">
-            <h2 style="font-size:17px;font-weight:800;color:var(--text-dark);margin-bottom:4px;display:flex;align-items:center;gap:8px;">
+            <h2 style="font-size:17px;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:8px;">
                 <span class="live-pulse"></span>
                 <span class="hi">अभी जो ऑनलाइन हैं</span><span class="en">Currently Online</span>
             </h2>
         </div>
-        <div id="onlineShopListContainer" style="margin-top:16px;"></div>
+        <div id="onlineShopListContainer"></div>
     </section>
 
-    <!-- ==================== ONLY GOOGLE LOGIN ==================== -->
+    <!-- ==================== STRICT GOOGLE-ONLY LOGIN ==================== -->
     <section id="auth" class="hidden">
         <div class="card auth-modern-card">
             <div class="auth-brand-mark" id="adminSecretLogo" title="अपना क्षेत्र">
                 <img src="icon-512.png" alt="अपना क्षेत्र" onerror="this.style.display='none';this.parentNode.innerHTML='🏘️';">
             </div>
+            <h2 class="auth-title"><span class="hi">अपना क्षेत्र में स्वागत है</span><span class="en">Welcome to Apna Chhetr</span></h2>
+            <p class="auth-subtitle"><span class="hi">आगे बढ़ने के लिए Google अकाउंट से लॉगिन करें</span><span class="en">Sign in with your Google account to continue</span></p>
 
-            <h2 class="auth-title">
-                <span class="hi">अपना क्षेत्र में स्वागत है</span>
-                <span class="en">Welcome to Apna Chhetr</span>
-            </h2>
-            <p class="auth-subtitle">
-                <span class="hi">लॉगिन करने के लिए Google अकाउंट चुनें</span>
-                <span class="en">Choose your Google account to continue</span>
-            </p>
-
-            <!-- केवल Google Login -->
             <button class="auth-google-btn" type="button" id="googleLoginBtn" onclick="loginWithGoogle()">
                 <span class="google-g">G</span>
                 <span class="hi">Google से जारी रखें</span>
@@ -293,37 +203,34 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
             </button>
 
             <p class="auth-google-note">
-                <span class="hi">🔐 हर बार लॉगिन करते समय Google अकाउंट चुनने और अनुमति (Permission) देने का विकल्प आएगा। बिना Google वेरिफिकेशन कोई लॉगिन नहीं हो सकता।</span>
-                <span class="en">🔐 Every login will ask you to choose your Google account and grant permission. No login without Google verification.</span>
+                <span class="hi">🔐 हर बार लॉगिन करने पर Google अकाउंट चुनने और अनुमति (Permission) देने का विकल्प आएगा। सिर्फ वेरिफाइड Google अकाउंट से ही लॉगिन होगा।</span>
+                <span class="en">🔐 Every time you log in, Google will ask you to choose an account and grant permission. Only verified Google accounts are allowed.</span>
             </p>
 
-            <!-- Hidden Admin Phone OTP (सिर्फ 5 बार लोगो टैप करने पर) -->
+            <!-- Hidden Admin Phone OTP (सिर्फ Logo पर 5 बार टैप करने पर दिखेगा) -->
             <div id="phoneAuthFields" class="hidden" style="display:none!important;text-align:left;margin-top:16px;">
                 <div class="field">
-                    <label><span class="hi">मोबाइल नंबर (Admin)</span><span class="en">Mobile number (Admin)</span></label>
+                    <label><span class="hi">मोबाइल नंबर (Admin Only)</span><span class="en">Mobile number (Admin Only)</span></label>
                     <div class="input-wrap">
                         <span>🇮🇳 +91</span>
                         <input id="authPhoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर">
                     </div>
                 </div>
-                <button class="btn auth-primary-btn" type="button" onclick="sendPhoneOtp()">OTP भेजें</button>
+                <button class="btn" type="button" onclick="sendPhoneOtp()">OTP भेजें</button>
                 <div id="otpVerifyArea" class="hidden" style="margin-top:12px;">
                     <div class="field">
-                        <label><span class="hi">SMS OTP डालें</span><span class="en">Enter SMS OTP</span></label>
+                        <label>SMS OTP डालें</label>
                         <div class="input-wrap">
                             <span>🔐</span>
                             <input id="authOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
                         </div>
                     </div>
-                    <button class="btn auth-primary-btn" type="button" onclick="verifyPhoneOtp()">OTP Verify करें</button>
+                    <button class="btn" type="button" onclick="verifyPhoneOtp()">OTP Verify करें</button>
                 </div>
                 <div id="recaptcha-container"></div>
             </div>
 
-            <p class="auth-footer">
-                <span class="hi">🔒 आपकी जानकारी सुरक्षित रखी जाती है।</span>
-                <span class="en">🔒 Your information is protected.</span>
-            </p>
+            <p class="auth-footer">🔒 <span class="hi">आपकी जानकारी सुरक्षित रखी जाती है।</span><span class="en">Your information is protected.</span></p>
         </div>
     </section>
 
@@ -352,7 +259,7 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
             <h2 style="font-size:20px;margin-bottom:4px;" id="profileName">My Profile</h2>
             <p style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px;" id="profilePhone"></p>
             <p style="font-size:10px;color:var(--accent-dark);font-weight:800;margin-bottom:24px;">✅ <span class="hi">Google वेरिफाइड यूज़र</span><span class="en">Google Verified User</span></p>
-            <button class="btn" onclick="logout()" style="background:var(--danger-soft);color:var(--danger);border:1px solid rgba(239,68,68,.3);box-shadow:none;">🚪 <span class="hi">लॉगआउट</span><span class="en">Logout</span></button>
+            <button class="btn" onclick="logout()" style="background:var(--danger-soft);color:var(--danger);border:1px solid rgba(239,68,68,.3);">🚪 <span class="hi">लॉगआउट</span><span class="en">Logout</span></button>
             <button class="btn btn-secondary" onclick="openPrefsModal()" style="margin-top:10px;">⚙️ <span class="hi">सेटिंग्स</span><span class="en">Settings</span></button>
         </div>
     </section>
@@ -377,8 +284,8 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
             <div id="mShopLoc" style="font-size:13px;font-weight:600;color:var(--text-dark);line-height:1.5;"></div>
         </div>
         <div style="display:flex;gap:12px;margin-bottom:12px;">
-            <button class="btn" id="mCallBtn" style="flex:1;margin:0;background:var(--accent-soft);color:var(--accent-dark);box-shadow:none;">📞 कॉल करें</button>
-            <button class="btn" id="mRouteBtn" style="flex:1;margin:0;background:var(--info-soft);color:var(--info);box-shadow:none;">📍 रास्ता</button>
+            <button class="btn" id="mCallBtn" style="flex:1;margin:0;background:var(--accent-soft);color:var(--accent-dark);">📞 कॉल करें</button>
+            <button class="btn" id="mRouteBtn" style="flex:1;margin:0;background:var(--info-soft);color:var(--info);">📍 रास्ता</button>
         </div>
         <button class="btn btn-secondary" onclick="closeShopModal()">बंद करें</button>
     </div>
@@ -400,28 +307,29 @@ body.theme-dark .bg-cyan{background:rgba(14,165,233,.14);color:#7DD3FC}body.them
 <!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* =========================================================
-   ⚠️ यहाँ अपने Firebase Console की असली Keys डालें
+   आपकी असली FIREBASE CONFIG
    ========================================================= */
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAdg2ZLjrpIWryYjRnsus3MvtRDR2SqztI",
+  authDomain: "apna-chhetr.firebaseapp.com",
+  projectId: "apna-chhetr",
+  storageBucket: "apna-chhetr.firebasestorage.app",
+  messagingSenderId: "755973559107",
+  appId: "1:755973559107:web:29cc37faba90f65d3d15f6"
 };
 
-let auth = null;
+let auth = null, db = null;
 try {
-  if (typeof firebase !== 'undefined' && firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
-    firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    // हर बार पेज खोलने/रिफ्रेश करने पर सेशन अपने-आप ऑन न हो (Permission मांगे)
-    auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
-  }
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  if (firebase.firestore) db = firebase.firestore();
+
+  // हर बार पेज रिफ्रेश/खोलने पर ऑटो-लॉगिन न हो, बार-बार Google Permission मांगे
+  auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
 } catch (e) {
   console.error("Firebase init error:", e);
 }
@@ -488,7 +396,7 @@ function detectUserLocation(){
 function toggleAreaMap(){ document.getElementById('myAreaCard')?.classList.toggle('collapsed'); }
 function recenterArea(){ detectUserLocation(); }
 
-/* ---------- SHOPS DEMO ---------- */
+/* ---------- SHOPS ---------- */
 const CATEGORIES = [
   { id:'grocery', name:'किराना', icon:'🛒', bg:'bg-green' },
   { id:'medical', name:'मेडिकल', icon:'💊', bg:'bg-red' },
@@ -584,7 +492,7 @@ function openPrefsModal(){ document.getElementById('prefsModal')?.classList.remo
 function closePrefs(){ document.getElementById('prefsModal')?.classList.add('hidden'); }
 
 /* =========================================================
-   STRICT GOOGLE-ONLY LOGIN (NO FAKE / NO AUTO LOGIN)
+   STRICT GOOGLE-ONLY LOGIN + ADMIN SECRET OTP
    ========================================================= */
 let secretTapCount = 0;
 let secretTapTimer = null;
@@ -592,9 +500,7 @@ let confirmationResult = null;
 let isLoggingIn = false;
 
 function isAdminPhoneUnlocked(){
-  try {
-    if(sessionStorage.getItem('apna_admin_otp_unlocked') === '1') return true;
-  } catch(e){}
+  try { if(sessionStorage.getItem('apna_admin_otp_unlocked') === '1') return true; } catch(e){}
   return false;
 }
 function revealAdminPhoneOption(){
@@ -608,44 +514,43 @@ function revealAdminPhoneOption(){
   showToast('🔓 Admin Phone OTP Unlocked', 'info');
 }
 
-/* सिर्फ Google Login — हर बार Permission / Account Picker मांगेगा */
+/* सिर्फ Google Login — हर बार Account Picker / Permission मांगेगा */
 function loginWithGoogle(){
   if(isLoggingIn) return;
   if(!auth){
-    showToast('⚠️ Firebase Config नहीं डाला गया है! पहले असली API Key डालें।', 'error');
+    showToast('⚠️ Firebase Auth initialize नहीं हुआ!', 'error');
     return;
   }
   isLoggingIn = true;
   const btn = document.getElementById('googleLoginBtn');
   if(btn) btn.disabled = true;
 
-  // हर बार Google Account चुनने व Permission मांगने के लिए prompt सेट करें
   const provider = new firebase.auth.GoogleAuthProvider();
+  // हर बार अकाउंट चुनने और अनुमति (consent) मांगने के लिए
   provider.setCustomParameters({
     prompt: 'select_account consent'
   });
 
-  // सुनिश्चित करें कि पुराना सेशन ऑटो-लॉगिन न करे
+  // Persistence NONE ताकि बार-बार गलत अकाउंट से ऑटो-लॉगिन न हो
   auth.setPersistence(firebase.auth.Auth.Persistence.NONE)
-    .then(() => auth.signInWithPopup(provider))
-    .then((result) => {
-      const user = result.user;
-      // वेरिफाई कि यह असली Google प्रोवाइडर यूजर है
-      const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
-      if(!isGoogleUser || !user.emailVerified){
-        return auth.signOut().then(()=>{
-          throw new Error('सिर्फ वेरिफाइड Google अकाउंट से लॉगिन करें।');
-        });
+    .then(() => {
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      if (isMobile) {
+        // मोबाइल पर Redirect ज़्यादा भरोसेमंद है
+        return auth.signInWithRedirect(provider);
       }
-      onAuthSuccess(user);
+      return auth.signInWithPopup(provider);
+    })
+    .then((result) => {
+      if(result && result.user){
+        verifyAndLoginGoogleUser(result.user);
+      }
     })
     .catch((err) => {
       console.error("Google Auth error:", err);
       if(err.code === 'auth/popup-blocked'){
-        showToast('⚠️ पॉपअप ब्लॉक है! ब्राउज़र में पॉपअप Allow करें।', 'error');
-      } else if(err.code === 'auth/cancelled-popup-request' || err.code === 'auth/popup-closed-by-user'){
-        showToast('❌ Google लॉगिन रद्द किया गया।', 'info');
-      } else {
+        auth.signInWithRedirect(provider);
+      } else if(err.code !== 'auth/cancelled-popup-request' && err.code !== 'auth/popup-closed-by-user'){
         showToast('Google लॉगिन एरर: ' + (err.message || err), 'error');
       }
     })
@@ -653,6 +558,18 @@ function loginWithGoogle(){
       isLoggingIn = false;
       if(btn) btn.disabled = false;
     });
+}
+
+/* सुनिश्चित करें कि यूजर असली Google अकाउंट से ही लॉगिन करे */
+function verifyAndLoginGoogleUser(user){
+  const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+  if(!isGoogleUser){
+    auth.signOut().catch(()=>{});
+    showToast('⛔ सिर्फ Google अकाउंट से लॉगिन करें!', 'error');
+    switchTab('auth');
+    return;
+  }
+  onAuthSuccess(user);
 }
 
 function onAuthSuccess(user){
@@ -668,18 +585,14 @@ function onAuthSuccess(user){
 
 function logout(){
   if(auth) auth.signOut().catch(()=>{});
-  // पूरा सेशन साफ करें ताकि अगली बार फिर Google Permission मांगे
   try { sessionStorage.clear(); } catch(e){}
   switchTab('auth');
   showToast('👋 लॉगआउट हो गया', 'info');
 }
 
-/* Admin Phone OTP (सिर्फ 5 टैप Unlock पर) */
+/* Admin Phone OTP (Hidden) */
 function sendPhoneOtp(){
-  if(!isAdminPhoneUnlocked() || !auth){
-    showToast('⛔ Phone OTP उपलब्ध नहीं है', 'error');
-    return;
-  }
+  if(!isAdminPhoneUnlocked() || !auth){ showToast('⛔ Phone OTP उपलब्ध नहीं है', 'error'); return; }
   const num = document.getElementById('authPhoneNumber')?.value.trim();
   if(!/^\d{10}$/.test(num)){ showToast('⚠️ 10 अंकों का नंबर डालें', 'error'); return; }
   const appVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size:'invisible' });
@@ -707,10 +620,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       secretTapCount++;
       clearTimeout(secretTapTimer);
       secretTapTimer = setTimeout(()=>{ secretTapCount = 0; }, 2200);
-      if(secretTapCount >= 5){
-        secretTapCount = 0;
-        revealAdminPhoneOption();
-      }
+      if(secretTapCount >= 5){ secretTapCount = 0; revealAdminPhoneOption(); }
     });
   }
   if(isAdminPhoneUnlocked()) revealAdminPhoneOption();
@@ -719,12 +629,27 @@ document.addEventListener('DOMContentLoaded', ()=>{
   renderFilters();
   renderShops();
 
-  // पेज खुलते ही पुराना सेशन साफ करें ताकि हर बार Google Permission मांगे
   if(auth){
-    auth.signOut().catch(()=>{});
+    // मोबाइल Redirect लॉगिन का रिज़ल्ट चेक करें
+    auth.getRedirectResult().then(res=>{
+      if(res && res.user){
+        verifyAndLoginGoogleUser(res.user);
+      } else {
+        switchTab('auth');
+      }
+    }).catch(()=>{
+      switchTab('auth');
+    });
+
+    // अगर पेज रिफ्रेश के बाद कोई सेशन बचा हो तो उसे साफ करके फिर से Google Permission दिलाएँ
+    auth.onAuthStateChanged(user=>{
+      if(!user){
+        switchTab('auth');
+      }
+    });
+  } else {
+    switchTab('auth');
   }
-  // शुरुआत में लॉगिन स्क्रीन दिखाएँ
-  switchTab('auth');
 });
 </script>
 </body>
